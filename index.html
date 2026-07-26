@@ -3,9 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Weather Premium</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/styles/vendor/reset.css">
+    <link rel="stylesheet" href="src/styles/base.css">
+    <link rel="stylesheet" href="src/styles/layouts/intro.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="src/assets/img/favicon.ico?v=2">
+
+    <!-- Bibliotecas -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    
+    <!-- Intro -->
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+        <div class="intro__content">
+            <!-- Resolver Questão De animação/Entrada/logo -->
+          <div class="intro__image">
+            <!-- Sol -->
+            <img
+                class="intro__sun intro__svg"
+                src="./src/assets/img/intro/weather-premium-sun.svg"
+                alt=""
+                aria-hidden="true"
+            />
+
+            <img
+                class="intro__cloud intro__svg"
+                src="./src/assets/img/intro/weather-premium-cloud.svg"
+                alt=""
+                aria-hidden="true"
+            />
+
+            <div class="intro__lightning">
+                <img
+                    class="intro__svg"
+                    src="./src/assets/img/intro/weather-premium-lightning.svg"
+                    alt=""
+                    aria-hidden="true"
+                />
+                
+                  <img
+                    class="intro__svg"
+                    src="./src/assets/img/intro/weather-premium-lightning.svg"
+                    alt=""
+                    aria-hidden="true"
+                />
+                  <img
+                    class="intro__svg"
+                    src="./src/assets/img/intro/weather-premium-lightning.svg"
+                    alt=""
+                    aria-hidden="true"
+                />
+            </div>
+          </div>
+
+          <div class="intro__container-texts">
+            <h1 class="intro__title" id="intro-title">
+                <span>W</span>eather Premium
+            </h1>
+            <p class="intro__description">
+                O clima, com a atmosfera que ele merece.
+            </p>
+
+            <div class="intro__slide-indicator" aria-hidden="true"></div>
+          </div>
+
+          <button class="intro__button" type="button">
+            Explorar Clima
+          </button>
+        </div>
+    </section>
 </body>
 </html>

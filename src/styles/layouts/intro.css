@@ -1,0 +1,153 @@
+/* Variavel */
+
+:root{
+    --intro-icon-size: 120px;
+}
+
+.intro{
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inset: 0;
+  z-index: 1000;   
+    
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(91, 60, 190, 0.35) 0%,
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(78, 48, 165, 0.35) 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      115deg,
+      #17133f 0%,
+      #30236c 32%,
+      #17143e 65%,
+      #060a1b 100%
+    );
+}
+
+.intro__content{
+    /* teste */
+     background-color: #17143e;
+    /* ------------------ */
+
+}
+
+.intro__image{
+    display: flex;
+    position: relative;
+    margin-bottom: 100px;
+    animation: pulse-svg 2.5s ease-in-out 3s infinite alternate;
+}
+
+/* Estilização dos SVG */
+
+.intro__svg{
+    width: var(--intro-icon-size);
+}
+
+.intro__sun{
+    animation: slide-sun-left 2s ease-in-out forwards;
+} 
+
+.intro__cloud{
+    animation: slide-cloud-bottom 2.5s ease-in-out forwards;
+    position: absolute;
+    left: 53px;
+    top: 50px;
+}
+
+.intro__lightning{
+    display: flex;
+    gap: 10px;
+    position: absolute;
+    left: 55px;
+    top: 130px;
+    width: 30px;
+    animation: slide-lightning-top 3s ease-in-out forwards;
+}
+
+@keyframes pulse-svg {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.025);
+    }
+}
+
+
+@keyframes slide-sun-left {
+    0%{
+        transform: translateX(-150px) rotate(0deg);
+        
+        opacity: 0;
+    }
+
+    50%{
+        opacity: 0.2;
+    }
+
+    75%{
+        opacity: 0.75;
+    }
+
+    100%{
+        transform: translateX(0px) rotate(360deg) scale(1.26);
+        opacity: 1;
+    }
+
+}
+
+@keyframes slide-cloud-bottom {
+    0%{
+        transform: translateY(150px);
+        opacity: 0;
+    }
+
+    50%{
+        opacity: 0.01;
+    }
+
+    75%{
+        opacity: 0.025;
+    }
+
+    100%{
+        transform: translateY(0px) scale(1.5);
+        opacity: 1;
+    }
+
+} 
+
+
+@keyframes slide-lightning-top {
+    0%{
+        transform: translateY(-250px);
+        opacity: 0;
+    }
+
+    50%{
+        opacity: 0.01;
+    }
+
+    75%{
+        opacity: 0.025;
+    }
+
+    100%{
+        transform: translateY(0px);
+        opacity: 1;
+    }
+
+} 
+

@@ -1,0 +1,56 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="256"
+  height="384"
+  viewBox="0 0 256 384"
+  fill="none"
+  role="img"
+  aria-labelledby="lightning-title lightning-description"
+>
+  <title id="lightning-title">Raio do Weather Premium</title>
+  <desc id="lightning-description">
+    Raio amarelo e laranja com cantos arredondados e fundo transparente.
+  </desc>
+
+  <defs>
+    <linearGradient
+      id="lightning-gradient"
+      x1="77"
+      y1="49"
+      x2="180"
+      y2="335"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop stop-color="#FFF47A" />
+      <stop offset="0.48" stop-color="#FFC83D" />
+      <stop offset="1" stop-color="#FF8A1F" />
+    </linearGradient>
+
+    <filter
+      id="lightning-glow"
+      x="-45%"
+      y="-30%"
+      width="190%"
+      height="170%"
+      color-interpolation-filters="sRGB"
+    >
+      <feDropShadow
+        dx="0"
+        dy="10"
+        stdDeviation="12"
+        flood-color="#FFB21A"
+        flood-opacity="0.34"
+      />
+    </filter>
+  </defs>
+
+  <path
+    class="lightning__bolt"
+    d="M145 28L54 210C49 221 57 234 69 234H116L91 347C87 366 111 375 121 358L204 201C210 190 202 176 189 176H144L174 43C179 23 154 10 145 28Z"
+    fill="url(#lightning-gradient)"
+    stroke="#FFAD25"
+    stroke-width="10"
+    stroke-linejoin="round"
+    filter="url(#lightning-glow)"
+  />
+</svg>
