@@ -1,73 +1,13 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="512"
-  height="512"
-  viewBox="0 0 512 512"
-  fill="none"
-  role="img"
-  aria-labelledby="sun-title sun-description"
->
-  <title id="sun-title">Sol do Weather Premium</title>
-  <desc id="sun-description">
-    Sol minimalista amarelo com centro circular e oito raios arredondados.
-  </desc>
-
-  <defs>
-    <linearGradient
-      id="sun-gradient"
-      x1="157"
-      y1="145"
-      x2="359"
-      y2="372"
-      gradientUnits="userSpaceOnUse"
-    >
-      <stop stop-color="#FFE66D" />
-      <stop offset="0.52" stop-color="#FFC83D" />
-      <stop offset="1" stop-color="#FF9F1C" />
-    </linearGradient>
-
-    <filter
-      id="sun-glow"
-      x="-30%"
-      y="-30%"
-      width="160%"
-      height="160%"
-      color-interpolation-filters="sRGB"
-    >
-      <feDropShadow
-        dx="0"
-        dy="10"
-        stdDeviation="13"
-        flood-color="#FFB21A"
-        flood-opacity="0.28"
-      />
-    </filter>
-  </defs>
-
-  <g
-    class="sun__rays"
-    stroke="url(#sun-gradient)"
-    stroke-width="28"
-    stroke-linecap="round"
-  >
-    <path d="M256 42V98" />
-    <path d="M256 414V470" />
-    <path d="M42 256H98" />
-    <path d="M414 256H470" />
-    <path d="M105 105L145 145" />
-    <path d="M367 367L407 407" />
-    <path d="M407 105L367 145" />
-    <path d="M145 367L105 407" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <g stroke="#fff" stroke-width="28" stroke-linecap="round">
+    <path d="M256 42V98"/>
+    <path d="M256 414V470"/>
+    <path d="M42 256H98"/>
+    <path d="M414 256H470"/>
+    <path d="M105 105L145 145"/>
+    <path d="M367 367L407 407"/>
+    <path d="M407 105L367 145"/>
+    <path d="M145 367L105 407"/>
+    <circle cx="256" cy="256" r="104" fill="none"/>
   </g>
-
-  <circle
-    class="sun__core"
-    cx="256"
-    cy="256"
-    r="104"
-    fill="url(#sun-gradient)"
-    stroke="#FFAF22"
-    stroke-width="14"
-    filter="url(#sun-glow)"
-  />
 </svg>
