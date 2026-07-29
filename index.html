@@ -58,12 +58,17 @@
             </div>
           </div>
 
-          <div class="intro__container-texts">
-            <h1 class="intro__title" id="intro-title">
-                <span class="intro__logo-letter">W</span>eather 
-                
-                <span class="intro__title-line intro__text-letter">Premium</span>
+          <div class="intro__container-texts">            
+            <h1 class="intro__title" id="intro-title" aria-label="Weather Premium">
+                <span class="intro__title-line" aria-hidden="true">
+                    <span class="intro__logo-letter intro__letter" style="--letter-index: 0">W</span><span data-split-letters>eather</span>
+                </span>
+
+                <span class="intro__title-line intro__text-letter" data-split-letters aria-hidden="true">
+                    Premium
+                </span>
             </h1>
+
             <p class="intro__description">
                 O clima, com a atmosfera que ele merece.
             </p>
@@ -76,5 +81,8 @@
         </button>
         </div>
     </section>
+
+    <!-- Teste -->
+     <script src="src/scripts/pages/animacao-intro-letra.js"></script>
 </body>
 </html>
