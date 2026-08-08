@@ -1,22 +1,30 @@
-/* Fonte */
+/* ==========================================================================
+   Fonte
+   ========================================================================== */
 
 @font-face {
-    font-family: "Imperial Script";
-    src: url("../../assets/fonts/ImperialScript-Regular.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
+  font-family: "Imperial Script";
+  src: url("../../assets/fonts/ImperialScript-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
 }
 
-/* Variavel */
+/* ==========================================================================
+   Variáveis
+   ========================================================================== */
 
-:root{
-    --intro-icon-size: 120px;
-    --cor-title: #fff;
-    --cor-gradiente-title: linear-gradient(135deg, #c05cff 0%, #7b2cff 100%);;
-    --cor-parag-title: #ceccccc5 ;
+:root {
+  --intro-icon-size: 120px;
+  --cor-title: #fff;
+  --cor-gradiente-title: linear-gradient(135deg, #c05cff 0%, #7b2cff 100%);
+  --cor-parag-title: #ceccccc5;
 }
 
-.intro{
+/* ==========================================================================
+   Container principal da intro
+   ========================================================================== */
+
+.intro {
   width: 100%;
   height: 100vh;
   position: fixed;
@@ -24,8 +32,9 @@
   align-items: center;
   justify-content: center;
   inset: 0;
-  z-index: 1000;   
-    
+  z-index: 1000;
+  overflow: hidden;
+
   background:
     radial-gradient(
       circle at 50% 45%,
@@ -46,295 +55,322 @@
     );
 }
 
-.intro__content{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* ==========================================================================
+   Estrelas de fundo
+   ========================================================================== */
 
+/* Camada de estrelas que ocupa toda a intro */
+.intro__stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.intro__image{
-    display: flex;
-    position: relative;
-    margin-bottom: 100px;
-    padding-right: 190px;
-    animation: pulse-svg 2.5s ease-in-out 3s infinite alternate;
+.intro__star {
+  position: absolute;
+
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+
+  animation-name: star-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 }
 
-/* Estilização dos SVG */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 
-.intro__svg{
-    width: var(--intro-icon-size);
+  50% {
+    transform: scale(0.3);
+    opacity: 0.05;
+  }
 }
 
-.intro__sun{
-    animation: slide-sun-left 2s ease-in-out forwards,
-               rotate-sun 4s linear 2s infinite;
-} 
+/* ==========================================================================
+   Conteúdo e ícones SVG animados
+   ========================================================================== */
 
-.intro__cloud{
-    animation: slide-cloud-bottom 2.5s ease-in-out forwards;
-    position: absolute;
-    left: 53px;
-    top: 54px;
+.intro__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
-.intro__lightning{
-    display: flex;
-    gap: 10px;
-    position: absolute;
-    left: 55px;
-    top: 140px;
-    width: 30px;
-    animation: slide-lightning-top 3s ease-in-out forwards;
+.intro__image {
+  display: flex;
+  position: relative;
+  margin-bottom: 100px;
+  padding-right: 190px;
+  animation: pulse-svg 2.5s ease-in-out 3s infinite alternate;
+}
+
+.intro__svg {
+  width: var(--intro-icon-size);
+}
+
+.intro__sun {
+  animation: slide-sun-left 2s ease-in-out forwards,
+             rotate-sun 4s linear 2s infinite;
+}
+
+.intro__cloud {
+  animation: slide-cloud-bottom 2.5s ease-in-out forwards;
+  position: absolute;
+  left: 53px;
+  top: 54px;
+}
+
+.intro__lightning {
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  left: 55px;
+  top: 140px;
+  width: 30px;
+  animation: slide-lightning-top 3s ease-in-out forwards;
 }
 
 @keyframes pulse-svg {
-    from {
-        transform: scale(1);
-    }
+  from {
+    transform: scale(1);
+  }
 
-    to {
-        transform: scale(1.025);
-    }
+  to {
+    transform: scale(1.025);
+  }
 }
 
-
 @keyframes slide-sun-left {
-    0%{
-        transform: translateX(-150px) rotate(0deg);
-        
-        opacity: 0;
-    }
+  0% {
+    transform: translateX(-150px) rotate(0deg);
+    opacity: 0;
+  }
 
-    50%{
-        opacity: 0.2;
-    }
+  50% {
+    opacity: 0.2;
+  }
 
-    75%{
-        opacity: 0.75;
-    }
+  75% {
+    opacity: 0.75;
+  }
 
-    100%{
-        transform: translateX(0px) rotate(360deg) scale(1.26);
-        opacity: 1;
-    }
-
+  100% {
+    transform: translateX(0px) rotate(360deg) scale(1.26);
+    opacity: 1;
+  }
 }
 
 @keyframes rotate-sun {
-    from {
-        transform: translateX(0) rotate(360deg) scale(1.26);
-    }
+  from {
+    transform: translateX(0) rotate(360deg) scale(1.26);
+  }
 
-    to {
-        transform: translateX(0) rotate(720deg) scale(1.26);
-    }
+  to {
+    transform: translateX(0) rotate(720deg) scale(1.26);
+  }
 }
 
 @keyframes slide-cloud-bottom {
-    0%{
-        transform: translateY(150px);
-        opacity: 0;
-    }
+  0% {
+    transform: translateY(150px);
+    opacity: 0;
+  }
 
-    50%{
-        opacity: 0.01;
-    }
+  50% {
+    opacity: 0.01;
+  }
 
-    75%{
-        opacity: 0.025;
-    }
+  75% {
+    opacity: 0.025;
+  }
 
-    100%{
-        transform: translateY(0px) scale(1.7);
-        opacity: 1;
-    }
-
-} 
-
+  100% {
+    transform: translateY(0px) scale(1.7);
+    opacity: 1;
+  }
+}
 
 @keyframes slide-lightning-top {
-    0%{
-        transform: translateY(-250px);
-        opacity: 0;
-    }
+  0% {
+    transform: translateY(-250px);
+    opacity: 0;
+  }
 
-    50%{
-        opacity: 0.01;
-    }
+  50% {
+    opacity: 0.01;
+  }
 
-    75%{
-        opacity: 0.025;
-    }
+  75% {
+    opacity: 0.025;
+  }
 
-    100%{
-        transform: translateY(0px);
-        opacity: 1;
-    }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
 
-} 
-/* ---------------------------------------- */
+/* ==========================================================================
+   Título e parágrafo
+   ========================================================================== */
 
-/* CSS do Titulo e frase */
-.intro__title{
-    font-size: 3.5rem;
-    color: var(--cor-title);
-    line-height: 0.85;
-   font-family: var(--font-display);
+.intro__title {
+  font-size: 3.5rem;
+  color: var(--cor-title);
+  line-height: 0.85;
+  font-family: var(--font-display);
 }
 
 .intro__title-line {
-    display: block;
+  display: block;
 }
 
 .intro__letter {
-    display: inline-block;
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(25px) scale(0.85);
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(25px) scale(0.85);
 
-    animation: assemble-letter 1.4s
-        cubic-bezier(0.22, 1, 0.36, 1)
-        forwards;
+  animation: assemble-letter 1.4s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
 
-    animation-delay: calc(1.2s + var(--letter-index) * 0.14s);
+  animation-delay: calc(1.2s + var(--letter-index) * 0.14s);
 }
 
-.intro__description{
-    animation: slide-description-right 2s ease-in-out forwards;
+.intro__description {
+  animation: slide-description-right 2s ease-in-out forwards;
+  color: var(--cor-parag-title);
+  text-align: center;
+  font-size: 0.9rem;
+  padding-top: 15px;
+  font-family: var(--font-body);
 }
 
 @keyframes assemble-letter {
-    to {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0) scale(1);
-    }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes slide-description-right {
-    0% {
-        transform: translateX(200px);
-        opacity: 0;
-    }
+  0% {
+    transform: translateX(200px);
+    opacity: 0;
+  }
 
-    100% {
-        transform: translateX(0);
-        opacity: 1;
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
-}
-/* ___________ */
-
-.intro__logo-letter{
-    background: var(--cor-gradiente-title);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 6rem;
-    font-family: "Imperial Script", cursive;
-      display: inline-block;
-    padding-right: 41px; /* espaço apenas para não cortar o W */
-    margin-right: -28px;
-
+.intro__logo-letter {
+  background: var(--cor-gradiente-title);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 6rem;
+  font-family: "Imperial Script", cursive;
+  display: inline-block;
+  padding-right: 41px; /* espaço apenas para não cortar o W */
+  margin-right: -28px;
 }
 
-.intro__text-letter{
-    margin-left: 90px;
-}
-.intro__title-line{
-    display: block;
+.intro__text-letter {
+  margin-left: 90px;
 }
 
-.intro__description{
-    color: var(--cor-parag-title);
-    text-align: center;
-    font-size: 0.9rem;
-    padding-top: 15px;
-    font-family: var(--font-body);
-    
-}
-/* Estilo do Button */
-
-.intro__button{
-    border: 1px solid #fff;
-    border-radius: 10px;
-    color: var(--cor-title);
-    background: var(--cor-gradiente-title);
-    padding: 10px 15px;
-    margin: 20px 0px 20px 0px;
-    width: 180px;
-    animation: slide-button-bottom 2s ease-in-out forwards;
-}
+/* ==========================================================================
+   Botão
+   ========================================================================== */
 
 .intro__button {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    cursor: pointer;
-    transition: all 0.3s ease;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  color: var(--cor-title);
+  background: var(--cor-gradiente-title);
+  padding: 10px 15px;
+  margin: 20px 0px 20px 0px;
+  width: 180px;
+  animation: slide-button-bottom 2s ease-in-out forwards;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .intro__button:hover {
   transform: translate(1px, -2px);
 }
 
-.intro__button-text {
-    position: relative;
-    z-index: 2;
+.intro--hidden {
+  display: none;
+}
 
-    display: inline-block;
-    transition:
-        transform 0.5s ease,
-        opacity 0.5s ease;
+.intro__button-text {
+  position: relative;
+  z-index: 2;
+
+  display: inline-block;
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease;
 }
 
 .intro__button::before,
 .intro__button::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-
-    background: repeating-radial-gradient(
-        circle at center,
-        hsl(246, 98%, 49%) 0 1px,
-        transparent 2px 12px
-    );
-
-    opacity: 0;
-    pointer-events: none;
-
-    transition:
-        transform 0.6s ease,
-        opacity 0.5s ease;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: repeating-radial-gradient(
+    circle at center,
+    hsl(246, 98%, 49%) 0 1px,
+    transparent 2px 12px
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.6s ease,
+    opacity 0.5s ease;
 }
 
 .intro__button:hover .intro__button-text {
-    transform: scale(1.2) rotate(360deg);
-    opacity: 0;
+  transform: scale(1.2) rotate(360deg);
+  opacity: 0;
 }
 
 .intro__button:hover::before {
-    transform: scale(2) rotate(45deg);
-    opacity: 0.35;
+  transform: scale(2) rotate(45deg);
+  opacity: 0.35;
 }
 
 .intro__button:hover::after {
-    transform: scale(2) rotate(-45deg);
-    opacity: 0.25;
+  transform: scale(2) rotate(-45deg);
+  opacity: 0.25;
 }
 
 @keyframes slide-button-bottom {
-    from{
-        transform: translateY(30px);
-        opacity: 0;
-    }
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
 
-    to{
+  to {
     transform: translateY(-1px);
     opacity: 1;
-    }
+  }
 }
-
-/*  */
