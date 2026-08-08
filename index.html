@@ -31,8 +31,7 @@
 
         <header class="weather__header">
                 <div class="weather__header-content">
-                    
-                    <h2 class="weather__header-tittle"> <i class="fa-solid fa-crown"></i> Weather Premium</h2>
+                    <h2 class="weather__header-tittle"> <i class="fa-solid fa-cloud-sun"></i> Weather Premium</h2>
                     <!-- Search Bar -->
                     <form class="header__search" role="search">
                         <div class="header__search-content">
@@ -48,19 +47,23 @@
                                 id="search-input"
                             >
 
-                            <button type="submit" aria-label="Usar minha localização">
+                            <button type="submit" aria-label="Usar minha localização" class="header__search-button">
                                 <i class="fa-solid fa-crosshairs"></i>
                             </button>
                         </div>
 
                     </form>
         
-                    <!-- temporario Vai virar Buttons depois -->
-                    <ul>
-                        <li><a href="#"></a></li>
-                        <li><a href="#"></a></li>
-                        <li><a href="#"></a></li>
-                    </ul>
+                    <!-- Botões de controle -->
+                <div class="weather__controls">
+                    <div class="weather__controls-left">
+                        <!-- Favorito, temperatura e tema -->
+                    </div>
+
+                    <button class="weather__settings-button" type="button">
+                        <i class="fa-solid fa-gear"></i>
+                     </button>
+                </div>
                 </div>
         </header>
 
