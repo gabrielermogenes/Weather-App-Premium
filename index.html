@@ -1,91 +1,78 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Weather Premium — o clima, com a atmosfera que ele merece.">
     <title>Weather Premium</title>
-    <!-- CSS -->
-    <link rel="stylesheet" href="src/styles/vendor/reset.css">
-    <link rel="stylesheet" href="src/styles/base.css">
-    <link rel="stylesheet" href="src/styles/layouts/intro.css">
+ 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="src/assets/img/favicon.ico?v=2">
-
-    <!-- Bibliotecas -->
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+ 
+    <!-- CSS -->
+    <link rel="stylesheet" href="./src/styles/vendor/reset.css">
+    <link rel="stylesheet" href="./src/styles/base.css">
+    <link rel="stylesheet" href="./src/styles/layouts/intro.css">
+    <link rel="stylesheet" href="./src/styles/components/background.css">
+    <link rel="stylesheet" href="./src/styles/components/header.css">
+ 
+    <!-- Bibliotecas externas -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
 </head>
 <body>
-    <!-- Intro -->
-    <section class="intro" id="intro" aria-labelledby="intro-title">
-        <div class="intro__stars" aria-hidden="true"></div>
+    <div class="wheater">
 
-        <div class="intro__content">
+        <header class="weather__header">
+                <div class="weather__header-content">
+                    
+                    <h2 class="weather__header-tittle"> <i class="fa-solid fa-crown"></i> Weather Premium</h2>
+                    <!-- Search Bar -->
+                    <form class="header__search" role="search">
+                        <div class="header__search-content">
+                            <label for="search-input" class="header__search-label"> 
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </label>
 
-          <div class="intro__image">
-                <!-- Sol -->
-                <img
-                    class="intro__sun intro__svg"
-                    src="./src/assets/img/intro/weather-premium-sun.svg"
-                    alt=""
-                    aria-hidden="true"
-                />
+                            <input 
+                                type="search" 
+                                placeholder="Buscar cidade..."
+                                aria-label="Buscar cidade" 
+                                class="header__search-input" 
+                                id="search-input"
+                            >
 
-                <img
-                    class="intro__cloud intro__svg"
-                    src="./src/assets/img/intro/weather-premium-cloud.svg"
-                    alt=""
-                    aria-hidden="true"
-                />
+                            <button type="submit" aria-label="Usar minha localização">
+                                <i class="fa-solid fa-crosshairs"></i>
+                            </button>
+                        </div>
 
-            <div class="intro__lightning">
-                <img
-                    class="intro__svg"
-                    src="./src/assets/img/intro/weather-premium-lightning.svg"
-                    alt=""
-                    aria-hidden="true"
-                />
-                
-                  <img
-                    class="intro__svg"
-                    src="./src/assets/img/intro/weather-premium-lightning.svg"
-                    alt=""
-                    aria-hidden="true"
-                />
-                  <img
-                    class="intro__svg"
-                    src="./src/assets/img/intro/weather-premium-lightning.svg"
-                    alt=""
-                    aria-hidden="true"
-                />
-            </div>
-          </div>
+                    </form>
+        
+                    <!-- temporario Vai virar Buttons depois -->
+                    <ul>
+                        <li><a href="#"></a></li>
+                        <li><a href="#"></a></li>
+                        <li><a href="#"></a></li>
+                    </ul>
+                </div>
+        </header>
 
-          <div class="intro__container-texts">            
-            <h1 class="intro__title" id="intro-title" aria-label="Weather Premium">
-                <span class="intro__title-line" aria-hidden="true">
-                    <span class="intro__logo-letter intro__letter" style="--letter-index: 0">W</span><span data-split-letters>eather</span>
-                </span>
+        <main class="weather__main">
+        </main>
+    </div>
 
-                <span class="intro__title-line intro__text-letter" data-split-letters aria-hidden="true">
-                    Premium
-                </span>
-            </h1>
-
-            <p class="intro__description">
-                O clima, com a atmosfera que ele merece.
-            </p>
-
-            <div class="intro__slide-indicator" aria-hidden="true"></div>
-          </div>
-
-        <button class="intro__button" type="button">
-            <span class="intro__button-text">Explorar Clima</span>
-        </button>
-        </div>
-    </section>
-
-    <!-- Temporario -->
-     <script src="src/scripts/pages/animacao-intro-letra.js"></script>
-     <script src="src/scripts/pages/stars.js"></script>
+    <!-- Scripts da intro (defer garante execução após o parsing do DOM) -->
+    <script src="src/scripts/pages/animacao-intro-letra.js" defer></script>
+    <script src="src/scripts/pages/stars.js" defer></script>
+    
+    <!-- Script do botão -->
+    <script src="src/scripts/pages/intro-button.js" defer></script>
 </body>
 </html>
