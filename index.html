@@ -32,7 +32,7 @@
         <header class="weather__header">
                 <div class="weather__header-content">
                     <h2 class="weather__header-tittle"> <i class="fa-solid fa-cloud-sun"></i> Weather Premium</h2>
-                    <!-- Search Bar -->
+                         <!-- Search Bar -->
                     <form class="header__search" role="search">
                         <div class="header__search-content">
                             <label for="search-input" class="header__search-label"> 
@@ -54,17 +54,25 @@
 
                     </form>
         
-                    <!-- Botões de controle -->
-                <div class="weather__controls">
+                        <!-- Botões de controle -->
+                    <div class="weather__controls">
                     <div class="weather__controls-left">
                         <!-- Favorito, temperatura e tema -->
+                        <button class="weather__favorite-button"><i class="fa-regular fa-star"></i></button>
+
+                        <div class="weather__temperature-container">
+                            <button  class="weather__temperature-button  weather__temperature-button--active" type="button" data-unit="celsius" aria-pressed="true">ºC</button>
+                            <button class="weather__temperature-button weather__temperature--button" type="button" data-unit="fahrenheit" aria-pressed="false">ºF</button>
+                        </div>
+                         
+                        <button class="weather__theme-button" type="button"><i class="fa-regular fa-moon"></i></button>
                     </div>
 
                     <button class="weather__settings-button" type="button">
                         <i class="fa-solid fa-gear"></i>
                         <!-- Engrenagem -->
                      </button>
-                </div>
+                    </div>
                 </div>
         </header>
 
@@ -74,9 +82,12 @@
 
     <!-- Scripts da intro (defer garante execução após o parsing do DOM) -->
     <script src="src/scripts/pages/animacao-intro-letra.js" defer></script>
-    <script src="src/scripts/pages/stars.js" defer></script>
+    <script src="src/scripts/components/intro-stars.js" defer></script>
     
     <!-- Script do botão -->
     <script src="src/scripts/pages/intro-button.js" defer></script>
+    <!-- Temporario para Teste da troca de cor do botão -->
+    <script src="src/scripts/components/temperature-toggle.js" defer></script> 
+
 </body>
 </html>
