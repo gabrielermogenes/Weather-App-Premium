@@ -1,11 +1,11 @@
-.wheater{
+.weather{
     background: url(../../assets/Backround/Background.png) center/cover no-repeat border-box;
     min-width: 100vw;
     min-height: 100vh;
 }
 
 @media (max-width: 768px) {
-    .wheater{
+    .weather{
         background-size:  cover;
         background-position: center left;
         padding-inline: 20px;

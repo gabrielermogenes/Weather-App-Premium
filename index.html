@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Weather Premium — o clima, com a atmosfera que ele merece.">
     <title>Weather Premium</title>
- 
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="src/assets/img/favicon.ico?v=2">
- 
+
     <!-- CSS -->
     <link rel="stylesheet" href="./src/styles/vendor/reset.css">
     <link rel="stylesheet" href="./src/styles/base.css">
     <link rel="stylesheet" href="./src/styles/layouts/intro.css">
     <link rel="stylesheet" href="./src/styles/components/background.css">
     <link rel="stylesheet" href="./src/styles/components/header.css">
- 
+
     <!-- Bibliotecas externas -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link
@@ -27,67 +27,126 @@
     >
 </head>
 <body>
-    <div class="wheater">
 
+    <!-- Intro (preservada) -->
+    <!-- A section .intro está prevista em outros arquivos de layout e não foi alterada aqui -->
+
+    <!-- Aplicação principal -->
+    <div class="weather">
+
+        <!-- Header -->
         <header class="weather__header">
-                <div class="weather__header-content">
-                    <h2 class="weather__header-tittle"> <i class="fa-solid fa-cloud-sun"></i> Weather Premium</h2>
-                         <!-- Search Bar -->
-                    <form class="header__search" role="search">
-                        <div class="header__search-content">
-                            <label for="search-input" class="header__search-label"> 
-                                <i class="fa-solid fa-magnifying-glass"></i>
-                            </label>
+            <div class="weather__header-content">
 
-                            <input 
-                                type="search" 
-                                placeholder="Buscar cidade..."
-                                aria-label="Buscar cidade" 
-                                class="header__search-input" 
-                                id="search-input"
+                <h1 class="weather__header-title">
+                    <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
+                    Weather Premium
+                </h1>
+
+                <!-- Barra de pesquisa -->
+                <form
+                    class="header__search"
+                    role="search"
+                    aria-label="Pesquisar cidade"
+                >
+                    <div class="header__search-content">
+                        <label for="search-input" class="header__search-label">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        </label>
+
+                        <input
+                            id="search-input"
+                            class="header__search-input"
+                            type="search"
+                            placeholder="Buscar cidade..."
+                            aria-label="Buscar cidade"
+                        >
+
+                        <button
+                            class="header__search-button"
+                            type="button"
+                            aria-label="Usar minha localização"
+                            title="Usar minha localização"
+                        >
+                            <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Controles do header -->
+                <div class="weather__controls">
+                    <div class="weather__controls-left">
+
+                        <!-- Favorito -->
+                        <button
+                            class="weather__favorite-button"
+                            type="button"
+                            aria-label="Adicionar aos favoritos"
+                            title="Adicionar aos favoritos"
+                        >
+                            <i class="fa-regular fa-star" aria-hidden="true"></i>
+                        </button>
+
+                        <!-- Seletor de unidade (°C / °F) -->
+                        <div class="weather__temperature-container">
+                            <button
+                                class="weather__temperature-button weather__temperature-button--active"
+                                type="button"
+                                data-unit="celsius"
+                                aria-pressed="true"
                             >
+                                ºC
+                            </button>
 
-                            <button type="submit" aria-label="Usar minha localização" class="header__search-button">
-                                <i class="fa-solid fa-crosshairs"></i>
+                            <button
+                                class="weather__temperature-button"
+                                type="button"
+                                data-unit="fahrenheit"
+                                aria-pressed="false"
+                            >
+                                ºF
                             </button>
                         </div>
 
-                    </form>
-        
-                        <!-- Botões de controle -->
-                    <div class="weather__controls">
-                    <div class="weather__controls-left">
-                        <!-- Favorito, temperatura e tema -->
-                        <button class="weather__favorite-button"><i class="fa-regular fa-star"></i></button>
-
-                        <div class="weather__temperature-container">
-                            <button  class="weather__temperature-button  weather__temperature-button--active" type="button" data-unit="celsius" aria-pressed="true">ºC</button>
-                            <button class="weather__temperature-button weather__temperature--button" type="button" data-unit="fahrenheit" aria-pressed="false">ºF</button>
-                        </div>
-                         
-                        <button class="weather__theme-button" type="button"><i class="fa-regular fa-moon"></i></button>
+                        <!-- Alternar tema (placeholder) -->
+                        <button
+                            class="weather__theme-button"
+                            type="button"
+                            aria-label="Alternar tema"
+                            title="Alternar tema"
+                        >
+                            <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                        </button>
                     </div>
 
-                    <button class="weather__settings-button" type="button">
-                        <i class="fa-solid fa-gear"></i>
-                        <!-- Engrenagem -->
-                     </button>
-                    </div>
+                    <!-- Botão de configurações -->
+                    <button
+                        class="weather__settings-button"
+                        type="button"
+                        aria-label="Configurações"
+                        title="Configurações"
+                    >
+                        <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                    </button>
                 </div>
+
+            </div>
         </header>
 
-        <main class="weather__main">
-        </main>
+        <!-- Conteúdo principal (preservado) -->
+        <main class="weather__main"></main>
+
     </div>
 
     <!-- Scripts da intro (defer garante execução após o parsing do DOM) -->
     <script src="src/scripts/pages/animacao-intro-letra.js" defer></script>
     <script src="src/scripts/components/intro-stars.js" defer></script>
-    
-    <!-- Script do botão -->
+
+    <!-- Script do botão de início da intro -->
     <script src="src/scripts/pages/intro-button.js" defer></script>
-    <!-- Temporario para Teste da troca de cor do botão -->
-    <script src="src/scripts/components/temperature-toggle.js" defer></script> 
+
+    <!-- Temporário: teste da troca de cor do botão -->
+    <script src="src/scripts/components/temperature-toggle.js" defer></script>
 
 </body>
 </html>
