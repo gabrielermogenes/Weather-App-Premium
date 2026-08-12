@@ -1,62 +1,83 @@
-.weather__header{
-    height: auto;
-    border-radius: 15px;
-    padding: 10px 5px;
+.weather__header {
+    /* Posicionamento e layout */
     display: flex;
     align-items: center;
-    
 
-    /* Efeito Glass */
+    /* Dimensões e espaçamentos */
+    height: auto;
+    padding: 10px 5px;
+    border-radius: 15px;
+
+    /* Cores e fundos (efeito glass) */
     background: rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 
+    /* Bordas e efeitos */
     border: 1px solid rgba(255, 255, 255, 0.32);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    
 }
 
-.weather__header-content{
+.weather__header-content {
+    /* Layout interno */
     display: flex;
     flex-direction: column;
+
+    /* Dimensões e espaçamentos */
     width: 100%;
     padding: 3px 5px;
     border-radius: 20px;
- 
 }
 
 /* Search Bar */
 
 .header__search-content{
+    /* Layout da barra de busca */
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    flex-direction: row;
+
+    /* Dimensões e espaçamentos */
     gap: 10px;
+    padding: 5px 0 15px 0;
+
+    /* Bordas */
+    border-bottom: 1px solid #ffffff87;
 }
 
 .header__search-label{
+    /* Tipografia e aparência */
     font-size: 14px;
-    border-radius: 50%;
     color: #ffffff;
+
+    /* Layout */
     display: flex;
     align-items: center;
     justify-content: center;
+
+    /* Bordas */
+    border-radius: 50%;
 }
 
 .header__search-input{
+    /* Reset visual */
     border: none;
     outline: none;
     background-color: transparent;
+
+    /* Tipografia */
     font-size: 15px;
+    color: #ffffff;
+
+    /* Dimensões */
     height: 100%;
     width: 100%;
-    color: #ffffff;
-    /* Remover X */
+
+    /* Remover decorações nativas */
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
-  
 }
 
 .header__search-input::-webkit-search-decoration,
@@ -82,16 +103,141 @@
     display: block;
 }
 
-.weather__header-tittle{
+.weather__header-title{
+    /* Tipografia */
     color: #ffffff;
     font-family: var(--font-display);
     font-size: 1rem;
+    font-weight: 400;
+
+    /* Bordas e espaçamento */
     border-bottom: 1px solid #ffffff87;
     margin-bottom: 10px;
-    padding-block: 5px ;
+    padding-block: 5px;
+
+    /* Layout */
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
 }
 
-.weather__header-tittle i{
+.weather__header-title i{
     font-size: 1.4rem;
 }
+/* Buttons Styles*/
+.header__search-button {
+    color: #ffffff;
+    font-size: 1.05rem;
+    border-left: 1px solid #ffffff87;
+    padding-left: 5px;
+}
 
+.weather__controls{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 10px;
+}
+
+.weather__controls-left{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+}
+
+.weather__favorite-button{
+    /* Cores e fundo */
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    /* Bordas e efeito */
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+
+    /* Dimensões e espaçamento */
+    padding: 7px;
+    border-radius: 50%;
+
+    /* Tipografia e layout */
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.weather__temperature-container{
+    /* Fundo */
+    background: rgba(255, 255, 255, 0.086);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    /* Bordas */
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 20px;
+
+    /* Dimensões */
+    height: 25px;
+    width: 90px;
+    padding: 1px 1px;
+
+    /* Layout interno */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+}
+
+.weather__temperature-button{
+    /* Dimensões e espaçamento */
+    width: 90%;
+    border-radius: 20px;
+
+    /* Tipografia */
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    background: transparent;
+
+    /* Interação */
+    cursor: pointer;
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.weather__temperature-button--active {
+        color: #172554;
+        background-color: #6dd3ffc3;
+        box-shadow: 0 0 10px rgba(109, 213, 255, 0.45);
+}
+
+.weather__theme-button{
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    padding: 7px;
+    border-radius: 50%;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.weather__settings-button{
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    padding: 7px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
