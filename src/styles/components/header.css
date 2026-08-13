@@ -241,3 +241,30 @@
     align-items: center;
     justify-content: center;
 }
+
+/* Animação para troca de icon */
+.weather__theme-icon {
+    display: inline-block;
+    transform-origin: center;
+}
+
+.weather__theme-icon--changing {
+    animation: theme-icon-change 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes theme-icon-change {
+    0% {
+        opacity: 0;
+        transform: rotate(-35deg) scale(0.75);
+    }
+
+    65% {
+        opacity: 1;
+        transform: rotate(8deg) scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}

@@ -32,7 +32,7 @@
     <!-- A section .intro está prevista em outros arquivos de layout e não foi alterada aqui -->
 
     <!-- Aplicação principal -->
-    <div class="weather">
+    <div class="weather  weather--day">
 
         <!-- Header -->
         <header class="weather__header">
@@ -115,7 +115,7 @@
                             aria-label="Alternar tema"
                             title="Alternar tema"
                         >
-                            <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                            <i class="weather__theme-icon fa-regular fa-sun" aria-hidden="true"></i>
                         </button>
                     </div>
 
@@ -144,6 +144,9 @@
 
     <!-- Script do botão de início da intro -->
     <script src="src/scripts/pages/intro-button.js" defer></script>
+
+    <!-- Script Para botões de controle do Menu -->
+    <script src="src/scripts/components/theme-toggle.js" defer></script>
 
     <!-- Temporário: teste da troca de cor do botão -->
     <script src="src/scripts/components/temperature-toggle.js" defer></script>

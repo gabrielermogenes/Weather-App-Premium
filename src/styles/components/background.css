@@ -1,13 +1,64 @@
 .weather{
-    background: url(../../assets/Backround/Background.png) center/cover no-repeat border-box;
+    position: relative;
+    isolation: isolate;
+
     min-width: 100vw;
-    min-height: 100vh;
+    min-height: 100dvh;
 }
 
-@media (max-width: 768px) {
-    .weather{
-        background-size:  cover;
-        background-position: center left;
-        padding-inline: 20px;
+
+/* Configuração compartilhada das camadas */
+.weather::before,
+.weather::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
 }
+
+/* Fundo diurno — permanece como base */
+.weather::before {
+    background:
+        radial-gradient(
+            ellipse at 85% 15%,
+            rgba(0, 93, 112, 0.55),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #07172f 0%,
+            #06263e 52%,
+            #03495b 100%
+        );
+}
+
+/* Fundo noturno — aparece sobre o diurno */
+.weather::after {
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            circle at 85% 10%,
+            rgba(91, 72, 190, 0.2),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #020713 0%,
+            #071329 50%,
+            #171238 100%
+        );
+
+    transition: opacity 0.9s ease-in-out;
+}
+
+.weather--day::after {
+    opacity: 0;
+}
+
+.weather--night::after {
+    opacity: 1;
 }
