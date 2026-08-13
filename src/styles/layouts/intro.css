@@ -374,3 +374,7 @@
     opacity: 1;
   }
 }
+
+.intro--hidden {
+    display: none;
+}

@@ -1,6 +1,10 @@
-const intro = document.querySelector("#intro");
-const introButton = document.querySelector("#intro-button");
+const introSection = document.querySelector("#intro");
+const introStartButton = document.querySelector(".intro__button");
 
-introButton.addEventListener("click", () => {
-  intro.classList.add("intro--hidden");
-});
+function hideIntro() {
+    introSection.classList.add("intro--hidden");
+}
+
+if (introSection && introStartButton) {
+    introStartButton.addEventListener("click", hideIntro);
+}

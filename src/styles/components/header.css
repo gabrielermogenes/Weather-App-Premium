@@ -16,6 +16,10 @@
     /* Bordas e efeitos */
     border: 1px solid rgba(255, 255, 255, 0.32);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+
+   transition:
+    min-height 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .weather__header-content {
@@ -267,4 +271,10 @@
         opacity: 1;
         transform: rotate(0deg) scale(1);
     }
+}
+
+/* Teste */
+
+.weather__header--centered {
+    transform: translateY(calc(50dvh - 50%));
 }

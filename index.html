@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="./src/styles/layouts/intro.css">
     <link rel="stylesheet" href="./src/styles/components/background.css">
     <link rel="stylesheet" href="./src/styles/components/header.css">
+    <link rel="stylesheet" href="./src/styles/layouts/weather.css">
 
     <!-- Bibliotecas externas -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -35,7 +36,7 @@
     <div class="weather  weather--day">
 
         <!-- Header -->
-        <header class="weather__header">
+        <header class="weather__header  weather__header--centered">
             <div class="weather__header-content">
 
                 <h1 class="weather__header-title">
@@ -134,13 +135,16 @@
         </header>
 
         <!-- Conteúdo principal (preservado) -->
-        <main class="weather__main"></main>
+        <main class="weather__main">
+           
+        </main>
 
     </div>
 
     <!-- Scripts da intro (defer garante execução após o parsing do DOM) -->
     <script src="src/scripts/pages/animacao-intro-letra.js" defer></script>
     <script src="src/scripts/components/intro-stars.js" defer></script>
+    <script src="src/scripts/pages/weather-state.js" defer></script>
 
     <!-- Script do botão de início da intro -->
     <script src="src/scripts/pages/intro-button.js" defer></script>
