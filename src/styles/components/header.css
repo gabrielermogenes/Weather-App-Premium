@@ -16,6 +16,10 @@
     /* Bordas e efeitos */
     border: 1px solid rgba(255, 255, 255, 0.32);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+
+   transition:
+    min-height 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .weather__header-content {
@@ -202,9 +206,9 @@
     /* Interação */
     cursor: pointer;
     transition:
-        color 0.25s ease,
-        background-color 0.25s ease,
-        box-shadow 0.25s ease;
+        color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .weather__temperature-button--active {
@@ -240,4 +244,37 @@
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* Animação para troca de icon */
+.weather__theme-icon {
+    display: inline-block;
+    transform-origin: center;
+}
+
+.weather__theme-icon--changing {
+    animation: theme-icon-change 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes theme-icon-change {
+    0% {
+        opacity: 0;
+        transform: rotate(-35deg) scale(0.75);
+    }
+
+    65% {
+        opacity: 1;
+        transform: rotate(8deg) scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+/* Teste */
+
+.weather__header--centered {
+    transform: translateY(calc(50dvh - 50%));
 }

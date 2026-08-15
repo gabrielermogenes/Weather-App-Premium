@@ -1,0 +1,27 @@
+/* Controla a aparição do conteúdo principal */
+.weather__main {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(2rem);
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease,
+        visibility 0.5s;
+}
+
+.weather--has-data .weather__main {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+
+    transition-delay: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .weather__main {
+        transition: none;
+    }
+}
