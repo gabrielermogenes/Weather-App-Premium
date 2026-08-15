@@ -23,3 +23,5 @@ function handleSearch(event) {
 if (weatherApp && weatherHeader && searchForm && searchInput) {
     searchForm.addEventListener("submit", handleSearch);
 }
+
+// script para estudo
