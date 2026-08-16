@@ -36,7 +36,8 @@
     <div class="weather  weather--day">
 
         <!-- Header -->
-        <header class="weather__header  weather__header--centered">
+          <!-- weather__header--centered CLASS PARA CENTRALIZAR -->
+        <header class="weather__header ">
             <div class="weather__header-content">
 
                 <h1 class="weather__header-title">
@@ -144,7 +145,6 @@
     <!-- Scripts da intro (defer garante execução após o parsing do DOM) -->
     <script src="src/scripts/pages/animacao-intro-letra.js" defer></script>
     <script src="src/scripts/components/intro-stars.js" defer></script>
-    <script src="src/scripts/pages/weather-state.js" defer></script>
 
     <!-- Script do botão de início da intro -->
     <script src="src/scripts/pages/intro-button.js" defer></script>
@@ -155,8 +155,12 @@
     <!-- Temporário: teste da troca de cor do botão -->
     <script src="src/scripts/components/temperature-toggle.js" defer></script>
 
-    <!-- Estudo -->
-    <script src="src/scripts/estudo/javascript-basico.js" defer></script>
+    <!-- Script para a API do clima -->
+    <script
+        src="src/scripts/pages/weather-state.js"
+        type="module"
+        defer
+    ></script>
 
 </body>
 </html>
