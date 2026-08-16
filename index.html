@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="./src/styles/components/background.css">
     <link rel="stylesheet" href="./src/styles/components/header.css">
     <link rel="stylesheet" href="./src/styles/layouts/weather.css">
+    <link rel="stylesheet" href="./src/styles/components/cards.css">
 
     <!-- Bibliotecas externas -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -37,7 +38,7 @@
 
         <!-- Header -->
           <!-- weather__header--centered CLASS PARA CENTRALIZAR -->
-        <header class="weather__header ">
+        <header class="weather__header">
             <div class="weather__header-content">
 
                 <h1 class="weather__header-title">
@@ -137,7 +138,58 @@
 
         <!-- Conteúdo principal (preservado) -->
         <main class="weather__main">
+            <!-- Bloco 1 -->
+            <section class="weather__main-content">
+                    <!-- Card 1 -->
+                <div class="current-weather__container">
+                    <header class="current-weather__header-content">
+                        <div class="current-weather__info">
+                            <h2 class="current-weather__city-name">São Paulo <span class="current-weather__city-icon"><i class="fa-solid fa-location-dot"></i></span></h2>
+                            <p class="current-weather__country">Brasil</p>
+                        </div>
 
+                        <div class="current-weather__date-time">
+                            <p class="current-weather__time">15:27</p>
+                            <p class="current-weather__date">dom, 16 ago</p>
+                        </div>
+                    </header>
+
+                   <section class="current-weather__details">
+                        <div class="current-weather__reading">
+                            <!-- Icon/svg que troca de acordo com tempo -->
+                            <img class="current-weather__icon" src="./src/assets/img/svgs/sun.svg" alt="" data-weather-icon>
+                            <p class="current-weather__temperature" data-weather-temperature>25 <span>º</span></p>
+                        </div>
+
+                        <div class="current-weather__summary">
+                            <p class="current-weather__condition">Ensolarado</p>
+                            <p class="current-weather__feels-like">Sensação de 29º</p>
+                           
+                            <div class="current-weather__min-max">
+                                <p class="current-weather__min">Mín <span class="current-weather__min-max-span" data-weather-min>19º</span></p>
+                                <p class="current-weather__max">Máx <span class="current-weather__min-max-span" data-weather-max>28º</span></p>
+                            </div>
+                        </div>
+                   </section> 
+
+                   <div class="current-weather__insight">
+                        <span class="current-weather__insight-icon" data-weather-insight-icon><i class="fa-solid fa-sun"></i></span>
+                        <p class="current-weather__insight-text" data-weather-insight-text>
+                             Tarde agradável com céu limpo e boa visibilidade.
+                        </p>
+                   </div>
+                </div>
+                    <!-- Card 2 -->
+                <div class="current-weather__container current-weather--smart-summary">
+                    <span class="current-weather__smart-summary-icon" data-weather-summary-icon><i class="fa-solid fa-book"></i></span>
+                    <p class="current-weather__smart-summary-text">
+                        <strong>Resumo Inteligente:</strong>
+                        <span data-weather-summary-text>Índice UV elevado — use protetor solar durante a tarde.</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Bloco 2 -->
         </main>
 
     </div>

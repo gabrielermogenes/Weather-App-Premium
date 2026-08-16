@@ -1,7 +1,7 @@
 /* Controla a aparição do conteúdo principal */
 .weather__main {
-    opacity: 0;
-    visibility: hidden;
+    /* opacity: 0; */
+    /* visibility: hidden; */
     transform: translateY(2rem);
     pointer-events: none;
 
@@ -9,6 +9,8 @@
         opacity 0.5s ease,
         transform 0.5s ease,
         visibility 0.5s;
+
+    padding-inline: 10px;
 }
 
 .weather--has-data .weather__main {
@@ -25,3 +27,27 @@
         transition: none;
     }
 }
+
+/* ---------------------------------  */
+
+.weather__main-content{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.current-weather__container{
+        /* Cores e fundos (efeito glass escuro) */
+    background: rgba(24, 24, 24, 0.35);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+        /* Bordas e efeitos */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+
+        /* Dimensões e espaçamentos */
+    padding: 15px;
+}
+

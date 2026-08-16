@@ -1,0 +1,152 @@
+/*  Card 1 */
+        /* header */
+.current-weather__header-content{
+        /* Posicionamento e layout */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+
+    /* Tipografia */
+    color: white;
+}
+
+.current-weather__city-name{
+    display: flex;
+    align-items: top;
+    gap: 5px;
+
+}
+
+.current-weather__city-icon{
+    font-size: 12px;
+}
+
+.current-weather__date-time{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+}
+
+.current-weather__time{
+    font-size: 19px;
+    font-family: "Cabin Sketch", sans-serif;
+}
+
+.current-weather__date{
+    font-weight: 200;
+}
+/* Details */
+
+.current-weather__details{
+    color: white;
+}
+
+.current-weather__reading{
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding-block: 20px;
+}
+
+.current-weather__icon{
+    width: 70px;
+}
+
+.current-weather__temperature{
+    font-size: 4rem;
+    font-family: "Space Grotesk";
+    display: flex;
+    gap: 5px;
+}
+
+.current-weather__temperature span{
+    font-size: 2.5rem;
+    padding-top: 7px;
+}
+
+.current-weather__summary{
+   padding-bottom: 20px;
+}
+
+.current-weather__condition{
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.current-weather__feels-like{
+    font-weight: 200;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+.current-weather__min-max{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14.6px;
+    letter-spacing: 1px;
+    font-weight: 200;
+}
+
+.current-weather__min-max-span{
+    font-weight: 700;
+}
+
+.current-weather__insight{
+        /* Posicionamento e layout */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+          /* Cores e fundos (efeito glass escuro) */
+    background: rgba(255, 254, 254, 0.122);
+    color: white;
+
+
+            /* Bordas e efeitos */
+    border: 1px solid rgba(255, 255, 255, 0.288);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+
+        /* Dimensões e espaçamentos */
+    padding: 15px;
+    margin-bottom: 20px;
+
+}
+
+.current-weather__insight-icon{
+    font-size: 1rem;
+    color: rgb(16, 109, 210);
+}
+
+.current-weather__insight-text{
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+/* Card 2 */
+
+.current-weather--smart-summary{
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.current-weather__smart-summary-icon{
+    background-color: rgba(16, 110, 210, 0.316);
+    border: 1px solid #ffffff1c;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.current-weather__smart-summary-text{
+    font-size: 0.9rem;
+}
