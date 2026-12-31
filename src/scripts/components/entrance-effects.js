@@ -19,7 +19,7 @@ export function startEntrances() {
     window.AOS.init({
         duration: 700,
         easing: "ease-out-cubic",
-        once: true,  // anima só na primeira vez que aparece
+        once: true, // anima só na primeira vez que aparece
         offset: 20,
         disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
     });

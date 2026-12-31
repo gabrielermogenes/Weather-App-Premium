@@ -3,22 +3,22 @@
    No celular tudo segue empilhado; aqui os cards viram uma grade.
    ========================================================================== */
 
-@media (min-width: 720px){
+@media (min-width: 720px) {
     .weather__header,
-    .weather__main{
+    .weather__main {
         max-width: 860px;
     }
 
-    .weather__header{
+    .weather__header {
         width: calc(100% - 40px);
         margin-top: 20px;
     }
 
-    .weather__header--centered{
+    .weather__header--centered {
         max-width: 640px;
     }
 
-    .weather__main{
+    .weather__main {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-areas:
@@ -35,77 +35,91 @@
     /* As seções "somem" da grade para cada card poder ocupar o seu lugar */
     .weather__forecast,
     .weather__golden-hour,
-    .weather__extras{
+    .weather__extras {
         display: contents;
     }
 
-    .weather__main-content{ grid-area: agora; }
-    .weather__forecast .forecast__card{ grid-area: dias; }
-    .weather__forecast .forecast--card{ grid-area: horas; }
-    .golden-hour__card{ grid-area: vento; }
-    .golden-hour__card--sun{ grid-area: sol; }
-    .cities{ grid-area: cidades; }
-    .details{ grid-area: detalhes; }
+    .weather__main-content {
+        grid-area: agora;
+    }
+    .weather__forecast .forecast__card {
+        grid-area: dias;
+    }
+    .weather__forecast .forecast--card {
+        grid-area: horas;
+    }
+    .golden-hour__card {
+        grid-area: vento;
+    }
+    .golden-hour__card--sun {
+        grid-area: sol;
+    }
+    .cities {
+        grid-area: cidades;
+    }
+    .details {
+        grid-area: detalhes;
+    }
 
     .weather__main .forecast__card,
-    .weather__main .golden-hour__card{
+    .weather__main .golden-hour__card {
         padding: 20px;
     }
 
     .cities,
-    .details{
+    .details {
         color: #ffffff;
     }
 
-    .details{
+    .details {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
     }
 
-    .detail-card__value{
+    .detail-card__value {
         font-size: 1.9rem;
     }
 
-    .forecast__card-header{
+    .forecast__card-header {
         gap: 12px;
     }
 
-    .forecast__card-title{
+    .forecast__card-title {
         font-size: 1rem;
     }
 
-    .forecast__card-more{
+    .forecast__card-more {
         font-size: 0.85rem;
     }
 
     /* O botão fica no pé do card, alinhado com o card do lado */
-    .weather__forecast .forecast__card:not(.forecast--card){
+    .weather__forecast .forecast__card:not(.forecast--card) {
         display: flex;
         flex-direction: column;
     }
 
-    .forecast__card-details{
+    .forecast__card-details {
         flex: 1;
         display: flex;
         flex-direction: column;
         justify-content: space-evenly;
     }
 
-    .golden-hour__card--sun{
+    .golden-hour__card--sun {
         justify-content: space-between;
     }
 
-    .golden-hour__card:not(.golden-hour__card--sun){
+    .golden-hour__card:not(.golden-hour__card--sun) {
         justify-content: center;
         gap: 32px;
     }
 
-    .compass{
+    .compass {
         width: 130px;
         height: 130px;
     }
 
-    .golden-hour__parag{
+    .golden-hour__parag {
         margin-block: 10px;
         font-size: 1rem;
     }
@@ -116,8 +130,8 @@
    Em cima, o tempo de agora ao lado das 24 horas; embaixo, o resto.
    ========================================================================== */
 
-@media (min-width: 1080px){
-    .weather{
+@media (min-width: 1080px) {
+    .weather {
         display: flow-root; /* a margem do header fica dentro, sem criar rolagem à toa */
         --ui-scale: 1; /* aumenta tudo nos monitores grandes (ver o fim do arquivo) */
         --page-width: 2100px;
@@ -125,7 +139,7 @@
     }
 
     /* Header em uma linha só: nome, busca e controles */
-    .weather__header{
+    .weather__header {
         width: calc(100% - var(--page-margin) * 2);
         max-width: calc(var(--page-width) - var(--page-margin) * 2);
         padding: 8px 16px;
@@ -133,63 +147,63 @@
         zoom: var(--ui-scale);
     }
 
-    .weather__header--centered{
+    .weather__header--centered {
         max-width: 860px;
         transform: translateY(calc(50dvh / var(--ui-scale) - 50% - 20px));
     }
 
-    .weather__header-content{
+    .weather__header-content {
         display: grid;
         grid-template-columns: 1fr minmax(0, 640px) 1fr;
         align-items: center;
         column-gap: 32px;
     }
 
-    .weather__header--centered .weather__header-content{
+    .weather__header--centered .weather__header-content {
         grid-template-columns: auto minmax(0, 1fr) auto;
     }
 
-    .weather__header-title{
+    .weather__header-title {
         margin: 0;
         border: 0;
         font-size: 1.15rem;
         white-space: nowrap;
     }
 
-    .header__search-content{
+    .header__search-content {
         padding: 8px 14px;
         border: 1px solid rgba(255, 255, 255, 0.28);
         border-radius: 24px;
         background: rgba(0, 0, 0, 0.16);
     }
 
-    .header__search-content:focus-within{
+    .header__search-content:focus-within {
         border-color: #ffffff;
     }
 
-    .header__search-button{
+    .header__search-button {
         padding-left: 12px;
     }
 
-    .weather__controls{
+    .weather__controls {
         justify-content: flex-end;
         gap: 15px;
         padding: 0;
     }
 
-    .header__status{
+    .header__status {
         grid-column: 2;
         grid-row: 2;
         padding: 6px 14px 0;
     }
 
-    .daily-modal{
+    .daily-modal {
         max-height: calc(100dvh / var(--ui-scale) - 20px);
         zoom: var(--ui-scale);
     }
 
     /* Notebook: três colunas, com os detalhes em uma faixa embaixo */
-    .weather__main{
+    .weather__main {
         max-width: var(--page-width);
         padding: 0 var(--page-margin) 24px;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -203,16 +217,16 @@
     }
 
     /* O vento e o sol já têm um card grande na mesma tela */
-    .detail-card--repeated{
+    .detail-card--repeated {
         display: none;
     }
 
-    .details{
+    .details {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     /* --- Tempo de agora: sem caixa, direto sobre o céu animado --- */
-    .weather__main .current-weather__container:not(.current-weather--smart-summary){
+    .weather__main .current-weather__container:not(.current-weather--smart-summary) {
         flex: 1;
         display: flex;
         flex-direction: column;
@@ -225,32 +239,32 @@
         text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
     }
 
-    .current-weather__header-content{
+    .current-weather__header-content {
         align-items: flex-start;
         gap: 16px;
     }
 
-    .current-weather__city-name{
+    .current-weather__city-name {
         display: block; /* nome longo quebra a linha e o alfinete vai junto */
         font-size: 2rem;
         line-height: 1.15;
     }
 
-    .current-weather__city-icon{
+    .current-weather__city-icon {
         display: inline-flex;
     }
 
-    .current-weather__time{
+    .current-weather__time {
         font-size: 1.6rem;
         line-height: 1.4;
     }
 
-    .current-weather__date{
+    .current-weather__date {
         white-space: nowrap;
     }
 
     /* Temperatura e condição lado a lado; se não couber, a condição desce */
-    .current-weather__details{
+    .current-weather__details {
         flex: 1;
         display: flex;
         flex-wrap: wrap;
@@ -260,31 +274,31 @@
         padding-block: 12px;
     }
 
-    .current-weather__reading{
+    .current-weather__reading {
         gap: 14px;
         padding: 0;
     }
 
-    .current-weather__summary{
+    .current-weather__summary {
         padding: 0;
     }
 
-    .current-weather__icon{
+    .current-weather__icon {
         width: 112px;
     }
 
-    .current-weather__temperature{
+    .current-weather__temperature {
         font-size: 7.5rem;
         font-weight: 300;
         line-height: 1;
         letter-spacing: -0.05em;
     }
 
-    .current-weather__temperature span{
+    .current-weather__temperature span {
         font-size: 3rem;
     }
 
-    .current-weather__condition{
+    .current-weather__condition {
         font-size: 1.6rem;
         line-height: 1.3;
     }
@@ -292,13 +306,13 @@
     .current-weather__feels-like,
     .current-weather__min-max,
     .current-weather__insight-text,
-    .current-weather__smart-summary-text{
+    .current-weather__smart-summary-text {
         font-size: 1rem;
         font-weight: 400;
         letter-spacing: 0;
     }
 
-    .current-weather__insight{
+    .current-weather__insight {
         margin: 0;
         padding: 0;
         border: 0;
@@ -307,44 +321,44 @@
     }
 
     /* --- 24 horas: o gráfico estica até preencher o card (forecast-card-24h.js) --- */
-    .weather__main .forecast--card{
+    .weather__main .forecast--card {
         display: flex;
         flex-direction: column;
         gap: 8px;
     }
 
-    .forecast--card .forecast__scroll-wrapper{
+    .forecast--card .forecast__scroll-wrapper {
         flex: 1;
         min-height: 200px;
         overflow-y: hidden;
         contain: size; /* o gráfico segue o tamanho do card, e não o contrário */
     }
 
-    .forecast__svg-line .forecast__svg-area{
+    .forecast__svg-line .forecast__svg-area {
         display: block;
     }
 
     /* O "Mais detalhes" do topo já abre o mesmo pop-up */
-    .forecast__card-button{
+    .forecast__card-button {
         display: none;
     }
 
-    .forecast__card-details{
+    .forecast__card-details {
         margin-bottom: 0;
     }
 
-    .forecast__card-lines{
+    .forecast__card-lines {
         flex: 1;
         padding-block: 10px;
     }
 
     /* --- Cidades: a lista rola por dentro, sem empurrar o painel --- */
-    .cities{
+    .cities {
         display: flex;
         flex-direction: column;
     }
 
-    .cities__list{
+    .cities__list {
         flex: 1;
         min-height: 130px;
         contain: size;
@@ -356,8 +370,8 @@
 }
 
 /* Tela larga: tudo em duas faixas, do tamanho da janela */
-@media (min-width: 1800px){
-    .weather__main{
+@media (min-width: 1800px) {
+    .weather__main {
         grid-template-columns: minmax(0, 8fr) minmax(0, 6fr) repeat(2, minmax(0, 5fr));
         grid-template-rows: minmax(340px, 1fr) auto minmax(190px, 0.55fr);
         grid-template-areas:
@@ -367,69 +381,69 @@
         min-height: min(calc(100dvh / var(--ui-scale) - 108px), 1040px);
     }
 
-    .details{
+    .details {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .current-weather__icon{
+    .current-weather__icon {
         width: 128px;
     }
 
-    .current-weather__temperature{
+    .current-weather__temperature {
         font-size: 9rem;
     }
 
     /* Sempre lado a lado: um texto comprido quebra a linha em vez de aumentar o painel */
-    .current-weather__details{
+    .current-weather__details {
         flex-wrap: nowrap;
         gap: 24px;
     }
 
-    .current-weather__reading{
+    .current-weather__reading {
         flex-shrink: 0;
     }
 
-    .current-weather__summary{
+    .current-weather__summary {
         min-width: 0;
     }
 
-    .current-weather__condition{
+    .current-weather__condition {
         font-size: 1.45rem;
         hyphens: auto;
     }
 
-    .sun-chart{
+    .sun-chart {
         max-width: 460px;
     }
 
-    .weather__main .golden-hour__card:not(.golden-hour__card--sun){
+    .weather__main .golden-hour__card:not(.golden-hour__card--sun) {
         padding: 14px 16px;
         gap: 24px;
     }
 
-    .detail-card{
+    .detail-card {
         min-height: 186px;
     }
 
-    .detail-card__gauge{
+    .detail-card__gauge {
         width: 92px;
     }
 
-    .compass{
+    .compass {
         width: 120px;
         height: 120px;
     }
 }
 
 /* Monitores grandes e ultrawide: aumenta tudo junto, em vez de sobrar espaço */
-@media (min-width: 2200px) and (min-height: 1050px){
-    .weather{
+@media (min-width: 2200px) and (min-height: 1050px) {
+    .weather {
         --ui-scale: 1.2;
     }
 }
 
-@media (min-width: 3000px) and (min-height: 1150px){
-    .weather{
+@media (min-width: 3000px) and (min-height: 1150px) {
+    .weather {
         --ui-scale: 1.35;
     }
 }

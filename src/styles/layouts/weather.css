@@ -30,34 +30,32 @@
 
 /* ---------------------------------  */
 
-.weather__main-content{
+.weather__main-content {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.current-weather__container{
-        /* Cores e fundos (efeito glass escuro) */
+.current-weather__container {
+    /* Cores e fundos (efeito glass escuro) */
     background: rgba(24, 24, 24, 0.35);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 
-        /* Bordas e efeitos */
+    /* Bordas e efeitos */
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 15px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 
-        /* Dimensões e espaçamentos */
+    /* Dimensões e espaçamentos */
     padding: 15px;
 }
 
-
 /* Bloco 2 */
 
-.weather__forecast{
+.weather__forecast {
     display: flex;
     flex-direction: column;
     gap: 20px;
     margin-top: 20px;
-    
 }

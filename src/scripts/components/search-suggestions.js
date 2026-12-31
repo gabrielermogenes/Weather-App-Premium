@@ -8,11 +8,11 @@ const searchInput = document.getElementById("search-input");
 const suggestionsList = document.getElementById("search-suggestions");
 
 const MIN_LETTERS = 2;
-const TYPING_DELAY = 200;   // espera a pessoa parar de digitar antes de buscar
+const TYPING_DELAY = 200; // espera a pessoa parar de digitar antes de buscar
 const MAX_SUGGESTIONS = 7;
 const MAX_KNOWN_PLACES = 3; // países e estados, para sobrar lugar para as cidades
 
-const BIG_CITY = 50000;       // habitantes
+const BIG_CITY = 50000; // habitantes
 
 const ICONS = { country: "fa-earth-americas", state: "fa-map", city: "fa-location-dot" };
 
@@ -22,7 +22,12 @@ let searchVersion = 0; // só a busca mais recente pode mexer na lista
 let typingTimer = null;
 
 // "São Tomé" → "sao tome", para achar mesmo sem acento
-const simplify = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const simplify = (text) =>
+    text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
 
 // "Moscovo" → "Moscou". O país evita trocar a Nova Iorque do Maranhão
 function translate(name, country) {
@@ -66,8 +71,8 @@ const knownPlaces = [
 ];
 
 function findKnownPlaces(text) {
-    const matches = knownPlaces.filter(({ aliases }) =>
-        aliases.some((name) => ` ${simplify(name)}`.includes(` ${text}`)) // começo de qualquer palavra
+    const matches = knownPlaces.filter(
+        ({ aliases }) => aliases.some((name) => ` ${simplify(name)}`.includes(` ${text}`)) // começo de qualquer palavra
     );
 
     const startsWithText = ({ label }) => simplify(label).startsWith(text);
@@ -101,10 +106,12 @@ export async function findPlaces(typed) {
 
     // Tira as repetidas
     const keys = new Set();
-    return ordered.filter(({ type, city }) => {
-        const key = `${type === "city" ? "" : type}${getCityKey(city)}`;
-        return !keys.has(key) && keys.add(key);
-    }).slice(0, MAX_SUGGESTIONS);
+    return ordered
+        .filter(({ type, city }) => {
+            const key = `${type === "city" ? "" : type}${getCityKey(city)}`;
+            return !keys.has(key) && keys.add(key);
+        })
+        .slice(0, MAX_SUGGESTIONS);
 }
 
 function getDescription({ type, city }) {

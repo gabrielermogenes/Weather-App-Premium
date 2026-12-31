@@ -9,14 +9,14 @@ let lastChartData = null;
 
 // 📈 FUNÇÃO QUE DESENHA O GRÁFICO
 function drawChart(combinedData) {
-    const listContainer = document.querySelector('.hourly-forecast-list') || document.getElementById('hourly-list');
-    const svgElement = document.querySelector('.hourly-forecast-svg') || document.getElementById('hourly-svg');
-    
+    const listContainer = document.querySelector(".hourly-forecast-list") || document.getElementById("hourly-list");
+    const svgElement = document.querySelector(".hourly-forecast-svg") || document.getElementById("hourly-svg");
+
     if (!listContainer || !svgElement) return;
     const scrollPosition = chartWrapper.scrollLeft;
-    listContainer.innerHTML = '';
-    
-    let svgPath = '';
+    listContainer.innerHTML = "";
+
+    let svgPath = "";
     // Em tela larga as 24 horas dividem o card inteiro; nas outras, 60px cada e rolagem
     const spaceForEach = chartWrapper.clientWidth / combinedData.length;
     const fitsAll = spaceForEach >= 42;
@@ -29,38 +29,38 @@ function drawChart(combinedData) {
 
     // Ajuste das alturas do layout
     const containerHeight = Math.max(160, chartWrapper.offsetHeight - (fitsAll ? 0 : 16)); // 16px para a barra de rolagem
-    const graphStartY = 30; 
+    const graphStartY = 30;
     const graphHeight = containerHeight - (fitsAll ? 140 : 120); // o resto fica para os números, ícones e horas
 
     // Cria as divs para todos os pontos
     combinedData.forEach((item, index) => {
-        const div = document.createElement('div');
-        div.style.display = 'flex';
-        div.style.flexDirection = 'column';
-        div.style.position = 'relative'; 
+        const div = document.createElement("div");
+        div.style.display = "flex";
+        div.style.flexDirection = "column";
+        div.style.position = "relative";
         div.style.width = `${itemWidth}px`;
         div.style.height = `${containerHeight}px`;
-        div.style.flexShrink = '0';
+        div.style.flexShrink = "0";
 
         validTempPoints.push({ index: index, temp: item.temp, div: div, item: item });
         listContainer.appendChild(div);
     });
 
     if (validTempPoints.length > 0) {
-        const temps = validTempPoints.map(p => p.temp);
+        const temps = validTempPoints.map((p) => p.temp);
         const minTemp = Math.min(...temps);
         const maxTemp = Math.max(...temps);
-        const tempRange = (maxTemp - minTemp) || 1;
+        const tempRange = maxTemp - minTemp || 1;
 
         validTempPoints.forEach((point, i) => {
-            const x = (point.index * itemWidth) + (itemWidth / 2);
+            const x = point.index * itemWidth + itemWidth / 2;
             const yOffset = ((point.temp - minTemp) / tempRange) * graphHeight;
             const y = graphStartY + graphHeight - yOffset;
-            
+
             svgPath += i === 0 ? `M ${x} ${y} ` : `L ${x} ${y} `;
 
             // O QUE FICA NO TOPO (TEXTO DO SOL OU TEMPERATURA)
-            let topContent = '';
+            let topContent = "";
             if (point.item.isSunEvent) {
                 topContent = `
                     <!-- TEXTO DO SOL (white-space: nowrap impede quebrar a linha, translateX centraliza perfeito) -->
@@ -80,7 +80,7 @@ function drawChart(combinedData) {
             // JUNTA O TOPO COM A BASE (IGUAL PARA TODOS AGORA)
             point.div.innerHTML = `
                 ${topContent}
-                
+
                 <!-- ÍCONE E VENTO (USANDO FLEXBOX PARA CENTRALIZAR PERFEITAMENTE) -->
                 <div style="position: absolute; bottom: 25px; left: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 45px;">
                      ${weatherIcon(point.item.style, "forecast__hour-icon")}
@@ -119,7 +119,7 @@ export function renderHourlyForecast(weatherData) {
     const forecastData = [];
     let endTimeIndex = startIndex + 23;
     if (endTimeIndex >= weatherData.hourly.time.length) endTimeIndex = weatherData.hourly.time.length - 1;
-    
+
     for (let i = 0; i < 24; i++) {
         const dataIndex = startIndex + i;
         if (weatherData.hourly.time[dataIndex]) {
@@ -127,11 +127,11 @@ export function renderHourlyForecast(weatherData) {
             const hourOnly = fullTime.substring(11, 16);
             const isDay = weatherData.hourly.is_day[dataIndex];
             const weatherCode = weatherData.hourly.weather_code[dataIndex];
-            const style = getWeatherStyle(weatherCode, isDay); 
+            const style = getWeatherStyle(weatherCode, isDay);
 
             forecastData.push({
                 fullTime: fullTime,
-                time: i === 0 ? 'Agora' : formatClock(hourOnly, { compact: true }),
+                time: i === 0 ? "Agora" : formatClock(hourOnly, { compact: true }),
                 temp: weatherData.hourly.temperature_2m[dataIndex],
                 style: style,
                 wind: formatWind(weatherData.hourly.wind_speed_10m[dataIndex], 1)
@@ -141,23 +141,23 @@ export function renderHourlyForecast(weatherData) {
 
     const startTimeString = weatherData.hourly.time[startIndex];
     const endTimeString = weatherData.hourly.time[endTimeIndex];
-    
+
     const sunEvents = [];
     const addSunEvent = (isoString, label) => {
-        if(isoString >= startTimeString && isoString <= endTimeString) {
+        if (isoString >= startTimeString && isoString <= endTimeString) {
             sunEvents.push({
                 isSunEvent: true,
-                fullTime: isoString, 
+                fullTime: isoString,
                 time: formatClock(isoString),
                 label: label,
-                wind: '' // Será preenchido abaixo
+                wind: "" // Será preenchido abaixo
             });
         }
     };
-    
+
     // Percorre todos os dias; addSunEvent só aceita os que caem nas próximas 24 horas
-    weatherData.daily.sunrise.forEach(time => addSunEvent(time, 'Nascer do sol'));
-    weatherData.daily.sunset.forEach(time => addSunEvent(time, 'Pôr do sol'));
+    weatherData.daily.sunrise.forEach((time) => addSunEvent(time, "Nascer do sol"));
+    weatherData.daily.sunset.forEach((time) => addSunEvent(time, "Pôr do sol"));
 
     let combinedData = [...forecastData, ...sunEvents];
     combinedData.sort((a, b) => a.fullTime.localeCompare(b.fullTime));
@@ -165,26 +165,33 @@ export function renderHourlyForecast(weatherData) {
     // MÁGICA AQUI: O evento do sol "copia" a temperatura, vento e ícone da hora mais próxima!
     for (let i = 0; i < combinedData.length; i++) {
         if (combinedData[i].isSunEvent) {
-            let refTemp = 0; let refWind = ''; let refStyle = null;
+            let refTemp = 0;
+            let refWind = "";
+            let refStyle = null;
             let found = false;
-            
+
             // Procura a hora anterior
-            for(let j = i-1; j >= 0; j--) {
-                if(!combinedData[j].isSunEvent) {
-                    refTemp = combinedData[j].temp; refWind = combinedData[j].wind; refStyle = combinedData[j].style;
-                    found = true; break;
+            for (let j = i - 1; j >= 0; j--) {
+                if (!combinedData[j].isSunEvent) {
+                    refTemp = combinedData[j].temp;
+                    refWind = combinedData[j].wind;
+                    refStyle = combinedData[j].style;
+                    found = true;
+                    break;
                 }
             }
             // Se não achar (raro), procura a hora seguinte
-            if(!found) {
-                for(let j = i+1; j < combinedData.length; j++) {
-                    if(!combinedData[j].isSunEvent) {
-                        refTemp = combinedData[j].temp; refWind = combinedData[j].wind; refStyle = combinedData[j].style;
+            if (!found) {
+                for (let j = i + 1; j < combinedData.length; j++) {
+                    if (!combinedData[j].isSunEvent) {
+                        refTemp = combinedData[j].temp;
+                        refWind = combinedData[j].wind;
+                        refStyle = combinedData[j].style;
                         break;
                     }
                 }
             }
-            
+
             combinedData[i].temp = refTemp;
             combinedData[i].wind = refWind;
             combinedData[i].style = refStyle;

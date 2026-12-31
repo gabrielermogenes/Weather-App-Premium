@@ -3,7 +3,12 @@
 const groups = [
     { codes: [0], icon: ["sun", "moon"], text: ["Ensolarado", "Céu limpo"], sky: "céu limpo" },
     { codes: [1], icon: ["partly-day", "partly-night"], text: ["Predominantemente limpo"], sky: "céu quase limpo" },
-    { codes: [2], icon: ["partly-day", "partly-night"], text: ["Parcialmente nublado"], sky: "céu parcialmente nublado" },
+    {
+        codes: [2],
+        icon: ["partly-day", "partly-night"],
+        text: ["Parcialmente nublado"],
+        sky: "céu parcialmente nublado"
+    },
     { codes: [3], icon: ["cloud"], text: ["Nublado"], sky: "céu nublado" },
     { codes: [45, 48], icon: ["fog"], text: ["Neblina"], sky: "neblina" },
     { codes: [51, 53, 55, 56, 57], icon: ["drizzle"], text: ["Garoa"], sky: "garoa" },
@@ -16,7 +21,7 @@ const groups = [
 
 export function getWeatherStyle(weatherCode, isDay) {
     const group = groups.find((item) => item.codes.includes(weatherCode)) ?? groups[3];
-    const pick = (list) => (isDay ? list[0] : list[1] ?? list[0]);
+    const pick = (list) => (isDay ? list[0] : (list[1] ?? list[0]));
 
     return {
         icon: `./src/assets/img/svgs/weather/${pick(group.icon)}.svg`,

@@ -79,7 +79,7 @@ function renderSun(data) {
     $("detail-sun-dot").setAttribute("cy", height(now));
 
     const showSunset = now >= sunrise && now < sunset;
-    const nextSunrise = now >= sunset ? daily.sunrise[today + 1] ?? daily.sunrise[today] : daily.sunrise[today];
+    const nextSunrise = now >= sunset ? (daily.sunrise[today + 1] ?? daily.sunrise[today]) : daily.sunrise[today];
     const sunriseText = polar ? "--:--" : formatClock(nextSunrise);
     const sunsetText = polar ? "--:--" : formatClock(daily.sunset[today]);
 
@@ -94,7 +94,12 @@ function renderPressure(data) {
     const pressure = data.current.pressure_msl;
     const before = data.hourly.pressure_msl[Math.max(getHourIndex(data) - 3, 0)];
     const difference = pressure - before;
-    const trend = difference > 1 ? { angle: 0, text: "subindo" } : difference < -1 ? { angle: 180, text: "caindo" } : { angle: 90, text: "estável" };
+    const trend =
+        difference > 1
+            ? { angle: 0, text: "subindo" }
+            : difference < -1
+              ? { angle: 180, text: "caindo" }
+              : { angle: 90, text: "estável" };
 
     $("detail-pressure").textContent = Math.round(pressure);
     $("detail-pressure-marker").style.transform = `rotate(${gaugeAngle((pressure - 980) / 60)}deg)`;

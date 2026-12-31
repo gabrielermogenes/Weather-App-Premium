@@ -7,7 +7,7 @@ const favoriteButton = document.querySelector(".weather__favorite-button");
 
 const MAX_RECENTS = 5;
 const TEMPS_LIFETIME = 10 * 60 * 1000; // busca as temperaturas de novo depois de 10 min
-const temps = new Map();               // chave da cidade → { value, time }
+const temps = new Map(); // chave da cidade → { value, time }
 let listVersion = 0;
 
 // Duas cidades são a mesma quando nome, estado e país são iguais
@@ -93,7 +93,10 @@ function createRow(city, { activeKey, onSelect, onToggle }) {
 
     const star = createElement("button", `cities__star${favorite ? " cities__star--active" : ""}`);
     star.type = "button";
-    star.setAttribute("aria-label", `${favorite ? "Remover" : "Adicionar"} ${city.name} ${favorite ? "dos" : "aos"} favoritos`);
+    star.setAttribute(
+        "aria-label",
+        `${favorite ? "Remover" : "Adicionar"} ${city.name} ${favorite ? "dos" : "aos"} favoritos`
+    );
     star.setAttribute("aria-pressed", favorite);
     star.append(createIcon(`${favorite ? "fa-solid" : "fa-regular"} fa-star`));
     star.addEventListener("click", () => onToggle(city));

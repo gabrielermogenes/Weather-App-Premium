@@ -1,32 +1,32 @@
 /* ==========================================================================
    Fontes customizadas (variable fonts)
    ========================================================================== */
- 
+
 @font-face {
-  font-family: "Inter";
-  src: url("../assets/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
+    font-family: "Inter";
+    src: url("../assets/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("../assets/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
+    font-family: "Space Grotesk";
+    src: url("../assets/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
 }
 
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("../assets/fonts/JetBrainsMono-VariableFont_wght.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
+    font-family: "JetBrains Mono";
+    src: url("../assets/fonts/JetBrainsMono-VariableFont_wght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
 }
 
-@font-face{
+@font-face {
     font-family: "Cabin Sketch";
     src: url("../assets/fonts/CabinSketch-Regular.ttf") format("truetype");
     font-weight: 400;
@@ -37,15 +37,13 @@
 /* ==========================================================================
    Tokens de tipografia
    ========================================================================== */
- 
-:root {
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
 
+:root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
 }
- 
+
 body {
-  font-family: var(--font-body);
+    font-family: var(--font-body);
 }
- 

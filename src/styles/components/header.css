@@ -18,10 +18,10 @@
     border: 1px solid rgba(255, 255, 255, 0.32);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 
-   transition:
-    min-height 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    max-width 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+        min-height 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .weather__header-content {
@@ -37,7 +37,7 @@
 
 /* Search Bar */
 
-.header__search-content{
+.header__search-content {
     /* Layout da barra de busca */
     display: flex;
     flex-direction: row;
@@ -52,7 +52,7 @@
     border-bottom: 1px solid #ffffff87;
 }
 
-.header__search-label{
+.header__search-label {
     /* Tipografia e aparência */
     font-size: 14px;
     color: #ffffff;
@@ -66,7 +66,7 @@
     border-radius: 50%;
 }
 
-.header__search-input{
+.header__search-input {
     /* Reset visual */
     border: none;
     outline: none;
@@ -102,14 +102,14 @@
 
 /* ============ Remove o X =================*/
 
-.weather__header-icon{
+.weather__header-icon {
     color: #ffffff;
     font-size: 1.5rem;
     margin-right: 10px;
     display: block;
 }
 
-.weather__header-title{
+.weather__header-title {
     align-items: center;
 
     /* Tipografia */
@@ -129,7 +129,7 @@
     gap: 10px;
 }
 
-.weather__header-title i{
+.weather__header-title i {
     font-size: 1.4rem;
 }
 /* Buttons Styles*/
@@ -140,21 +140,21 @@
     padding-left: 5px;
 }
 
-.weather__controls{
+.weather__controls {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     padding-top: 10px;
 }
 
-.weather__controls-left{
+.weather__controls-left {
     display: flex;
     align-items: center;
     gap: 15px;
     color: white;
 }
 
-.weather__favorite-button{
+.weather__favorite-button {
     /* Cores e fundo */
     background: rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(16px);
@@ -175,7 +175,7 @@
     justify-content: center;
 }
 
-.weather__temperature-container{
+.weather__temperature-container {
     /* Fundo */
     background: rgba(255, 255, 255, 0.086);
     backdrop-filter: blur(10px);
@@ -197,7 +197,7 @@
     gap: 4px;
 }
 
-.weather__temperature-button{
+.weather__temperature-button {
     /* Dimensões e espaçamento */
     width: 90%;
     border-radius: 20px;
@@ -216,12 +216,12 @@
 }
 
 .weather__temperature-button--active {
-        color: #172554;
-        background-color: #6dd3ffc3;
-        box-shadow: 0 0 10px rgba(109, 213, 255, 0.45);
+    color: #172554;
+    background-color: #6dd3ffc3;
+    box-shadow: 0 0 10px rgba(109, 213, 255, 0.45);
 }
 
-.weather__theme-button{
+.weather__theme-button {
     background: rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -235,7 +235,7 @@
     justify-content: center;
 }
 
-.weather__settings-button{
+.weather__settings-button {
     color: #ffffff;
     background: rgba(255, 255, 255, 0);
     backdrop-filter: blur(16px);
@@ -263,7 +263,10 @@
 .theme-icon__stars,
 .theme-icon__cut {
     transform-origin: 12px 12px;
-    transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), fill 0.4s ease, opacity 0.3s ease;
+    transition:
+        transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1),
+        fill 0.4s ease,
+        opacity 0.3s ease;
 }
 
 .theme-icon__body {
@@ -377,53 +380,53 @@
 }
 
 /* Header centralizado na largura, alinhado com os cards */
-.weather__header{
+.weather__header {
     width: calc(100% - 20px);
     max-width: 540px;
     margin: 10px auto 20px;
 }
 
 /* Sem animação no primeiro desenho da página (para não piscar) */
-.weather:not(.weather--ready) .weather__header{
+.weather:not(.weather--ready) .weather__header {
     transition: none;
 }
 
 /* Mostra que a busca está selecionada (teclado e toque) */
-.header__search-content:focus-within{
+.header__search-content:focus-within {
     border-color: #ffffff;
 }
 
-.header__search-input::placeholder{
+.header__search-input::placeholder {
     color: rgba(255, 255, 255, 0.75);
     opacity: 1;
 }
 
 /* Com o céu claro, o vidro do header escurece para o texto continuar legível */
-.weather:is([data-sky="sun"], [data-sky="cloud"], [data-sky="rain"]) .weather__header{
+.weather:is([data-sky="sun"], [data-sky="cloud"], [data-sky="rain"]) .weather__header {
     background: rgba(8, 30, 50, 0.38);
 }
 
-.header__status{
+.header__status {
     padding-top: 8px;
     font-size: 0.85rem;
     color: rgba(255, 255, 255, 0.85);
 }
 
-.header__status:empty{
+.header__status:empty {
     display: none;
 }
 
 /* Sugestões da busca: uma lista que abre por cima dos cards */
-.weather__header{
+.weather__header {
     position: relative;
     z-index: 10;
 }
 
-.header__search{
+.header__search {
     position: relative;
 }
 
-.search-suggestions{
+.search-suggestions {
     position: absolute;
     top: calc(100% + 8px);
     inset-inline: 0;
@@ -442,18 +445,18 @@
     animation: suggestions-in 0.2s ease;
 }
 
-.search-suggestions[hidden]{
+.search-suggestions[hidden] {
     display: none;
 }
 
-@keyframes suggestions-in{
-    from{
+@keyframes suggestions-in {
+    from {
         opacity: 0;
         translate: 0 -6px;
     }
 }
 
-.search-suggestions__item{
+.search-suggestions__item {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -462,45 +465,45 @@
     cursor: pointer;
 }
 
-.search-suggestions__item:hover{
+.search-suggestions__item:hover {
     background: rgba(255, 255, 255, 0.08);
 }
 
-.search-suggestions__item[aria-selected="true"]{
+.search-suggestions__item[aria-selected="true"] {
     background: rgba(109, 211, 255, 0.22);
 }
 
-.search-suggestions__icon{
+.search-suggestions__icon {
     width: 20px;
     flex-shrink: 0;
     text-align: center;
     color: #6dd3ff;
 }
 
-.search-suggestions__info{
+.search-suggestions__info {
     display: flex;
     flex-direction: column;
     min-width: 0;
     line-height: 1.35;
 }
 
-.search-suggestions__name{
+.search-suggestions__name {
     font-weight: 600;
     overflow-wrap: anywhere;
 }
 
 .search-suggestions__description,
-.search-suggestions__message{
+.search-suggestions__message {
     font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.7);
 }
 
-.search-suggestions__message{
+.search-suggestions__message {
     padding: 10px 12px;
 }
 
-@media (prefers-reduced-motion: reduce){
-    .search-suggestions{
+@media (prefers-reduced-motion: reduce) {
+    .search-suggestions {
         animation: none;
     }
 }

@@ -4,7 +4,7 @@
    ========================================================================== */
 
 /* Junta a entrada da AOS (opacity e transform) com os efeitos de hover */
-.weather .weather__main :is(.current-weather__container, .forecast__card, .golden-hour__card, .detail-card)[data-aos]{
+.weather .weather__main :is(.current-weather__container, .forecast__card, .golden-hour__card, .detail-card)[data-aos] {
     transition:
         opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1),
         transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1),
@@ -14,26 +14,29 @@
 }
 
 /* Cards pares entram um pouco depois */
-.weather .weather__main .detail-card[data-aos][data-aos-delay="100"]{
+.weather .weather__main .detail-card[data-aos][data-aos-delay="100"] {
     transition-delay: 0.1s, 0.1s, 0s, 0s, 0s;
 }
 
-.detail-card{
+.detail-card {
     position: relative;
     overflow: hidden;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference){
-
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
     /* 1. O card sobe e a borda acende */
-    .weather .weather__main :is(.current-weather--smart-summary, .forecast__card, .golden-hour__card, .detail-card):hover{
+    .weather
+        .weather__main
+        :is(.current-weather--smart-summary, .forecast__card, .golden-hour__card, .detail-card):hover {
         translate: 0 -4px;
         border-color: rgba(109, 211, 255, 0.55);
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 18px rgba(109, 213, 255, 0.18);
+        box-shadow:
+            0 14px 36px rgba(0, 0, 0, 0.45),
+            0 0 18px rgba(109, 213, 255, 0.18);
     }
 
     /* 2. Um brilho atravessa os cards pequenos */
-    .detail-card::after{
+    .detail-card::after {
         content: "";
         position: absolute;
         inset: 0;
@@ -42,27 +45,29 @@
         pointer-events: none;
     }
 
-    .detail-card:hover::after{
+    .detail-card:hover::after {
         translate: 100% 0;
         transition: translate 0.8s ease;
     }
 
     /* 3. O medidor cresce um pouco */
-    .detail-card__gauge{
+    .detail-card__gauge {
         transition: scale 0.3s ease;
     }
 
-    .detail-card:hover .detail-card__gauge{
+    .detail-card:hover .detail-card__gauge {
         scale: 1.08;
     }
 
     /* 4. Sublinhado que cresce no "Mais detalhes" */
-    .forecast__card-more{
+    .forecast__card-more {
         background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
-        transition: background-size 0.3s ease, color 0.3s ease;
+        transition:
+            background-size 0.3s ease,
+            color 0.3s ease;
     }
 
-    .forecast__card-more:hover{
+    .forecast__card-more:hover {
         background-size: 100% 1px;
         color: #ffffff;
     }
@@ -71,56 +76,60 @@
     .weather__favorite-button,
     .weather__theme-button,
     .weather__settings-button,
-    .header__search-button{
-        transition: scale 0.2s ease, box-shadow 0.2s ease;
+    .header__search-button {
+        transition:
+            scale 0.2s ease,
+            box-shadow 0.2s ease;
     }
 
     .weather__favorite-button:hover,
-    .weather__settings-button:hover{
+    .weather__settings-button:hover {
         scale: 1.1;
         box-shadow: 0 0 14px rgba(109, 213, 255, 0.5);
     }
 
-    .weather__settings-button i{
+    .weather__settings-button i {
         transition: rotate 0.5s ease;
     }
 
-    .weather__settings-button:hover i{
+    .weather__settings-button:hover i {
         rotate: 90deg;
     }
 
     /* O botão de tema brilha na cor do que mostra: dourado no sol, azulado na lua */
-    .weather__theme-button:hover{
+    .weather__theme-button:hover {
         scale: 1.1;
         box-shadow: 0 0 18px rgba(255, 209, 102, 0.6);
     }
 
-    .weather--night .weather__theme-button:hover{
+    .weather--night .weather__theme-button:hover {
         box-shadow: 0 0 18px rgba(168, 188, 255, 0.65);
     }
 
-    .weather__theme-button:hover .theme-icon__rays{
+    .weather__theme-button:hover .theme-icon__rays {
         transform: rotate(45deg) scale(1.1);
     }
 
-    .weather--night .weather__theme-button:hover .theme-icon__rays{
+    .weather--night .weather__theme-button:hover .theme-icon__rays {
         transform: rotate(90deg) scale(0.4);
     }
 
-    .weather--night .weather__theme-button:hover .theme-icon__stars{
+    .weather--night .weather__theme-button:hover .theme-icon__stars {
         transform: rotate(18deg) scale(1.15);
     }
 
-    .header__search-button:hover{
+    .header__search-button:hover {
         scale: 1.15;
     }
 
     /* 6. A cidade desliza para o lado */
-    .cities__item{
-        transition: translate 0.2s ease, background-color 0.2s ease;
+    .cities__item {
+        transition:
+            translate 0.2s ease,
+            background-color 0.2s ease;
     }
 
-    .cities__item:hover{
+    .cities__item:hover {
         translate: 4px 0;
         background: rgba(255, 255, 255, 0.08);
     }
@@ -130,12 +139,12 @@
 .weather__favorite-button:active,
 .weather__theme-button:active,
 .weather__settings-button:active,
-.cities__item:active{
+.cities__item:active {
     scale: 0.96;
 }
 
 /* Animações desligadas nas configurações */
-.weather--no-motion [data-aos]{
+.weather--no-motion [data-aos] {
     opacity: 1 !important;
     transform: none !important;
 }

@@ -11,7 +11,7 @@ const tableDirection = {
 const rotateBus = () => {
     const textoLimpo = direcaoPonta.textContent.trim();
 
-    if (textoLimpo in tableDirection) { 
+    if (textoLimpo in tableDirection) {
         const graus = tableDirection[textoLimpo]
         virarPonta.style.transform = `rotate(${graus}deg)`;
     }

@@ -1,9 +1,21 @@
 /* Cores do céu: registradas para o navegador conseguir animar a troca */
-@property --sky-top{ syntax: "<color>"; inherits: true; initial-value: #07172f; }
-@property --sky-middle{ syntax: "<color>"; inherits: true; initial-value: #06263e; }
-@property --sky-bottom{ syntax: "<color>"; inherits: true; initial-value: #03495b; }
+@property --sky-top {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #07172f;
+}
+@property --sky-middle {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #06263e;
+}
+@property --sky-bottom {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #03495b;
+}
 
-.weather{
+.weather {
     position: relative;
     isolation: isolate;
 
@@ -16,44 +28,44 @@
 }
 
 /* O JS (sky-scene.js) coloca o data-sky de acordo com o tempo */
-.weather[data-sky="sun"]{
+.weather[data-sky="sun"] {
     --sky-top: #1f6ca6;
     --sky-middle: #17588c;
     --sky-bottom: #0e4a70;
 }
 
-.weather[data-sky="night"]{
+.weather[data-sky="night"] {
     --sky-top: #030818;
     --sky-middle: #0a1638;
     --sky-bottom: #1d1a48;
 }
 
-.weather[data-sky="cloud"]{
+.weather[data-sky="cloud"] {
     --sky-top: #3d566e;
     --sky-middle: #344c63;
     --sky-bottom: #2b4257;
 }
 
-.weather[data-sky="cloud-night"]{
+.weather[data-sky="cloud-night"] {
     --sky-top: #0d1626;
     --sky-middle: #152238;
     --sky-bottom: #1e2d45;
 }
 
-.weather[data-sky="rain"]{
+.weather[data-sky="rain"] {
     --sky-top: #22384d;
     --sky-middle: #1c3246;
     --sky-bottom: #17303f;
 }
 
-.weather[data-sky="rain-night"]{
+.weather[data-sky="rain-night"] {
     --sky-top: #070d18;
     --sky-middle: #0d1828;
     --sky-bottom: #14263a;
 }
 
 /* Camada 1: cor do céu */
-.weather::before{
+.weather::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -63,7 +75,7 @@
 }
 
 /* Camada 2: chuva, estrelas, raios de sol, folhas... */
-.sky-scene{
+.sky-scene {
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -74,6 +86,6 @@
     transition: opacity 0.4s ease;
 }
 
-.sky-scene--hidden{
+.sky-scene--hidden {
     opacity: 0;
 }

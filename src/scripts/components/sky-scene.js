@@ -7,7 +7,15 @@ const random = (min, max) => min + Math.random() * (max - min);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Para ver um cenário sem esperar o tempo mudar: index.html?cena=chuva
-const testScenes = { sol: [0, 1], noite: [0, 0], nuvens: [3, 1], neblina: [45, 1], chuva: [65, 1], neve: [75, 0], tempestade: [95, 0] };
+const testScenes = {
+    sol: [0, 1],
+    noite: [0, 0],
+    nuvens: [3, 1],
+    neblina: [45, 1],
+    chuva: [65, 1],
+    neve: [75, 0],
+    tempestade: [95, 0]
+};
 const requestedScene = new URLSearchParams(location.search).get("cena");
 // hasOwn: sem ele, "?cena=constructor" pegaria uma função do próprio JavaScript e travaria o app
 const testScene = Object.hasOwn(testScenes, requestedScene) ? testScenes[requestedScene] : null;
@@ -16,7 +24,7 @@ let width = 0;
 let height = 0;
 let scene = {};
 let sceneKey = "";
-let wind = 0;          // negativo sopra para a esquerda, positivo para a direita
+let wind = 0; // negativo sopra para a esquerda, positivo para a direita
 let frame = null;
 let lastTime = 0;
 let fadeTimer = null;
@@ -40,7 +48,8 @@ function getScene(code, isDay) {
     if (code === 2) return isDay ? { ...clear, rays: 0.7, clouds: 0.5 } : { ...clear, stars: 0.7, clouds: 0.35 };
     if (code === 3) return { name: isDay ? "cloud" : "cloud-night", clouds: 1, stars: isDay ? 0 : 0.2 };
     if (code <= 48) return { name: isDay ? "cloud" : "cloud-night", clouds: 0.6, fog: 1 };
-    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { name: isDay ? "cloud" : "cloud-night", clouds: 0.6, snow: 1 };
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86)
+        return { name: isDay ? "cloud" : "cloud-night", clouds: 0.6, snow: 1 };
 
     const intensity = code <= 57 ? 0.35 : [61, 66, 80].includes(code) ? 0.6 : 1; // garoa, chuva leve, chuva forte
     return { name: isDay ? "rain" : "rain-night", clouds: 0.7, rain: intensity, lightning: code >= 95 ? 1 : 0 };
@@ -52,7 +61,13 @@ function drawCloudImage() {
     cloudImage.width = 480;
     cloudImage.height = 240;
     const brush = cloudImage.getContext("2d");
-    const puffs = [[120, 150, 85], [200, 110, 100], [290, 120, 95], [365, 155, 80], [240, 165, 75]];
+    const puffs = [
+        [120, 150, 85],
+        [200, 110, 100],
+        [290, 120, 95],
+        [365, 155, 80],
+        [240, 165, 75]
+    ];
 
     puffs.forEach(([x, y, radius]) => {
         const gradient = brush.createRadialGradient(x, y, 0, x, y, radius);
@@ -99,7 +114,10 @@ function createElements() {
     leaves = list(Math.min(Math.max(area / 42000, 9), 32) * (scene.leaves ?? 0), () => newLeaf(true));
     drops = list(Math.min(area / 2400, 560) * (scene.rain ?? 0), newDrop);
     flakes = list(Math.min(area / 8000, 170) * (scene.snow ?? 0), () => ({
-        x: random(0, width), y: random(0, height), size: random(1, 3.4), phase: random(0, 6.28)
+        x: random(0, width),
+        y: random(0, height),
+        size: random(1, 3.4),
+        phase: random(0, 6.28)
     }));
     clouds = list((scene.clouds ?? 0) * 7 + (scene.fog ?? 0) * 6, (_, i) => {
         const low = i >= (scene.clouds ?? 0) * 7; // a neblina fica embaixo

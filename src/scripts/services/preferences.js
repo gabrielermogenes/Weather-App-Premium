@@ -2,15 +2,15 @@
 const STORAGE_KEY = "weather-premium";
 
 const defaults = {
-    unit: "celsius",       // "celsius" | "fahrenheit"
-    windUnit: "kmh",       // "kmh" | "ms" | "mph"
-    hourFormat: "24",      // "24" | "12"
-    autoTheme: true,       // segue o dia/noite da cidade
-    theme: "day",          // usado quando o tema automático está desligado
+    unit: "celsius", // "celsius" | "fahrenheit"
+    windUnit: "kmh", // "kmh" | "ms" | "mph"
+    hourFormat: "24", // "24" | "12"
+    autoTheme: true, // segue o dia/noite da cidade
+    theme: "day", // usado quando o tema automático está desligado
     animations: true,
     locationOnStart: true,
     lastCity: null,
-    locationKey: null,     // qual cidade salva é a da localização do usuário
+    locationKey: null, // qual cidade salva é a da localização do usuário
     favorites: [],
     recents: []
 };

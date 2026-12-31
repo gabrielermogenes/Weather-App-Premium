@@ -22,7 +22,8 @@ function renderClock(utcOffset) {
     const part = (options) => date.toLocaleDateString("pt-BR", { ...options, timeZone: "UTC" }).replace(".", "");
 
     $("[data-weather-time]").textContent = formatClock(now);
-    $("[data-weather-date]").textContent = `${part({ weekday: "short" })}, ${date.getUTCDate()} ${part({ month: "short" })}`;
+    $("[data-weather-date]").textContent =
+        `${part({ weekday: "short" })}, ${date.getUTCDate()} ${part({ month: "short" })}`;
 }
 
 // 💬 Frase curta sobre o momento
@@ -31,10 +32,16 @@ function getInsight(current) {
     const period = hour < 6 ? "Madrugada" : hour < 12 ? "Manhã" : hour < 18 ? "Tarde" : "Noite";
 
     const feels = current.apparent_temperature;
-    const feeling = feels < 12 ? "fria" : feels < 19 ? "fresca" : feels < 28 ? "agradável" : feels < 34 ? "quente" : "muito quente";
+    const feeling =
+        feels < 12 ? "fria" : feels < 19 ? "fresca" : feels < 28 ? "agradável" : feels < 34 ? "quente" : "muito quente";
 
     const sky = getWeatherStyle(current.weather_code, current.is_day).sky;
-    const visibility = current.visibility >= 10000 ? "boa visibilidade" : current.visibility >= 4000 ? "visibilidade moderada" : "baixa visibilidade";
+    const visibility =
+        current.visibility >= 10000
+            ? "boa visibilidade"
+            : current.visibility >= 4000
+              ? "visibilidade moderada"
+              : "baixa visibilidade";
 
     return `${period} ${feeling} com ${sky} e ${visibility}.`;
 }
@@ -54,28 +61,52 @@ function getSmartSummary(data) {
     const storm = next.find((item) => item.code >= 95);
     const rain = next.find((item) => item.rain >= 60);
 
-    if (storm) tips.push({ icon: "fa-bolt", text: `Risco de tempestade perto das ${formatClock(storm.time)} — evite áreas abertas.` });
-    else if (rain) tips.push({ icon: "fa-umbrella", text: `${rain.rain}% de chance de chuva perto das ${formatClock(rain.time)} — leve um guarda-chuva.` });
+    if (storm)
+        tips.push({
+            icon: "fa-bolt",
+            text: `Risco de tempestade perto das ${formatClock(storm.time)} — evite áreas abertas.`
+        });
+    else if (rain)
+        tips.push({
+            icon: "fa-umbrella",
+            text: `${rain.rain}% de chance de chuva perto das ${formatClock(rain.time)} — leve um guarda-chuva.`
+        });
 
     const beforeSunset = current.time < daily.sunset[today];
-    if (beforeSunset && daily.uv_index_max[today] >= 6) tips.push({ icon: "fa-sun", text: "Índice UV elevado — use protetor solar." });
+    if (beforeSunset && daily.uv_index_max[today] >= 6)
+        tips.push({ icon: "fa-sun", text: "Índice UV elevado — use protetor solar." });
 
-    if (current.apparent_temperature >= 32) tips.push({ icon: "fa-temperature-high", text: "Calor forte — beba bastante água." });
-    else if (current.apparent_temperature <= 10) tips.push({ icon: "fa-temperature-low", text: "Está frio — saia agasalhado." });
+    if (current.apparent_temperature >= 32)
+        tips.push({ icon: "fa-temperature-high", text: "Calor forte — beba bastante água." });
+    else if (current.apparent_temperature <= 10)
+        tips.push({ icon: "fa-temperature-low", text: "Está frio — saia agasalhado." });
 
-    if (current.wind_gusts_10m >= 40) tips.push({ icon: "fa-wind", text: `Rajadas de até ${formatWind(current.wind_gusts_10m)}.` });
+    if (current.wind_gusts_10m >= 40)
+        tips.push({ icon: "fa-wind", text: `Rajadas de até ${formatWind(current.wind_gusts_10m)}.` });
     if (current.relative_humidity_2m <= 30) tips.push({ icon: "fa-droplet", text: "Ar seco — hidrate-se." });
 
     const difference = daily.temperature_2m_max[today + 1] - daily.temperature_2m_max[today];
     if (Math.abs(difference) >= 4) {
-        const degrees = Math.abs(convertTemp(daily.temperature_2m_max[today + 1]) - convertTemp(daily.temperature_2m_max[today]));
-        tips.push({ icon: difference > 0 ? "fa-arrow-trend-up" : "fa-arrow-trend-down", text: `Amanhã a máxima ${difference > 0 ? "sobe" : "cai"} ${degrees}º.` });
+        const degrees = Math.abs(
+            convertTemp(daily.temperature_2m_max[today + 1]) - convertTemp(daily.temperature_2m_max[today])
+        );
+        tips.push({
+            icon: difference > 0 ? "fa-arrow-trend-up" : "fa-arrow-trend-down",
+            text: `Amanhã a máxima ${difference > 0 ? "sobe" : "cai"} ${degrees}º.`
+        });
     }
 
-    if (!tips.length) return { icon: "fa-person-walking", text: "Tempo estável — bom momento para atividades ao ar livre." };
+    if (!tips.length)
+        return { icon: "fa-person-walking", text: "Tempo estável — bom momento para atividades ao ar livre." };
 
     // O ícone combina com o aviso mais importante
-    return { icon: tips[0].icon, text: tips.slice(0, 2).map((tip) => tip.text).join(" ") };
+    return {
+        icon: tips[0].icon,
+        text: tips
+            .slice(0, 2)
+            .map((tip) => tip.text)
+            .join(" ")
+    };
 }
 
 export function renderCurrentWeather(data, city, isMyLocation) {
@@ -84,7 +115,9 @@ export function renderCurrentWeather(data, city, isMyLocation) {
     const style = getWeatherStyle(current.weather_code, current.is_day);
 
     $("[data-weather-city]").textContent = city.name;
-    $("[data-weather-country]").textContent = [city.region !== city.name && city.region, city.country].filter(Boolean).join(", ");
+    $("[data-weather-country]").textContent = [city.region !== city.name && city.region, city.country]
+        .filter(Boolean)
+        .join(", ");
     $("[data-weather-location-icon]").hidden = !isMyLocation;
 
     const icon = $("[data-weather-icon]");

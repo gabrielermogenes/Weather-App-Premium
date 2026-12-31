@@ -11,7 +11,14 @@ import { setupSettingsMenu } from "../components/settings-menu.js";
 import { updateSky } from "../components/sky-scene.js";
 import { findPlaces, setupSuggestions, closeSuggestions } from "../components/search-suggestions.js";
 import { startEntrances } from "../components/entrance-effects.js";
-import { getCityKey, addRecentCity, setLocationCity, toggleFavorite, updateFavoriteButton, renderCities } from "../components/cities-card.js";
+import {
+    getCityKey,
+    addRecentCity,
+    setLocationCity,
+    toggleFavorite,
+    updateFavoriteButton,
+    renderCities
+} from "../components/cities-card.js";
 
 const weatherApp = document.querySelector(".weather");
 const weatherHeader = document.querySelector(".weather__header");
@@ -23,8 +30,8 @@ const unitButtons = document.querySelectorAll(".weather__temperature-button");
 const themeButton = document.querySelector(".weather__theme-button");
 const favoriteButton = document.querySelector(".weather__favorite-button");
 
-let shown = null;   // { city, data } que está na tela
-let requestId = 0;  // só o pedido mais recente pode mexer na tela
+let shown = null; // { city, data } que está na tela
+let requestId = 0; // só o pedido mais recente pode mexer na tela
 
 function setStatus(message) {
     statusText.textContent = message;

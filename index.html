@@ -10,15 +10,15 @@
          - connect-src: as 3 APIs do app. Uma API nova precisa entrar aqui
          - sha256 e ws://127.0.0.1: só para o Live Server e o Live Preview atualizarem a página no VS Code -->
     <meta http-equiv="Content-Security-Policy" content="
-        default-src 'none';
-        script-src 'self' https://cdnjs.cloudflare.com 'sha256-vvt4KWwuNr51XfE5m+hzeNEGhiOfZzG97ccfqGsPwvE=';
-        style-src 'self' https://cdnjs.cloudflare.com;
-        style-src-attr 'unsafe-inline';
-        font-src 'self' https://cdnjs.cloudflare.com;
-        img-src 'self';
-        connect-src 'self' ws://127.0.0.1:* https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org;
-        base-uri 'none';
-        form-action 'none'
+    default-src 'none';
+    script-src 'self' https://cdnjs.cloudflare.com 'sha256-vvt4KWwuNr51XfE5m+hzeNEGhiOfZzG97ccfqGsPwvE=';
+    style-src 'self' https://cdnjs.cloudflare.com;
+    style-src-attr 'unsafe-inline';
+    font-src 'self' https://cdnjs.cloudflare.com;
+    img-src 'self';
+    connect-src 'self' ws://127.0.0.1:* https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org;
+    base-uri 'none';
+    form-action 'none'
     ">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -63,7 +63,7 @@
 
         <div class="intro__content">
 
-          <div class="intro__image">
+            <div class="intro__image">
                 <!-- Sol -->
                 <img
                     class="intro__sun intro__svg"
@@ -79,50 +79,50 @@
                     aria-hidden="true"
                 />
 
-            <div class="intro__lightning">
-                <img
-                    class="intro__svg"
-                    src="./src/assets/img/intro/weather-premium-lightning.svg"
-                    alt=""
-                    aria-hidden="true"
-                />
-                
-                  <img
-                    class="intro__svg"
-                    src="./src/assets/img/intro/weather-premium-lightning.svg"
-                    alt=""
-                    aria-hidden="true"
-                />
-                  <img
-                    class="intro__svg"
-                    src="./src/assets/img/intro/weather-premium-lightning.svg"
-                    alt=""
-                    aria-hidden="true"
-                />
+                <div class="intro__lightning">
+                    <img
+                        class="intro__svg"
+                        src="./src/assets/img/intro/weather-premium-lightning.svg"
+                        alt=""
+                        aria-hidden="true"
+                    />
+
+                    <img
+                        class="intro__svg"
+                        src="./src/assets/img/intro/weather-premium-lightning.svg"
+                        alt=""
+                        aria-hidden="true"
+                    />
+                    <img
+                        class="intro__svg"
+                        src="./src/assets/img/intro/weather-premium-lightning.svg"
+                        alt=""
+                        aria-hidden="true"
+                    />
+                </div>
             </div>
-          </div>
 
-          <div class="intro__container-texts">            
-            <h1 class="intro__title" id="intro-title" aria-label="Weather Premium">
-                <span class="intro__title-line" aria-hidden="true">
-                    <span class="intro__logo-letter intro__letter" style="--letter-index: 0">W</span><span data-split-letters>eather</span>
-                </span>
+            <div class="intro__container-texts">
+                <h1 class="intro__title" id="intro-title" aria-label="Weather Premium">
+                    <span class="intro__title-line" aria-hidden="true">
+                        <span class="intro__logo-letter intro__letter" style="--letter-index: 0">W</span><span data-split-letters>eather</span>
+                    </span>
 
-                <span class="intro__title-line intro__text-letter" data-split-letters aria-hidden="true">
-                    Premium
-                </span>
-            </h1>
+                    <span class="intro__title-line intro__text-letter" data-split-letters aria-hidden="true">
+                        Premium
+                    </span>
+                </h1>
 
-            <p class="intro__description">
-                O clima, com a atmosfera que ele merece.
-            </p>
+                <p class="intro__description">
+                    O clima, com a atmosfera que ele merece.
+                </p>
 
-            <div class="intro__slide-indicator" aria-hidden="true"></div>
-          </div>
+                <div class="intro__slide-indicator" aria-hidden="true"></div>
+            </div>
 
-        <button class="intro__button" type="button">
-            <span class="intro__button-text">Explorar Clima</span>
-        </button>
+            <button class="intro__button" type="button">
+                <span class="intro__button-text">Explorar Clima</span>
+            </button>
         </div>
     </section>
 
@@ -133,7 +133,7 @@
         <canvas class="sky-scene" id="sky-scene" aria-hidden="true"></canvas>
 
         <!-- Header -->
-          <!-- weather__header--centered: header no meio, usado por quem ainda não escolheu uma cidade -->
+        <!-- weather__header--centered: header no meio, usado por quem ainda não escolheu uma cidade -->
         <header class="weather__header weather__header--centered">
             <div class="weather__header-content">
 
@@ -261,7 +261,7 @@
         <main class="weather__main">
             <!-- Bloco 1 -->
             <section class="weather__main-content">
-                    <!-- Card 1 -->
+                <!-- Card 1 -->
                 <div class="current-weather__container" data-aos="fade-up">
                     <header class="current-weather__header-content">
                         <div class="current-weather__info">
@@ -275,7 +275,7 @@
                         </div>
                     </header>
 
-                   <section class="current-weather__details">
+                    <section class="current-weather__details">
                         <div class="current-weather__reading">
                             <!-- Icon/svg que troca de acordo com tempo -->
                             <img class="current-weather__icon" src="./src/assets/img/svgs/weather/sun.svg" alt="" data-weather-icon>
@@ -285,22 +285,22 @@
                         <div class="current-weather__summary">
                             <p class="current-weather__condition" data-weather-condition></p>
                             <p class="current-weather__feels-like" data-weather-feels></p>
-                           
+
                             <div class="current-weather__min-max">
                                 <p class="current-weather__min">Mín <span class="current-weather__min-max-span" data-weather-min>19º</span></p>
                                 <p class="current-weather__max">Máx <span class="current-weather__min-max-span" data-weather-max>28º</span></p>
                             </div>
                         </div>
-                   </section> 
+                    </section>
 
-                   <div class="current-weather__insight">
+                    <div class="current-weather__insight">
                         <span class="current-weather__insight-icon" data-weather-insight-icon><i class="fa-solid fa-sun"></i></span>
                         <p class="current-weather__insight-text" data-weather-insight-text>
-                             Tarde agradável com céu limpo e boa visibilidade.
+                            Tarde agradável com céu limpo e boa visibilidade.
                         </p>
-                   </div>
+                    </div>
                 </div>
-                    <!-- Card 2 -->
+                <!-- Card 2 -->
                 <div class="current-weather__container current-weather--smart-summary" data-aos="fade-up">
                     <span class="current-weather__smart-summary-icon" data-weather-summary-icon><i class="fa-solid fa-book"></i></span>
                     <p class="current-weather__smart-summary-text">
@@ -313,7 +313,7 @@
             <!-- Bloco 2 -->
             <section class="weather__forecast">
                 <!-- Card 3 -->
-                 <div class="forecast__card" data-aos="fade-up">
+                <div class="forecast__card" data-aos="fade-up">
                     <div class="forecast__card-header">
                         <h3 class="forecast__card-title"><i class="fa-regular fa-calendar-days"></i> Previsão para 5 dias</h3>
                         <button class="forecast__card-more" type="button" data-open-daily>Mais detalhes <i class="fa-solid fa-caret-right" aria-hidden="true"></i></button>
@@ -351,7 +351,7 @@
                     </section>
 
                     <button class="forecast__card-button" type="button" data-open-daily>Previsão para 5 dias</button>
-                 </div>
+                </div>
 
                 <!-- Card 4 -->
                 <div class="forecast__card forecast--card" data-aos="fade-up">
@@ -365,15 +365,15 @@
                     <!-- O Container que fará a rolagem lateral (Scroll) -->
                     <div class="forecast__scroll-wrapper">
                         <div class="forecast__chart-area" id="hourly-chart-area">
-                            
+
                             <!-- O gráfico da linha amarela -->
                             <svg id="hourly-svg" class="forecast__svg-line"></svg>
-                            
+
                             <!-- A lista onde as horas vão entrar -->
                             <div id="hourly-list" class="forecast__hourly-list">
                                 <!-- O JavaScript vai injetar as divs aqui dentro -->
                             </div>
-                            
+
                         </div>
                     </div>
                 </div>
@@ -384,48 +384,48 @@
             <section class="weather__golden-hour">
 
                 <!-- Card 1 -->
-                 <div class="golden-hour__card" data-aos="fade-up">
-                        <div class="compass">
-                            <svg viewBox="0 0 120 120" class="compass-svg">
-                                <!-- Círculo externo fino -->
-                                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1" />
-                                
-                                <!-- Tracinhos dos pontos cardeais (N, E, S, O) -->
-                                <line x1="60" y1="8"  x2="60" y2="14" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
-                                <line x1="112" y1="60" x2="106" y2="60" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
-                                <line x1="60" y1="112" x2="60" y2="106" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
-                                <line x1="8"  y1="60" x2="14" y2="60" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
+                <div class="golden-hour__card" data-aos="fade-up">
+                    <div class="compass">
+                        <svg viewBox="0 0 120 120" class="compass-svg">
+                            <!-- Círculo externo fino -->
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1" />
 
-                                <!-- Letras N, E, S, O -->
-                                <text x="60" y="24" text-anchor="middle" class="compass-label">N</text>
-                                <text x="98" y="63" text-anchor="middle" class="compass-label">E</text>
-                                <text x="60" y="102" text-anchor="middle" class="compass-label">S</text>
-                                <text x="22" y="63" text-anchor="middle" class="compass-label">O</text>
+                            <!-- Tracinhos dos pontos cardeais (N, E, S, O) -->
+                            <line x1="60" y1="8"  x2="60" y2="14" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
+                            <line x1="112" y1="60" x2="106" y2="60" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
+                            <line x1="60" y1="112" x2="60" y2="106" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
+                            <line x1="8"  y1="60" x2="14" y2="60" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
 
-                                <!-- Grupo da Agulha (É esse grupo que o JS vai girar) -->
-                                <g id="compass-needle" class="compass-needle">
-                                    <!-- Metade Superior (Azul ciano brilhante - Aponta para a direção) -->
-                                    <polygon points="60,26 67,60 53,60" fill="#5ce1ff" />
-                                    
-                                    <!-- Metade Inferior (Cinza translúcido - Cauda da agulha) -->
-                                    <polygon points="60,94 67,60 53,60" fill="rgba(255, 255, 255, 0.3)" />
+                            <!-- Letras N, E, S, O -->
+                            <text x="60" y="24" text-anchor="middle" class="compass-label">N</text>
+                            <text x="98" y="63" text-anchor="middle" class="compass-label">E</text>
+                            <text x="60" y="102" text-anchor="middle" class="compass-label">S</text>
+                            <text x="22" y="63" text-anchor="middle" class="compass-label">O</text>
 
-                                    <!-- Pino Central (Borda azul escura e miolo branco) -->
-                                    <circle cx="60" cy="60" r="5" fill="#1e5799" />
-                                    <circle cx="60" cy="60" r="3" fill="#ffffff" />
-                                </g>
-                            </svg>
-                        </div>
+                            <!-- Grupo da Agulha (É esse grupo que o JS vai girar) -->
+                            <g id="compass-needle" class="compass-needle">
+                                <!-- Metade Superior (Azul ciano brilhante - Aponta para a direção) -->
+                                <polygon points="60,26 67,60 53,60" fill="#5ce1ff" />
 
-                        <div class="golden-hour__info">
-                            <p class="golden-hour__parag">Velocidade<span id="weather__velocity"> 14 km/h</span></p>
-                            <p class="golden-hour__parag">Rajadas<span id="weather__yards"> 26 km/h</span></p>
-                            <p class="golden-hour__parag">Direção<span id="weather-direction"> NE</span></p>
-                        </div>
-                 </div>
+                                <!-- Metade Inferior (Cinza translúcido - Cauda da agulha) -->
+                                <polygon points="60,94 67,60 53,60" fill="rgba(255, 255, 255, 0.3)" />
 
-                 <!-- Card 2 -->
-                 <div class="golden-hour__card golden-hour__card--sun" data-aos="fade-up">
+                                <!-- Pino Central (Borda azul escura e miolo branco) -->
+                                <circle cx="60" cy="60" r="5" fill="#1e5799" />
+                                <circle cx="60" cy="60" r="3" fill="#ffffff" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="golden-hour__info">
+                        <p class="golden-hour__parag">Velocidade<span id="weather__velocity"> 14 km/h</span></p>
+                        <p class="golden-hour__parag">Rajadas<span id="weather__yards"> 26 km/h</span></p>
+                        <p class="golden-hour__parag">Direção<span id="weather-direction"> NE</span></p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="golden-hour__card golden-hour__card--sun" data-aos="fade-up">
                     <div class="golden-hour__header">
                         <h3 class="golden-hour__title">Nascer e pôr do sol</h3>
                         <p class="golden-hour__subtitle" id="weather__daylight">11h50min de sol</p>
@@ -482,7 +482,7 @@
                         <p class="golden-hour__time">Nascer <span id="weather__sunrise">06:12</span></p>
                         <p class="golden-hour__time">Pôr <span id="weather__sunset">18:02</span></p>
                     </div>
-                 </div>
+                </div>
             </section>
 
             <!-- Bloco 4: cidades salvas e detalhes do tempo -->
@@ -685,7 +685,6 @@
         type="module"
         defer
     ></script>
-
 
 </body>
 </html>

@@ -66,7 +66,8 @@ export async function getWeather(latitude, longitude) {
     const params = {
         latitude,
         longitude,
-        current: "temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,cloud_cover,visibility,wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl,uv_index",
+        current:
+            "temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,cloud_cover,visibility,wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl,uv_index",
         hourly: "temperature_2m,weather_code,wind_speed_10m,is_day,precipitation_probability,pressure_msl",
         daily: "sunrise,sunset,daylight_duration,weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_direction_10m_dominant,uv_index_max",
         timezone: "auto",
@@ -81,7 +82,9 @@ export async function getWeather(latitude, longitude) {
 export async function getCurrentTemps(cities) {
     const latitudes = cities.map((city) => city.latitude).join(",");
     const longitudes = cities.map((city) => city.longitude).join(",");
-    const data = await fetchJson(`${WEATHER_API_URL}?latitude=${latitudes}&longitude=${longitudes}&current=temperature_2m`);
+    const data = await fetchJson(
+        `${WEATHER_API_URL}?latitude=${latitudes}&longitude=${longitudes}&current=temperature_2m`
+    );
 
     // Com uma cidade a API responde um objeto; com várias, uma lista
     return [data].flat().map((item) => item.current.temperature_2m);

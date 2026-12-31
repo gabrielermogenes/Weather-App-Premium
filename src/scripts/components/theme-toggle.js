@@ -5,9 +5,7 @@ const themeIcon = document.querySelector(".weather__theme-icon");
 function updateThemeButton() {
     const isNight = weather.classList.contains("weather--night");
 
-    const buttonText = isNight
-        ? "Ativar modo diurno"
-        : "Ativar modo noturno";
+    const buttonText = isNight ? "Ativar modo diurno" : "Ativar modo noturno";
 
     themeButton.setAttribute("aria-label", buttonText);
     themeButton.setAttribute("title", buttonText);

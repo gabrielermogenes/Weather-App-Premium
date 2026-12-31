@@ -1,89 +1,87 @@
 /*  Card 1 */
-        /* header */
-.current-weather__header-content{
-        /* Posicionamento e layout */
+/* header */
+.current-weather__header-content {
+    /* Posicionamento e layout */
     display: flex;
     justify-content: space-between;
     align-items: center;
-
 
     /* Tipografia */
     color: white;
 }
 
-.current-weather__city-name{
+.current-weather__city-name {
     display: flex;
     align-items: top;
     gap: 5px;
-
 }
 
-.current-weather__city-icon{
+.current-weather__city-icon {
     font-size: 15px;
-    display:    flex;
+    display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.current-weather__date-time{
+.current-weather__date-time {
     display: flex;
     flex-direction: column;
     align-items: end;
 }
 
-.current-weather__time{
+.current-weather__time {
     font-size: 19px;
     font-family: "Cabin Sketch", sans-serif;
 }
 
-.current-weather__date{
+.current-weather__date {
     font-weight: 200;
 }
 /* Details */
 
-.current-weather__details{
+.current-weather__details {
     color: white;
 }
 
-.current-weather__reading{
+.current-weather__reading {
     display: flex;
     align-items: center;
     gap: 35px;
     padding-block: 20px;
 }
 
-.current-weather__icon{
+.current-weather__icon {
     width: 84px;
 }
 
-.current-weather__temperature{
+.current-weather__temperature {
     font-size: 4rem;
     font-family: "Space Grotesk";
     display: flex;
     gap: 5px;
 }
 
-.current-weather__temperature span{
+.current-weather__temperature span {
     font-size: 2.5rem;
     padding-top: 7px;
 }
 
-.current-weather__summary{
-   padding-bottom: 20px;
+.current-weather__summary {
+    padding-bottom: 20px;
 }
 
-.current-weather__condition{
+.current-weather__condition {
     font-size: 1.4rem;
     font-weight: 700;
 }
 
-.current-weather__feels-like{
+.current-weather__feels-like {
     font-weight: 200;
     font-size: 0.9rem;
     letter-spacing: 2px;
 }
 
-.current-weather__min-max{
+.current-weather__min-max {
     display: flex;
     align-items: center;
     gap: 20px;
@@ -92,57 +90,55 @@
     font-weight: 200;
 }
 
-.current-weather__min-max-span{
+.current-weather__min-max-span {
     font-weight: 700;
 }
 
-.current-weather__insight{
-        /* Posicionamento e layout */
+.current-weather__insight {
+    /* Posicionamento e layout */
     display: flex;
     align-items: center;
     gap: 10px;
 
-          /* Cores e fundos (efeito glass escuro) */
+    /* Cores e fundos (efeito glass escuro) */
     background: rgba(255, 254, 254, 0.122);
     color: white;
 
-
-            /* Bordas e efeitos */
+    /* Bordas e efeitos */
     border: 1px solid rgba(255, 255, 255, 0.288);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
     border-radius: 15px;
 
-        /* Dimensões e espaçamentos */
+    /* Dimensões e espaçamentos */
     padding: 15px;
     margin-bottom: 20px;
-
 }
 
-.current-weather__insight-icon{
+.current-weather__insight-icon {
     font-size: 1rem;
     color: rgb(16, 109, 210);
 }
 
-.current-weather__insight-image{
+.current-weather__insight-image {
     width: 30px;
     height: 30px;
 }
 
-.current-weather__insight-text{
+.current-weather__insight-text {
     font-size: 0.9rem;
     font-weight: 400;
 }
 
 /* Card 2 */
 
-.current-weather--smart-summary{
+.current-weather--smart-summary {
     color: white;
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.current-weather__smart-summary-icon{
+.current-weather__smart-summary-icon {
     background-color: rgba(16, 110, 210, 0.316);
     border: 1px solid #ffffff1c;
     width: 40px;
@@ -154,45 +150,43 @@
     align-items: center;
 }
 
-.current-weather__smart-summary-text{
+.current-weather__smart-summary-text {
     font-size: 0.9rem;
 }
 
 /* Card 3  */
 
-.forecast__card{
-           /* Cores e fundos (efeito glass escuro) */
+.forecast__card {
+    /* Cores e fundos (efeito glass escuro) */
     background: rgba(24, 24, 24, 0.35);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-  
 
-        /* Bordas e efeitos */
+    /* Bordas e efeitos */
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 15px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 
-        /* Dimensões e espaçamentos */
+    /* Dimensões e espaçamentos */
     padding: 15px;
-   
 }
 
-.forecast--card{
+.forecast--card {
     min-width: 0; /* Impede o gráfico de alargar o card e a página */
 }
 
-.forecast__card-header{
+.forecast__card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     color: rgba(255, 255, 255, 0.75);
 }
 
-.forecast__card-title{
+.forecast__card-title {
     font-size: clamp(0.9rem, 0.82rem + 0.4vw, 1.1rem);
 }
 
-.forecast__card-title i{
+.forecast__card-title i {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -202,32 +196,32 @@
     border-radius: 50%;
     padding: 0;
     margin-right: 5px;
-    background-color: rgba(255, 255, 255, 0.15); 
+    background-color: rgba(255, 255, 255, 0.15);
     color: #ffffff;
     vertical-align: middle;
 }
 
-.forecast__card-more{
+.forecast__card-more {
     font-size: clamp(0.75rem, 0.8rem + 0.45vw, 0.975rem);
     white-space: nowrap;
 }
 
-.forecast__card-note{
+.forecast__card-note {
     font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.6);
 }
 
-.forecast__card-more i{
+.forecast__card-more i {
     margin-left: 5px;
 }
 
 /* Linhas dos dias */
-.forecast__card-details{
+.forecast__card-details {
     margin-block: 10px 15px;
     color: #ffffff;
 }
 
-.forecast__card-lines{
+.forecast__card-lines {
     display: grid;
     grid-template-columns: 1fr auto 1.6fr;
     align-items: center;
@@ -235,29 +229,29 @@
     padding-block: 14px;
 }
 
-.forecast__card-lines + .forecast__card-lines{
+.forecast__card-lines + .forecast__card-lines {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.forecast__card-icon{
+.forecast__card-icon {
     width: 34px;
     height: 34px;
 }
 
-.forecast__card-temps{
+.forecast__card-temps {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
 .forecast__card-min,
-.forecast__card-max{
+.forecast__card-max {
     min-width: 34px; /* Mantém as barras alinhadas entre os dias */
     text-align: right;
 }
 
 /* Barra de temperatura: o trilho é a escala dos 3 dias, a parte colorida é o dia */
-.forecast__card-bartemp{
+.forecast__card-bartemp {
     position: relative;
     flex: 1;
     height: 8px;
@@ -265,7 +259,7 @@
     background: rgba(255, 255, 255, 0.12);
 }
 
-.forecast__card-barfill{
+.forecast__card-barfill {
     position: absolute;
     inset-block: 0;
     border-radius: 8px;
@@ -273,7 +267,7 @@
 }
 
 /* Bolinha com a temperatura de agora */
-.forecast__card-bardot{
+.forecast__card-bardot {
     position: absolute;
     top: 50%;
     width: 12px;
@@ -284,7 +278,7 @@
     transform: translate(-50%, -50%);
 }
 
-.forecast__card-button{
+.forecast__card-button {
     width: 100%;
     padding: 12px;
     border-radius: 15px;
@@ -295,14 +289,13 @@
         transform 0.2s ease;
 }
 
-.forecast__card-button:active{
+.forecast__card-button:active {
     transform: scale(0.97);
 }
 
-.forecast__card-button:hover{
+.forecast__card-button:hover {
     background: rgba(255, 255, 255, 0.22);
 }
-
 
 /* Container de rolagem, com barra fina para dar para arrastar com o mouse */
 .forecast__scroll-wrapper {
@@ -339,13 +332,13 @@
 }
 
 /* Sombra colorida embaixo da linha (só aparece no computador) */
-.forecast__svg-line .forecast__svg-area{
+.forecast__svg-line .forecast__svg-area {
     display: none;
     fill: url(#hourly-fill);
     stroke: none;
 }
 
-.forecast__hour-icon{
+.forecast__hour-icon {
     width: 30px;
     height: 30px;
 }
@@ -405,7 +398,7 @@
 
 /* Bloco 3 - Card do vento */
 
-.weather__golden-hour{
+.weather__golden-hour {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -413,99 +406,98 @@
 }
 
 /* Card com efeito translúcido azulado */
-.golden-hour__card{
+.golden-hour__card {
     display: flex;
     align-items: center;
-               /* Cores e fundos (efeito glass escuro) */
+    /* Cores e fundos (efeito glass escuro) */
     background: rgba(24, 24, 24, 0.35);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     color: #ffffff;
-  
 
-        /* Bordas e efeitos */
+    /* Bordas e efeitos */
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 15px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 
-        /* Dimensões e espaçamentos */
+    /* Dimensões e espaçamentos */
     padding: 16px 24px;
     gap: 24px;
 }
 
-.compass{
+.compass {
     width: 100px;
     height: 100px;
     flex-shrink: 0;
 }
 
-.compass-svg{
+.compass-svg {
     width: 100%;
     height: 100%;
 }
 
 /* Estilo das letras N, E, S, O */
-.compass-label{
+.compass-label {
     fill: rgba(255, 255, 255, 0.5);
     font-size: 9px;
     font-weight: 600;
 }
 
 /* Configuração da rotação suave da agulha */
-.compass-needle{
+.compass-needle {
     /* Define o eixo de rotação no centro do viewBox (60, 60) */
     transform-origin: 60px 60px;
     transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Estilo dos textos à direita */
-.golden-hour__parag{
+.golden-hour__parag {
     margin: 6px 0;
     font-size: 15px;
     color: rgba(255, 255, 255, 0.85);
 }
 
-.golden-hour__parag span{
+.golden-hour__parag span {
     color: #ffffff;
     font-weight: 700;
 }
 
 /* Bloco 3 - Card do nascer e pôr do sol */
 
-.golden-hour__card--sun{
+.golden-hour__card--sun {
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
 }
 
 .golden-hour__header,
-.golden-hour__times{
+.golden-hour__times {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
 }
 
-.golden-hour__title{
+.golden-hour__title {
     font-size: clamp(0.9rem, 0.82rem + 0.4vw, 1.1rem);
 }
 
-.golden-hour__subtitle{
+.golden-hour__subtitle {
     font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.6);
     white-space: nowrap;
 }
 
-.golden-hour__time{
+.golden-hour__time {
     font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.7);
 }
 
-.golden-hour__time:last-child{
+.golden-hour__time:last-child {
     text-align: right;
 }
 
-.golden-hour__time span{
+.golden-hour__time span {
     display: block;
     font-size: 1.05rem;
     font-weight: 700;
@@ -513,49 +505,49 @@
 }
 
 /* Gráfico do sol */
-.sun-chart{
+.sun-chart {
     width: 100%;
     max-width: 420px;
     margin-inline: auto;
 }
 
-.sun-chart__track{
+.sun-chart__track {
     fill: none;
     stroke: rgba(255, 255, 255, 0.35);
     stroke-width: 1.5;
     stroke-dasharray: 4 5;
 }
 
-.sun-chart__track--night{
+.sun-chart__track--night {
     stroke: rgba(255, 255, 255, 0.18);
 }
 
-.sun-chart__horizon{
+.sun-chart__horizon {
     stroke: rgba(255, 255, 255, 0.3);
     stroke-width: 1;
 }
 
-.sun-chart__progress{
+.sun-chart__progress {
     fill: none;
     stroke-width: 3;
     stroke-dasharray: 0 1000; /* Começa vazio até o JS desenhar */
 }
 
-.sun-chart__progress--day{
+.sun-chart__progress--day {
     stroke: url(#sun-stroke);
 }
 
-.sun-chart__progress--night{
+.sun-chart__progress--night {
     stroke: #9db4ff;
 }
 
-.sun-chart__status{
+.sun-chart__status {
     fill: #ffffff;
     font-size: 15px;
     font-weight: 700;
 }
 
-.sun-chart__countdown{
+.sun-chart__countdown {
     fill: rgba(255, 255, 255, 0.7);
     font-size: 11px;
 }
@@ -564,17 +556,17 @@
 .sun-chart__moon,
 .sun-chart--night .sun-chart__sun,
 .sun-chart--night .sun-chart__progress--day,
-.sun-chart:not(.sun-chart--night) .sun-chart__progress--night{
+.sun-chart:not(.sun-chart--night) .sun-chart__progress--night {
     display: none;
 }
 
-.sun-chart--night .sun-chart__moon{
+.sun-chart--night .sun-chart__moon {
     display: block;
 }
 
 /* Pop-up da previsão para 5 dias */
 
-.daily-modal{
+.daily-modal {
     width: min(100% - 20px, 680px);
     max-width: none;
     max-height: calc(100dvh - 20px);
@@ -585,7 +577,7 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
     color: #ffffff;
 
-        /* Estado fechado (allow-discrete deixa animar também ao fechar) */
+    /* Estado fechado (allow-discrete deixa animar também ao fechar) */
     opacity: 0;
     transform: translateY(60px) scale(0.92);
     transition:
@@ -595,16 +587,16 @@
         overlay 0.45s allow-discrete;
 }
 
-.weather--night .daily-modal{
+.weather--night .daily-modal {
     background: linear-gradient(135deg, #020713 0%, #071329 50%, #171238 100%);
 }
 
-.daily-modal[open]{
+.daily-modal[open] {
     opacity: 1;
     transform: none;
 }
 
-.daily-modal::backdrop{
+.daily-modal::backdrop {
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
@@ -615,41 +607,41 @@
         overlay 0.45s allow-discrete;
 }
 
-.daily-modal[open]::backdrop{
+.daily-modal[open]::backdrop {
     opacity: 1;
 }
 
 /* De onde a animação começa quando o pop-up aparece */
-@starting-style{
-    .daily-modal[open]{
+@starting-style {
+    .daily-modal[open] {
         opacity: 0;
         transform: translateY(60px) scale(0.92);
     }
 
-    .daily-modal[open]::backdrop{
+    .daily-modal[open]::backdrop {
         opacity: 0;
     }
 }
 
 /* Trava a rolagem da página enquanto o pop-up está aberto */
-html:has(.daily-modal[open]){
+html:has(.daily-modal[open]) {
     overflow: hidden;
     scrollbar-gutter: stable; /* Evita a página pular quando a barra some */
     background-color: #07172f;
 }
 
-.daily-modal__content{
+.daily-modal__content {
     padding: 20px;
 }
 
-.daily-modal__header{
+.daily-modal__header {
     display: flex;
     align-items: center;
     gap: 15px;
     margin-bottom: 15px;
 }
 
-.daily-modal__close{
+.daily-modal__close {
     width: 40px;
     height: 40px;
     flex-shrink: 0;
@@ -658,101 +650,101 @@ html:has(.daily-modal[open]){
     font-size: 1.1rem;
 }
 
-.daily-modal__title{
+.daily-modal__title {
     font-family: var(--font-display);
     font-size: 1.4rem;
     font-weight: 400;
 }
 
-.daily-modal__card{
+.daily-modal__card {
     padding: 10px 0;
     border-radius: 15px;
     background: rgba(24, 24, 24, 0.35);
 }
 
-.daily-modal__card .forecast__scroll-wrapper{
+.daily-modal__card .forecast__scroll-wrapper {
     overflow-y: hidden; /* Sem isso uma barra vertical pisca durante a animação */
 }
 
 /* Gráfico do pop-up (as medidas ficam no JS) */
-.daily-chart{
+.daily-chart {
     position: relative;
     margin-inline: auto;
 }
 
-.daily-chart__today{
+.daily-chart__today {
     position: absolute;
     inset-block: 0;
     border-radius: 15px;
     background: rgba(255, 255, 255, 0.07);
 }
 
-.daily-chart__row{
+.daily-chart__row {
     position: relative;
     display: flex;
     padding-block: 15px;
 }
 
-.daily-chart__column{
+.daily-chart__column {
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.daily-chart__past{
+.daily-chart__past {
     opacity: 0.5;
 }
 
-.daily-chart__date{
+.daily-chart__date {
     font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.7);
 }
 
-.daily-chart__icon{
+.daily-chart__icon {
     width: 38px;
     height: 38px;
     margin-top: 8px;
 }
 
-.daily-chart__svg{
+.daily-chart__svg {
     position: relative;
     max-width: none;
 }
 
-.daily-chart__line{
+.daily-chart__line {
     fill: none;
     stroke-width: 2.5;
 }
 
-.daily-chart__line--max{
+.daily-chart__line--max {
     stroke: #ff7e5f;
 }
 
-.daily-chart__line--min{
+.daily-chart__line--min {
     stroke: #ffd166;
 }
 
-.daily-chart__dot{
+.daily-chart__dot {
     stroke: #14252f;
     stroke-width: 2;
 }
 
-.daily-chart__dot--max{
+.daily-chart__dot--max {
     fill: #ff7e5f;
 }
 
-.daily-chart__dot--min{
+.daily-chart__dot--min {
     fill: #ffd166;
 }
 
-.daily-chart__temp{
+.daily-chart__temp {
     fill: #ffffff;
     font-size: 17px;
     font-weight: 500;
 }
 
-.daily-chart__wind{
+.daily-chart__wind {
     display: flex;
     align-items: center;
     gap: 5px;
@@ -762,13 +754,13 @@ html:has(.daily-modal[open]){
     white-space: nowrap;
 }
 
-.daily-chart__arrow{
+.daily-chart__arrow {
     width: 10px;
     height: 10px;
     fill: currentColor;
 }
 
-.daily-chart__empty{
+.daily-chart__empty {
     padding: 40px 20px;
     text-align: center;
     color: rgba(255, 255, 255, 0.7);
@@ -777,56 +769,56 @@ html:has(.daily-modal[open]){
 /* Animações do gráfico: os dias entram em sequência e as linhas se desenham.
    O --i é a posição do dia, colocada pelo JS */
 .daily-chart__column,
-.daily-chart__point{
+.daily-chart__point {
     animation: daily-chart-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     animation-delay: calc(0.12s + var(--i) * 0.07s);
 }
 
-.daily-chart__today{
+.daily-chart__today {
     animation: daily-chart-fade 0.6s ease 0.15s backwards;
 }
 
-.daily-chart__line{
+.daily-chart__line {
     stroke-dasharray: 1; /* O path tem pathLength="1" */
     animation: daily-chart-draw 0.9s ease-out 0.15s backwards;
 }
 
-@keyframes daily-chart-rise{
-    from{
+@keyframes daily-chart-rise {
+    from {
         opacity: 0;
         transform: translateY(16px);
     }
 }
 
-@keyframes daily-chart-fade{
-    from{
+@keyframes daily-chart-fade {
+    from {
         opacity: 0;
     }
 }
 
-@keyframes daily-chart-draw{
-    from{
+@keyframes daily-chart-draw {
+    from {
         stroke-dashoffset: 1;
     }
 }
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion: reduce) {
     .daily-modal,
-    .daily-modal::backdrop{
+    .daily-modal::backdrop {
         transition: none;
     }
 
     .daily-chart__column,
     .daily-chart__point,
     .daily-chart__today,
-    .daily-chart__line{
+    .daily-chart__line {
         animation: none;
     }
 }
 
 /* Bloco 4 - Cidades e detalhes */
 
-.weather__extras{
+.weather__extras {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -835,7 +827,7 @@ html:has(.daily-modal[open]){
 }
 
 /* Favoritos e recentes */
-.cities__header{
+.cities__header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -843,34 +835,34 @@ html:has(.daily-modal[open]){
     margin-bottom: 10px;
 }
 
-.cities__title{
+.cities__title {
     font-size: clamp(0.9rem, 0.82rem + 0.4vw, 1.1rem);
 }
 
-.cities__subtitle{
+.cities__subtitle {
     font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.55);
 }
 
-.cities__list{
+.cities__list {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.cities__item{
+.cities__item {
     display: flex;
     align-items: center;
     border: 1px solid transparent;
     border-radius: 12px;
 }
 
-.cities__item--active{
+.cities__item--active {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 255, 255, 0.2);
 }
 
-.cities__select{
+.cities__select {
     flex: 1;
     min-width: 0;
     display: flex;
@@ -881,51 +873,51 @@ html:has(.daily-modal[open]){
     text-align: left;
 }
 
-.cities__info{
+.cities__info {
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
 
-.cities__name{
+.cities__name {
     font-weight: 700;
     overflow-wrap: anywhere;
 }
 
-.cities__name i{
+.cities__name i {
     margin-left: 6px;
     font-size: 0.75rem;
     color: #5ce1ff;
 }
 
-.cities__country{
+.cities__country {
     font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.55);
 }
 
-.cities__temp{
+.cities__temp {
     font-size: 1.1rem;
     font-weight: 700;
 }
 
-.cities__star{
+.cities__star {
     padding: 10px 12px;
     color: rgba(255, 255, 255, 0.55);
 }
 
 .cities__star--active,
-.weather__favorite-button--active{
+.weather__favorite-button--active {
     color: #ffd166;
 }
 
 /* Seis cards pequenos */
-.details{
+.details {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
 }
 
-.detail-card{
+.detail-card {
     display: flex;
     flex-direction: column;
     padding: 16px;
@@ -937,54 +929,54 @@ html:has(.daily-modal[open]){
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 }
 
-.detail-card__title{
+.detail-card__title {
     font-size: 0.9rem;
     font-weight: 400;
     color: rgba(255, 255, 255, 0.65);
 }
 
-.detail-card__value{
+.detail-card__value {
     font-size: clamp(1.4rem, 6vw, 1.9rem);
     line-height: 1.3;
 }
 
-.detail-card__gauge{
+.detail-card__gauge {
     width: min(100%, 100px);
     margin: auto 0 0 auto; /* encosta embaixo, à direita */
     overflow: visible;
 }
 
-.detail-card__gauge--wide{
+.detail-card__gauge--wide {
     width: min(100%, 140px);
     padding-top: 8px;
 }
 
 /* Peças dos medidores */
-.gauge__arc{
+.gauge__arc {
     fill: none;
     stroke-width: 7;
     stroke-linecap: round;
 }
 
-.gauge__arc--track{
+.gauge__arc--track {
     stroke: rgba(255, 255, 255, 0.14);
 }
 
-.gauge__arc--blue{
+.gauge__arc--blue {
     stroke: #18a8ff;
 }
 
-#detail-humidity-arc{
+#detail-humidity-arc {
     transition: stroke-dasharray 0.8s ease;
 }
 
-.gauge__dot{
+.gauge__dot {
     fill: #3ce0b5;
     stroke: #14252f;
     stroke-width: 3;
 }
 
-.gauge__number{
+.gauge__number {
     fill: #ffffff;
     font-size: 26px;
 }
@@ -992,75 +984,75 @@ html:has(.daily-modal[open]){
 .gauge__needle,
 .gauge__marker,
 .gauge__rotate,
-.gauge__arrow{
+.gauge__arrow {
     transform-origin: 50px 50px;
     transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gauge__needle{
+.gauge__needle {
     stroke: #ffffff;
     stroke-width: 4;
     stroke-linecap: round;
 }
 
-.gauge__pin{
+.gauge__pin {
     fill: #14252f;
     stroke: #ffffff;
     stroke-width: 3;
 }
 
-.gauge__ticks{
+.gauge__ticks {
     fill: none;
     stroke: rgba(255, 255, 255, 0.35);
     stroke-width: 7;
     stroke-dasharray: 1.2 4.69; /* 48 tracinhos em volta do círculo */
 }
 
-.gauge__letter{
+.gauge__letter {
     fill: rgba(255, 255, 255, 0.75);
     font-size: 11px;
 }
 
-.gauge__unit{
+.gauge__unit {
     fill: #ffffff;
     font-size: 11px;
 }
 
-.gauge__horizon{
+.gauge__horizon {
     stroke: rgba(255, 255, 255, 0.35);
     stroke-width: 1;
     stroke-dasharray: 2 3;
 }
 
-.gauge__curve{
+.gauge__curve {
     fill: none;
     stroke: #ffb55a;
     stroke-width: 4;
     stroke-linecap: round;
 }
 
-.gauge__curve--night{
+.gauge__curve--night {
     stroke: rgba(255, 255, 255, 0.2);
 }
 
-.gauge__sun{
+.gauge__sun {
     fill: #ffd166;
     stroke: #14252f;
     stroke-width: 2;
 }
 
-.gauge__time{
+.gauge__time {
     fill: rgba(255, 255, 255, 0.65);
     font-size: 10px;
 }
 
-.gauge__marker{
+.gauge__marker {
     stroke: #ffffff;
     stroke-width: 3;
     stroke-linecap: round;
 }
 
-.gauge__arrow{
+.gauge__arrow {
     fill: none;
     stroke: #18a8ff;
     stroke-width: 5;
@@ -1069,26 +1061,26 @@ html:has(.daily-modal[open]){
 }
 
 /* Pop-up de configurações (aproveita o visual do pop-up de 5 dias) */
-.settings-modal{
+.settings-modal {
     width: min(100% - 20px, 420px);
 }
 
-.settings{
+.settings {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-.settings__row{
+.settings__row {
     border: 0;
 }
 
-.settings__legend{
+.settings__legend {
     margin-bottom: 6px;
 }
 
 /* Opções lado a lado: o radio fica escondido e o texto vira o botão */
-.settings__segmented{
+.settings__segmented {
     display: flex;
     gap: 4px;
     padding: 4px;
@@ -1096,37 +1088,39 @@ html:has(.daily-modal[open]){
     border-radius: 20px;
 }
 
-.settings__segmented label{
+.settings__segmented label {
     position: relative;
     flex: 1;
     text-align: center;
     cursor: pointer;
 }
 
-.settings__segmented input{
+.settings__segmented input {
     position: absolute;
     opacity: 0;
 }
 
-.settings__segmented span{
+.settings__segmented span {
     display: block;
     padding: 5px;
     border-radius: 20px;
     font-size: 0.9rem;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
 }
 
-.settings__segmented input:checked + span{
+.settings__segmented input:checked + span {
     background: #6dd3ffc3;
     color: #172554;
 }
 
-.settings__segmented input:focus-visible + span{
+.settings__segmented input:focus-visible + span {
     outline: 2px solid #ffffff;
 }
 
 /* Chaves liga/desliga */
-.settings__switch{
+.settings__switch {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1134,13 +1128,13 @@ html:has(.daily-modal[open]){
     cursor: pointer;
 }
 
-.settings__switch small{
+.settings__switch small {
     display: block;
     font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.6);
 }
 
-.settings__switch input{
+.settings__switch input {
     appearance: none;
     position: relative;
     flex-shrink: 0;
@@ -1152,7 +1146,7 @@ html:has(.daily-modal[open]){
     transition: background-color 0.3s ease;
 }
 
-.settings__switch input::before{
+.settings__switch input::before {
     content: "";
     position: absolute;
     top: 3px;
@@ -1164,29 +1158,29 @@ html:has(.daily-modal[open]){
     transition: translate 0.3s ease;
 }
 
-.settings__switch input:checked{
+.settings__switch input:checked {
     background: #18a8ff;
 }
 
-.settings__switch input:checked::before{
+.settings__switch input:checked::before {
     translate: 20px 0;
 }
 
-.settings__clear{
+.settings__clear {
     padding: 10px;
     border: 1px solid rgba(255, 126, 95, 0.6);
     border-radius: 15px;
     color: #ffb4a2;
 }
 
-.settings__credits{
+.settings__credits {
     margin-top: 16px;
     font-size: 0.7rem;
     text-align: center;
     color: rgba(255, 255, 255, 0.55);
 }
 
-.settings__credits a{
+.settings__credits a {
     text-decoration: underline;
 }
 
@@ -1194,7 +1188,7 @@ html:has(.daily-modal[open]){
 .weather--no-motion *,
 .weather--no-motion *::before,
 .weather--no-motion *::after,
-.weather--no-motion dialog::backdrop{
+.weather--no-motion dialog::backdrop {
     animation: none !important;
     transition: none !important;
 }

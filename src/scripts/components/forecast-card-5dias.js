@@ -70,15 +70,16 @@ function renderDailyCard(days, current) {
     // As barras usam a mesma escala, para dar para comparar um dia com o outro
     const lowest = Math.min(...visibleDays.map((day) => day.min));
     const highest = Math.max(...visibleDays.map((day) => day.max));
-    const range = (highest - lowest) || 1;
+    const range = highest - lowest || 1;
     const toPercent = (temp) => ((temp - lowest) / range) * 100;
 
-    dailyList.innerHTML = visibleDays.map((day) => {
-        const isToday = day.offset === 0;
-        const style = isToday ? getWeatherStyle(current.weather_code, current.is_day) : day.dayStyle;
-        const now = Math.min(Math.max(current.temperature_2m, day.min), day.max);
+    dailyList.innerHTML = visibleDays
+        .map((day) => {
+            const isToday = day.offset === 0;
+            const style = isToday ? getWeatherStyle(current.weather_code, current.is_day) : day.dayStyle;
+            const now = Math.min(Math.max(current.temperature_2m, day.min), day.max);
 
-        return `
+            return `
             <div class="forecast__card-lines">
                 <p class="forecast__card-day">${day.name}</p>
                 ${weatherIcon(style, "forecast__card-icon")}
@@ -92,7 +93,8 @@ function renderDailyCard(days, current) {
                 </div>
             </div>
         `;
-    }).join("");
+        })
+        .join("");
 }
 
 // 📈 LINHA CURVA QUE PASSA POR TODOS OS PONTOS
@@ -104,8 +106,10 @@ function getCurve(points) {
         const next = points[i + 1];
         const after = points[Math.min(i + 2, last)];
 
-        return `${path} C ${point.x + (next.x - before.x) / 6} ${point.y + (next.y - before.y) / 6}, ` +
-            `${next.x - (after.x - point.x) / 6} ${next.y - (after.y - point.y) / 6}, ${next.x} ${next.y}`;
+        return (
+            `${path} C ${point.x + (next.x - before.x) / 6} ${point.y + (next.y - before.y) / 6}, ` +
+            `${next.x - (after.x - point.x) / 6} ${next.y - (after.y - point.y) / 6}, ${next.x} ${next.y}`
+        );
     }, `M ${points[0].x} ${points[0].y}`);
 }
 
@@ -117,12 +121,16 @@ function getChartLine(days, type, toY) {
     // Pontos extras fazem a linha chegar até as bordas
     const curve = getCurve([{ x: 0, y: points[0].y }, ...points, { x: width, y: points.at(-1).y }]);
 
-    const labels = points.map((point, i) => `
+    const labels = points
+        .map(
+            (point, i) => `
         <g class="daily-chart__point ${days[i].offset < 0 ? "daily-chart__past" : ""}" style="--i: ${i};">
             <circle cx="${point.x}" cy="${point.y}" r="4" class="daily-chart__dot daily-chart__dot--${type}" />
             <text x="${point.x}" y="${point.y + (type === "max" ? -13 : 26)}" text-anchor="middle" class="daily-chart__temp">${formatTemp(days[i][type])}</text>
         </g>
-    `).join("");
+    `
+        )
+        .join("");
 
     return `<path d="${curve}" pathLength="1" class="daily-chart__line daily-chart__line--${type}" />${labels}`;
 }
@@ -132,7 +140,7 @@ function renderDailyModal(days) {
     const width = days.length * COLUMN_WIDTH;
     const highest = Math.max(...days.map((day) => day.max));
     const lowest = Math.min(...days.map((day) => day.min));
-    const range = (highest - lowest) || 1;
+    const range = highest - lowest || 1;
     const toY = (temp) => CHART_PADDING + ((highest - temp) / range) * (CHART_HEIGHT - CHART_PADDING * 2);
 
     const columnClass = (day) => `daily-chart__column ${day.offset < 0 ? "daily-chart__past" : ""}`;
@@ -143,13 +151,17 @@ function renderDailyModal(days) {
         <span class="daily-chart__today" style="left: ${todayColumn * COLUMN_WIDTH}px; width: ${COLUMN_WIDTH}px;"></span>
 
         <div class="daily-chart__row">
-            ${days.map((day, i) => `
+            ${days
+                .map(
+                    (day, i) => `
                 <div class="${columnClass(day)}" style="--i: ${i};">
                     <p class="daily-chart__day">${day.name}</p>
                     <p class="daily-chart__date">${day.date}</p>
                     ${weatherIcon(day.dayStyle, "daily-chart__icon")}
                 </div>
-            `).join("")}
+            `
+                )
+                .join("")}
         </div>
 
         <svg width="${width}" height="${CHART_HEIGHT}" class="daily-chart__svg" role="img" aria-label="Temperaturas máximas e mínimas de cada dia">
@@ -158,7 +170,9 @@ function renderDailyModal(days) {
         </svg>
 
         <div class="daily-chart__row">
-            ${days.map((day, i) => `
+            ${days
+                .map(
+                    (day, i) => `
                 <div class="${columnClass(day)}" style="--i: ${i};">
                     ${weatherIcon(day.nightStyle, "daily-chart__icon")}
                     <p class="daily-chart__wind">
@@ -169,7 +183,9 @@ function renderDailyModal(days) {
                         ${formatWind(day.wind, 1)}
                     </p>
                 </div>
-            `).join("")}
+            `
+                )
+                .join("")}
         </div>
     `;
 }
