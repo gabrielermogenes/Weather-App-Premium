@@ -6,6 +6,7 @@ import { renderHourlyForecast } from "../components/forecast-card-24h.js";
 import { renderDailyForecast } from "../components/forecast-card-5dias.js";
 import { renderSunCard } from "../components/golden-hour-sol.js";
 import { updateWindCard } from "../components/wind-card.js";
+import { getCityKey, addRecentCity, setLocationCity, toggleFavorite, updateFavoriteButton, renderCities } from "../components/cities-card.js";
 
 const weatherApp = document.querySelector(".weather");
 const weatherHeader = document.querySelector(".weather__header");
@@ -15,12 +16,10 @@ const locationButton = document.querySelector(".header__search-button");
 const statusText = document.querySelector(".header__status");
 const unitButtons = document.querySelectorAll(".weather__temperature-button");
 const themeButton = document.querySelector(".weather__theme-button");
+const favoriteButton = document.querySelector(".weather__favorite-button");
 
 let shown = null;   // { city, data } que está na tela
 let requestId = 0;  // só o pedido mais recente pode mexer na tela
-
-// Duas cidades são a mesma quando nome, estado e país são iguais
-const getCityKey = (city) => `${city.name}|${city.region}|${city.country}`.toLowerCase();
 
 function setStatus(message) {
     statusText.textContent = message;
@@ -41,6 +40,23 @@ function applyTheme() {
     updateThemeButton(); // vem do theme-toggle.js
 }
 
+function renderFavorites() {
+    updateFavoriteButton(shown?.city);
+    renderCities({
+        activeKey: shown ? getCityKey(shown.city) : "",
+        onSelect: selectCity,
+        onToggle: (city) => {
+            toggleFavorite(city);
+            renderFavorites();
+        }
+    });
+}
+
+function selectCity(city) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    loadCity(city);
+}
+
 function renderAll() {
     if (!shown) return;
 
@@ -51,6 +67,7 @@ function renderAll() {
     renderDailyForecast(data);
     updateWindCard(data.current);
     renderSunCard(data);
+    renderFavorites();
     applyTheme();
 }
 
@@ -66,6 +83,7 @@ async function loadCity(city) {
         shown = { city, data };
         preferences.lastCity = city;
         savePreferences();
+        addRecentCity(city);
 
         showWeatherContent(); // antes de desenhar, para os gráficos terem tamanho
         renderAll();
@@ -94,7 +112,7 @@ async function loadMyLocation(fallbackCity) {
         const city = await getCityByCoords(coords.latitude, coords.longitude);
         if (id !== requestId) return;
 
-        preferences.locationKey = getCityKey(city);
+        setLocationCity(city);
         await loadCity(city);
     } catch {
         if (id !== requestId) return;
@@ -157,6 +175,16 @@ themeButton.addEventListener("click", () => {
 });
 
 searchForm.addEventListener("submit", handleSearch);
+
+favoriteButton.addEventListener("click", () => {
+    if (!shown) {
+        setStatus("Escolha uma cidade primeiro.");
+        return;
+    }
+
+    toggleFavorite(shown.city);
+    renderFavorites();
+});
 
 locationButton.addEventListener("click", () => {
     setStatus("Procurando sua localização...");

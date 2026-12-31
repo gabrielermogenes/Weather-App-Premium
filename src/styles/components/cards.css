@@ -804,3 +804,97 @@ html:has(.daily-modal[open]){
         animation: none;
     }
 }
+
+/* Bloco 4 - Cidades e detalhes */
+
+.weather__extras{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+    color: #ffffff;
+}
+
+/* Favoritos e recentes */
+.cities__header{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.cities__title{
+    font-size: clamp(0.9rem, 0.82rem + 0.4vw, 1.1rem);
+}
+
+.cities__subtitle{
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.cities__list{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cities__item{
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+
+.cities__item--active{
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cities__select{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 6px 10px 12px;
+    text-align: left;
+}
+
+.cities__info{
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.cities__name{
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.cities__name i{
+    margin-left: 6px;
+    font-size: 0.75rem;
+    color: #5ce1ff;
+}
+
+.cities__country{
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.cities__temp{
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.cities__star{
+    padding: 10px 12px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.cities__star--active,
+.weather__favorite-button--active{
+    color: #ffd166;
+}
