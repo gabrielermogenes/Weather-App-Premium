@@ -8,7 +8,9 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Para ver um cenário sem esperar o tempo mudar: index.html?cena=chuva
 const testScenes = { sol: [0, 1], noite: [0, 0], nuvens: [3, 1], neblina: [45, 1], chuva: [65, 1], neve: [75, 0], tempestade: [95, 0] };
-const testScene = testScenes[new URLSearchParams(location.search).get("cena")];
+const requestedScene = new URLSearchParams(location.search).get("cena");
+// hasOwn: sem ele, "?cena=constructor" pegaria uma função do próprio JavaScript e travaria o app
+const testScene = Object.hasOwn(testScenes, requestedScene) ? testScenes[requestedScene] : null;
 
 let width = 0;
 let height = 0;
