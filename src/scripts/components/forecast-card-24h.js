@@ -25,7 +25,7 @@ function drawChart(combinedData) {
     // Com as horas mais juntas, a unidade do vento vai para o topo do card
     const windUnit = combinedData[0]?.wind.split(" ")[1];
     chartNote.textContent = fitsAll ? `Vento em ${windUnit}` : "";
-    let validTempPoints = [];
+    const validTempPoints = [];
 
     // Ajuste das alturas do layout
     const containerHeight = Math.max(160, chartWrapper.offsetHeight - (fitsAll ? 0 : 16)); // 16px para a barra de rolagem
@@ -60,7 +60,7 @@ function drawChart(combinedData) {
             svgPath += i === 0 ? `M ${x} ${y} ` : `L ${x} ${y} `;
 
             // O QUE FICA NO TOPO (TEXTO DO SOL OU TEMPERATURA)
-            let topContent = "";
+            let topContent;
             if (point.item.isSunEvent) {
                 topContent = `
                     <!-- TEXTO DO SOL (white-space: nowrap impede quebrar a linha, translateX centraliza perfeito) -->
@@ -159,7 +159,7 @@ export function renderHourlyForecast(weatherData) {
     weatherData.daily.sunrise.forEach((time) => addSunEvent(time, "Nascer do sol"));
     weatherData.daily.sunset.forEach((time) => addSunEvent(time, "Pôr do sol"));
 
-    let combinedData = [...forecastData, ...sunEvents];
+    const combinedData = [...forecastData, ...sunEvents];
     combinedData.sort((a, b) => a.fullTime.localeCompare(b.fullTime));
 
     // MÁGICA AQUI: O evento do sol "copia" a temperatura, vento e ícone da hora mais próxima!

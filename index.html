@@ -57,7 +57,7 @@
 </head>
 <body>
 
-    <!-- Intro  -->
+    <!-- Intro -->
     <section class="intro" id="intro" aria-labelledby="intro-title">
         <div class="intro__stars" aria-hidden="true"></div>
 
@@ -127,7 +127,7 @@
     </section>
 
     <!-- Aplicação principal -->
-    <div class="weather  weather--day">
+    <div class="weather weather--day">
 
         <!-- Fundo animado: chuva, estrelas, raios de sol... (sky-scene.js) -->
         <canvas class="sky-scene" id="sky-scene" aria-hidden="true"></canvas>
@@ -207,7 +207,7 @@
                                 data-unit="celsius"
                                 aria-pressed="true"
                             >
-                                ºC
+                                °C
                             </button>
 
                             <button
@@ -216,11 +216,11 @@
                                 data-unit="fahrenheit"
                                 aria-pressed="false"
                             >
-                                ºF
+                                °F
                             </button>
                         </div>
 
-                        <!-- Alternar tema (placeholder) -->
+                        <!-- Alternar tema -->
                         <button
                             class="weather__theme-button"
                             type="button"
@@ -257,7 +257,7 @@
             </div>
         </header>
 
-        <!-- Conteúdo principal (preservado) -->
+        <!-- Conteúdo principal -->
         <main class="weather__main">
             <!-- Bloco 1 -->
             <section class="weather__main-content">
@@ -277,9 +277,9 @@
 
                     <section class="current-weather__details">
                         <div class="current-weather__reading">
-                            <!-- Icon/svg que troca de acordo com tempo -->
+                            <!-- Ícone que troca de acordo com o tempo -->
                             <img class="current-weather__icon" src="./src/assets/img/svgs/weather/sun.svg" alt="" data-weather-icon>
-                            <p class="current-weather__temperature" data-weather-temperature>25 <span>º</span></p>
+                            <p class="current-weather__temperature" data-weather-temperature>25 <span>°</span></p>
                         </div>
 
                         <div class="current-weather__summary">
@@ -287,14 +287,14 @@
                             <p class="current-weather__feels-like" data-weather-feels></p>
 
                             <div class="current-weather__min-max">
-                                <p class="current-weather__min">Mín <span class="current-weather__min-max-span" data-weather-min>19º</span></p>
-                                <p class="current-weather__max">Máx <span class="current-weather__min-max-span" data-weather-max>28º</span></p>
+                                <p class="current-weather__min">Mín <span class="current-weather__min-max-span" data-weather-min>19°</span></p>
+                                <p class="current-weather__max">Máx <span class="current-weather__min-max-span" data-weather-max>28°</span></p>
                             </div>
                         </div>
                     </section>
 
                     <div class="current-weather__insight">
-                        <span class="current-weather__insight-icon" data-weather-insight-icon><i class="fa-solid fa-sun"></i></span>
+                        <span class="current-weather__insight-icon" data-weather-insight-icon><i class="fa-solid fa-sun" aria-hidden="true"></i></span>
                         <p class="current-weather__insight-text" data-weather-insight-text>
                             Tarde agradável com céu limpo e boa visibilidade.
                         </p>
@@ -302,7 +302,7 @@
                 </div>
                 <!-- Card 2 -->
                 <div class="current-weather__container current-weather--smart-summary" data-aos="fade-up">
-                    <span class="current-weather__smart-summary-icon" data-weather-summary-icon><i class="fa-solid fa-book"></i></span>
+                    <span class="current-weather__smart-summary-icon" data-weather-summary-icon><i class="fa-solid fa-book" aria-hidden="true"></i></span>
                     <p class="current-weather__smart-summary-text">
                         <strong>Resumo Inteligente:</strong>
                         <span data-weather-summary-text>Índice UV elevado — use protetor solar durante a tarde.</span>
@@ -315,7 +315,7 @@
                 <!-- Card 3 -->
                 <div class="forecast__card" data-aos="fade-up">
                     <div class="forecast__card-header">
-                        <h3 class="forecast__card-title"><i class="fa-regular fa-calendar-days"></i> Previsão para 5 dias</h3>
+                        <h3 class="forecast__card-title"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i> Previsão para 5 dias</h3>
                         <button class="forecast__card-more" type="button" data-open-daily>Mais detalhes <i class="fa-solid fa-caret-right" aria-hidden="true"></i></button>
                     </div>
 
@@ -325,27 +325,27 @@
                             <p class="forecast__card-day">Hoje</p>
                             <i class="forecast__card-icon fa-solid fa-cloud-rain" aria-hidden="true"></i>
                             <div class="forecast__card-temps">
-                                <span class="forecast__card-min">19º</span>
+                                <span class="forecast__card-min">19°</span>
                                 <div class="forecast__card-bartemp"><span class="forecast__card-barfill" style="left: 0%; right: 0%;"></span></div>
-                                <span class="forecast__card-max">28º</span>
+                                <span class="forecast__card-max">28°</span>
                             </div>
                         </div>
                         <div class="forecast__card-lines">
                             <p class="forecast__card-day">Amanhã</p>
                             <i class="forecast__card-icon fa-solid fa-cloud-rain" aria-hidden="true"></i>
                             <div class="forecast__card-temps">
-                                <span class="forecast__card-min">19º</span>
+                                <span class="forecast__card-min">19°</span>
                                 <div class="forecast__card-bartemp"><span class="forecast__card-barfill" style="left: 0%; right: 0%;"></span></div>
-                                <span class="forecast__card-max">28º</span>
+                                <span class="forecast__card-max">28°</span>
                             </div>
                         </div>
                         <div class="forecast__card-lines">
                             <p class="forecast__card-day">Qui.</p>
                             <i class="forecast__card-icon fa-solid fa-cloud-rain" aria-hidden="true"></i>
                             <div class="forecast__card-temps">
-                                <span class="forecast__card-min">19º</span>
+                                <span class="forecast__card-min">19°</span>
                                 <div class="forecast__card-bartemp"><span class="forecast__card-barfill" style="left: 0%; right: 0%;"></span></div>
-                                <span class="forecast__card-max">28º</span>
+                                <span class="forecast__card-max">28°</span>
                             </div>
                         </div>
                     </section>
@@ -362,7 +362,7 @@
                         <p class="forecast__card-note" id="hourly-note"></p>
                     </div>
 
-                    <!-- O Container que fará a rolagem lateral (Scroll) -->
+                    <!-- Container com rolagem lateral -->
                     <div class="forecast__scroll-wrapper">
                         <div class="forecast__chart-area" id="hourly-chart-area">
 
@@ -386,7 +386,7 @@
                 <!-- Card 1 -->
                 <div class="golden-hour__card" data-aos="fade-up">
                     <div class="compass">
-                        <svg viewBox="0 0 120 120" class="compass-svg">
+                        <svg viewBox="0 0 120 120" class="compass-svg" aria-hidden="true">
                             <!-- Círculo externo fino -->
                             <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1" />
 
@@ -419,7 +419,7 @@
 
                     <div class="golden-hour__info">
                         <p class="golden-hour__parag">Velocidade<span id="weather__velocity"> 14 km/h</span></p>
-                        <p class="golden-hour__parag">Rajadas<span id="weather__yards"> 26 km/h</span></p>
+                        <p class="golden-hour__parag">Rajadas<span id="weather__gusts"> 26 km/h</span></p>
                         <p class="golden-hour__parag">Direção<span id="weather-direction"> NE</span></p>
                     </div>
                 </div>
@@ -663,12 +663,11 @@
     <!-- Script do botão de início da intro -->
     <script src="src/scripts/pages/intro-button.js" defer></script>
 
-    <!-- Script Para botões de controle do Menu -->
+    <!-- Script do botão de tema (dia e noite) -->
     <script src="src/scripts/components/theme-toggle.js" defer></script>
 
-    <!-- Script para Virar A Busula -->
-
-    <script src="src/scripts/components/golden-hour-busuola.js" defer></script>
+    <!-- Script que gira a agulha da bússola -->
+    <script src="src/scripts/components/golden-hour-bussola.js" defer></script>
 
     <!-- AOS: precisa vir antes do script do clima -->
     <script
@@ -683,7 +682,6 @@
     <script
         src="src/scripts/pages/weather-state.js"
         type="module"
-        defer
     ></script>
 
 </body>

@@ -92,7 +92,7 @@ function getSmartSummary(data) {
         );
         tips.push({
             icon: difference > 0 ? "fa-arrow-trend-up" : "fa-arrow-trend-down",
-            text: `Amanhã a máxima ${difference > 0 ? "sobe" : "cai"} ${degrees}º.`
+            text: `Amanhã a máxima ${difference > 0 ? "sobe" : "cai"} ${degrees}°.`
         });
     }
 
@@ -123,7 +123,7 @@ export function renderCurrentWeather(data, city, isMyLocation) {
     const icon = $("[data-weather-icon]");
     icon.src = style.icon;
 
-    $("[data-weather-temperature]").innerHTML = `${convertTemp(current.temperature_2m)} <span>º</span>`;
+    $("[data-weather-temperature]").innerHTML = `${convertTemp(current.temperature_2m)} <span>°</span>`;
     $("[data-weather-condition]").textContent = style.text.replace("mente", "\u00ADmente"); // onde a palavra pode quebrar com hífen
     $("[data-weather-feels]").textContent = `Sensação de ${formatTemp(current.apparent_temperature)}`;
     $("[data-weather-min]").textContent = formatTemp(daily.temperature_2m_min[today]);

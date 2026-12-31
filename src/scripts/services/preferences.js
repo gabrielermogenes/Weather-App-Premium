@@ -90,7 +90,7 @@ export function convertTemp(celsius) {
     return Math.round(value);
 }
 
-export const formatTemp = (celsius) => `${convertTemp(celsius)}º`;
+export const formatTemp = (celsius) => `${convertTemp(celsius)}°`;
 
 const windUnits = {
     kmh: { factor: 1, label: "km/h" },

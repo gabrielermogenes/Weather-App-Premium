@@ -1,5 +1,5 @@
-const virarPonta = document.getElementById("compass-needle")
-const direcaoPonta = document.getElementById("weather-direction")
+const virarPonta = document.getElementById("compass-needle");
+const direcaoPonta = document.getElementById("weather-direction");
 
 const tableDirection = {
     N: 0,   NNE: 22.5, NE: 45,  ENE: 67.5,
@@ -12,7 +12,7 @@ const rotateBus = () => {
     const textoLimpo = direcaoPonta.textContent.trim();
 
     if (textoLimpo in tableDirection) {
-        const graus = tableDirection[textoLimpo]
+        const graus = tableDirection[textoLimpo];
         virarPonta.style.transform = `rotate(${graus}deg)`;
     }
 };

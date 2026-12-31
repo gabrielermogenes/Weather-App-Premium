@@ -86,6 +86,7 @@
     -moz-appearance: none;
 }
 
+/* Remove o X que o navegador põe no campo de busca */
 .header__search-input::-webkit-search-decoration,
 .header__search-input::-webkit-search-cancel-button,
 .header__search-input::-webkit-search-results-button,
@@ -99,8 +100,6 @@
     width: 0;
     height: 0;
 }
-
-/* ============ Remove o X =================*/
 
 .weather__header-icon {
     color: #ffffff;
