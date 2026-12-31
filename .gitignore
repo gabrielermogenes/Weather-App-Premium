@@ -1,0 +1,20 @@
+# Segredos: nunca vão para o git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependências e arquivos gerados
+node_modules/
+dist/
+*.log
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/settings.json
