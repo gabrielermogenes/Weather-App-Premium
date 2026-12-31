@@ -61,7 +61,8 @@ export const formatWind = (kmh, decimals = 0) => `${convertWind(kmh, decimals)} 
 export function formatClock(value, { compact = false } = {}) {
     const [hours, minutes] = value.slice(-5).split(":").map(Number);
 
-    if (Number.isNaN(hours)) return value; // "--:--"
+    // Nunca devolve o texto original: ele vem da API e vai parar em um innerHTML
+    if (!Number.isInteger(hours) || !Number.isInteger(minutes)) return "--:--";
 
     if (preferences.hourFormat === "24") {
         return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;

@@ -59,7 +59,7 @@ function getDays({ daily, hourly, current }) {
         dayStyle: getWeatherStyle(daily.weather_code[i], 1),
         nightStyle: getWeatherStyle(getNightCode(hourly, date), 0),
         wind: daily.wind_speed_10m_max[i],
-        windDirection: daily.wind_direction_10m_dominant[i]
+        windDirection: Number(daily.wind_direction_10m_dominant[i]) || 0 // só número entra no HTML
     }));
 }
 
