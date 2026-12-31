@@ -23,23 +23,15 @@ O Weather Premium roda só no navegador: não tem servidor, banco de dados, logi
 - **Texto que vem de fora:** usar `textContent`. Usar `innerHTML` só com números ou textos do próprio código.
 - **API com chave:** a chave nunca entra no JavaScript da página. Ela precisa ficar em um servidor.
 
-## Ao publicar
+## Hospedagem (Vercel)
 
-- [ ] Usar HTTPS e redirecionar o HTTP.
-- [ ] Configurar estes headers na hospedagem:
-
-```
-Content-Security-Policy: frame-ancestors 'none'
-X-Content-Type-Options: nosniff
-Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy: geolocation=(self), camera=(), microphone=()
-Strict-Transport-Security: max-age=300
-```
-
-- [ ] Aumentar o `max-age` aos poucos, depois de confirmar que tudo funciona em HTTPS.
+- [x] **HTTPS e HSTS.** A Vercel já força HTTPS e envia o HSTS sozinha.
+- [x] **Headers.** Ficam no `vercel.json`: bloqueiam o site dentro de iframe e liberam só a localização (sem câmera nem microfone).
+- [ ] **Conferir depois de publicar.** Colar o endereço do site em <https://securityheaders.com>.
 
 ## Rotina
 
-- [ ] Verificação em duas etapas ativa no GitHub e na hospedagem.
+- [x] Verificação em duas etapas ativa no GitHub.
+- [ ] Verificação em duas etapas ativa na Vercel.
 - [ ] Commits enviados ao GitHub, como cópia de segurança.
 - [ ] A cada poucos meses, conferir se AOS e Font Awesome têm aviso de segurança em <https://osv.dev>.

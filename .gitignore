@@ -10,6 +10,7 @@
 # Dependências e arquivos gerados
 node_modules/
 dist/
+.vercel/
 *.log
 
 # Sistema e editor
