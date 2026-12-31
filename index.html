@@ -190,7 +190,200 @@
             </section>
 
             <!-- Bloco 2 -->
+            <section class="weather__forecast">
+                <!-- Card 3 -->
+                 <div class="forecast__card">
+                    <div class="forecast__card-header">
+                        <h3 class="forecast__card-title"><i class="fa-regular fa-calendar-days"></i> Previsão para 5 dias</h3>
+                        <button class="forecast__card-more" type="button" data-open-daily>Mais detalhes <i class="fa-solid fa-caret-right" aria-hidden="true"></i></button>
+                    </div>
+
+                    <!-- O JavaScript troca essas linhas pelos dados da cidade buscada -->
+                    <section class="forecast__card-details" id="daily-list">
+                        <div class="forecast__card-lines">
+                            <p class="forecast__card-day">Hoje</p>
+                            <i class="forecast__card-icon fa-solid fa-cloud-rain" aria-hidden="true"></i>
+                            <div class="forecast__card-temps">
+                                <span class="forecast__card-min">19º</span>
+                                <div class="forecast__card-bartemp"><span class="forecast__card-barfill" style="left: 0%; right: 0%;"></span></div>
+                                <span class="forecast__card-max">28º</span>
+                            </div>
+                        </div>
+                        <div class="forecast__card-lines">
+                            <p class="forecast__card-day">Amanhã</p>
+                            <i class="forecast__card-icon fa-solid fa-cloud-rain" aria-hidden="true"></i>
+                            <div class="forecast__card-temps">
+                                <span class="forecast__card-min">19º</span>
+                                <div class="forecast__card-bartemp"><span class="forecast__card-barfill" style="left: 0%; right: 0%;"></span></div>
+                                <span class="forecast__card-max">28º</span>
+                            </div>
+                        </div>
+                        <div class="forecast__card-lines">
+                            <p class="forecast__card-day">Qui.</p>
+                            <i class="forecast__card-icon fa-solid fa-cloud-rain" aria-hidden="true"></i>
+                            <div class="forecast__card-temps">
+                                <span class="forecast__card-min">19º</span>
+                                <div class="forecast__card-bartemp"><span class="forecast__card-barfill" style="left: 0%; right: 0%;"></span></div>
+                                <span class="forecast__card-max">28º</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <button class="forecast__card-button" type="button" data-open-daily>Previsão para 5 dias</button>
+                 </div>
+
+                <!-- Card 4 -->
+                <div class="forecast__card forecast--card">
+                    <div class="forecast__card-header">
+                        <h3 class="forecast__card-title">
+                            <i class="fa-regular fa-clock" aria-hidden="true"></i> Previsão para 24 horas
+                        </h3>
+                    </div>
+
+                    <!-- O Container que fará a rolagem lateral (Scroll) -->
+                    <div class="forecast__scroll-wrapper">
+                        <div class="forecast__chart-area" id="hourly-chart-area">
+                            
+                            <!-- O gráfico da linha amarela -->
+                            <svg id="hourly-svg" class="forecast__svg-line"></svg>
+                            
+                            <!-- A lista onde as horas vão entrar -->
+                            <div id="hourly-list" class="forecast__hourly-list">
+                                <!-- O JavaScript vai injetar as divs aqui dentro -->
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Bloco 3 -->
+            <section class="weather__golden-hour">
+
+                <!-- Card 1 -->
+                 <div class="golden-hour__card">
+                        <div class="compass">
+                            <svg viewBox="0 0 120 120" class="compass-svg">
+                                <!-- Círculo externo fino -->
+                                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1" />
+                                
+                                <!-- Tracinhos dos pontos cardeais (N, E, S, O) -->
+                                <line x1="60" y1="8"  x2="60" y2="14" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
+                                <line x1="112" y1="60" x2="106" y2="60" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
+                                <line x1="60" y1="112" x2="60" y2="106" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
+                                <line x1="8"  y1="60" x2="14" y2="60" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1" />
+
+                                <!-- Letras N, E, S, O -->
+                                <text x="60" y="24" text-anchor="middle" class="compass-label">N</text>
+                                <text x="98" y="63" text-anchor="middle" class="compass-label">E</text>
+                                <text x="60" y="102" text-anchor="middle" class="compass-label">S</text>
+                                <text x="22" y="63" text-anchor="middle" class="compass-label">O</text>
+
+                                <!-- Grupo da Agulha (É esse grupo que o JS vai girar) -->
+                                <g id="compass-needle" class="compass-needle">
+                                    <!-- Metade Superior (Azul ciano brilhante - Aponta para a direção) -->
+                                    <polygon points="60,26 67,60 53,60" fill="#5ce1ff" />
+                                    
+                                    <!-- Metade Inferior (Cinza translúcido - Cauda da agulha) -->
+                                    <polygon points="60,94 67,60 53,60" fill="rgba(255, 255, 255, 0.3)" />
+
+                                    <!-- Pino Central (Borda azul escura e miolo branco) -->
+                                    <circle cx="60" cy="60" r="5" fill="#1e5799" />
+                                    <circle cx="60" cy="60" r="3" fill="#ffffff" />
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="golden-hour__info">
+                            <p class="golden-hour__parag">Velocidade<span id="weather__velocity"> 14 km/h</span></p>
+                            <p class="golden-hour__parag">Rajadas<span id="weather__yards"> 26 km/h</span></p>
+                            <p class="golden-hour__parag">Direção<span id="weather-direction"> NE</span></p>
+                        </div>
+                 </div>
+
+                 <!-- Card 2 -->
+                 <div class="golden-hour__card golden-hour__card--sun">
+                    <div class="golden-hour__header">
+                        <h3 class="golden-hour__title">Nascer e pôr do sol</h3>
+                        <p class="golden-hour__subtitle" id="weather__daylight">11h50min de sol</p>
+                    </div>
+
+                    <svg viewBox="0 0 300 150" class="sun-chart" id="sun-chart" role="img" aria-label="Posição do sol">
+                        <defs>
+                            <linearGradient id="sun-stroke" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="270" y2="0">
+                                <stop offset="0" stop-color="#ff9f5a" />
+                                <stop offset="0.5" stop-color="#ffd166" />
+                                <stop offset="1" stop-color="#ff7e5f" />
+                            </linearGradient>
+                            <linearGradient id="sun-fill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#ffd166" stop-opacity="0.35" />
+                                <stop offset="1" stop-color="#ffd166" stop-opacity="0" />
+                            </linearGradient>
+                            <!-- O JS aumenta esse retângulo para revelar a área já percorrida -->
+                            <clipPath id="sun-clip">
+                                <rect id="sun-clip-rect" x="0" y="0" width="0" height="150" />
+                            </clipPath>
+                        </defs>
+
+                        <!-- Área iluminada -->
+                        <path d="M 30 108 A 120 88 0 0 1 270 108 Z" fill="url(#sun-fill)" clip-path="url(#sun-clip)" />
+
+                        <!-- Caminhos tracejados: dia em cima, noite embaixo -->
+                        <path d="M 30 108 A 120 88 0 0 1 270 108" class="sun-chart__track" />
+                        <path d="M 270 108 A 120 28 0 0 1 30 108" class="sun-chart__track sun-chart__track--night" />
+
+                        <!-- Linha do horizonte -->
+                        <line x1="10" y1="108" x2="290" y2="108" class="sun-chart__horizon" />
+
+                        <!-- Caminho já percorrido (o JS controla o tamanho) -->
+                        <path id="sun-day-progress" d="M 30 108 A 120 88 0 0 1 270 108" class="sun-chart__progress sun-chart__progress--day" />
+                        <path id="sun-night-progress" d="M 270 108 A 120 28 0 0 1 30 108" class="sun-chart__progress sun-chart__progress--night" />
+
+                        <text x="150" y="76" text-anchor="middle" class="sun-chart__status" id="sun-status">Sol</text>
+                        <text x="150" y="94" text-anchor="middle" class="sun-chart__countdown" id="sun-countdown">Busque uma cidade</text>
+
+                        <!-- Sol / Lua (o JS move esse grupo) -->
+                        <g id="sun-marker" transform="translate(30 108)">
+                            <g class="sun-chart__sun">
+                                <circle r="14" fill="rgba(255, 209, 102, 0.25)" />
+                                <circle r="7" fill="#ffd166" />
+                            </g>
+                            <g class="sun-chart__moon">
+                                <circle r="13" fill="rgba(200, 214, 255, 0.18)" />
+                                <path d="M 2.5 -7 A 7.5 7.5 0 1 0 7 3 A 6 6 0 0 1 2.5 -7 Z" fill="#e6ecff" />
+                            </g>
+                        </g>
+                    </svg>
+
+                    <div class="golden-hour__times">
+                        <p class="golden-hour__time">Nascer <span id="weather__sunrise">06:12</span></p>
+                        <p class="golden-hour__time">Pôr <span id="weather__sunset">18:02</span></p>
+                    </div>
+                 </div>
+            </section>
         </main>
+
+        <!-- Pop-up da previsão para 5 dias -->
+        <dialog class="daily-modal" id="daily-modal" aria-labelledby="daily-modal-title">
+            <div class="daily-modal__content">
+                <header class="daily-modal__header">
+                    <button class="daily-modal__close" id="daily-modal-close" type="button" aria-label="Voltar" title="Voltar">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                    <h2 class="daily-modal__title" id="daily-modal-title">Previsão para 5 dias</h2>
+                </header>
+
+                <div class="daily-modal__card">
+                    <div class="forecast__scroll-wrapper">
+                        <div class="daily-chart" id="daily-chart">
+                            <!-- O JavaScript troca esse aviso pelo gráfico -->
+                            <p class="daily-chart__empty">Busque uma cidade para ver a previsão.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </dialog>
 
     </div>
 
@@ -204,6 +397,10 @@
     <!-- Script Para botões de controle do Menu -->
     <script src="src/scripts/components/theme-toggle.js" defer></script>
 
+    <!-- Script para Virar A Busula -->
+
+    <script src="src/scripts/components/golden-hour-busuola.js" defer></script>
+
     <!-- Temporário: teste da troca de cor do botão -->
     <script src="src/scripts/components/temperature-toggle.js" defer></script>
 
@@ -213,6 +410,7 @@
         type="module"
         defer
     ></script>
+
 
 </body>
 </html>

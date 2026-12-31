@@ -2,7 +2,7 @@
     position: relative;
     isolation: isolate;
 
-    min-width: 100vw;
+    min-width: calc(100vw - 15px);
     min-height: 100dvh;
 }
 
