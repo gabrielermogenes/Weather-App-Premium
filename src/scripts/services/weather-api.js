@@ -1,10 +1,12 @@
 const GEOCODING_API_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const WEATHER_API_URL = "https://api.open-meteo.com/v1/forecast";
 const REVERSE_API_URL = "https://nominatim.openstreetmap.org/reverse"; // coordenadas → nome da cidade
+const REQUEST_TIMEOUT = 10000; // desiste depois de 10 segundos
 
 async function fetchJson(url) {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`Erro ${response.status} ao buscar ${url}`);
+    const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT) });
+    // Só o domínio na mensagem: a URL completa tem a localização da pessoa
+    if (!response.ok) throw new Error(`Erro ${response.status} em ${new URL(url).host}`);
     return response.json();
 }
 
