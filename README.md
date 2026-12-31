@@ -46,7 +46,7 @@ A ideia é mostrar o clima de um jeito que dê para sentir antes de ler: se est�
 ## Demonstração
 
 <div align="center">
-<img src="docs/images/demo.webp" alt="Animação: tela de abertura, busca pelo Rio de Janeiro com sol, busca por Berlim com chuva e gráfico de 5 dias" width="880">
+<img src="docs/images/demo.webp" alt="Animação: tela de abertura, busca pelo Rio de Janeiro com sol, busca por Quito com chuva e gráfico de 5 dias" width="880">
 </div>
 
 ### O céu acompanha o tempo
@@ -175,6 +175,7 @@ Alguns problemas que apareceram no caminho e como foram resolvidos:
 - **Buscas rápidas em sequência.** Cada pedido recebe um número, e só o mais recente pode mudar a tela. Assim uma resposta atrasada não troca a cidade.
 - **Nomes em português do Brasil.** A API responde "Moscovo", e o app mostra e aceita "Moscou".
 - **Gráfico que se adapta.** Em tela larga as 24 horas cabem inteiras. Em tela menor o gráfico ganha rolagem.
+- **Fundo animado leve.** O desfoque dos cards era refeito a cada quadro do céu e ocupava 46% da placa de vídeo em Full HD, em uma RX 580. Agora o canvas não desenha chuva, estrelas e folhas atrás dos cards, o desfoque só liga com o céu parado, e o uso caiu para 9%.
 - **Dados salvos corrompidos.** Cada preferência é conferida ao abrir. A que estiver errada volta ao padrão sem perder o resto.
 
 ## Estrutura de pastas
