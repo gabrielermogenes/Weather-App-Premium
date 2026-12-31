@@ -1,5 +1,5 @@
 // 🧩 PÁGINA PRINCIPAL: busca os dados e manda cada card se desenhar
-import { searchCity, getWeather, getCityByCoords } from "../services/weather-api.js";
+import { getWeather, getCityByCoords } from "../services/weather-api.js";
 import { preferences, savePreferences } from "../services/preferences.js";
 import { renderCurrentWeather } from "../components/current-weather-render.js";
 import { renderHourlyForecast } from "../components/forecast-card-24h.js";
@@ -9,6 +9,7 @@ import { updateWindCard } from "../components/wind-card.js";
 import { renderDetails } from "../components/details-cards.js";
 import { setupSettingsMenu } from "../components/settings-menu.js";
 import { updateSky } from "../components/sky-scene.js";
+import { findPlaces, setupSuggestions, closeSuggestions } from "../components/search-suggestions.js";
 import { startEntrances } from "../components/entrance-effects.js";
 import { getCityKey, addRecentCity, setLocationCity, toggleFavorite, updateFavoriteButton, renderCities } from "../components/cities-card.js";
 
@@ -141,9 +142,17 @@ async function loadMyLocation(fallbackCity) {
     }
 }
 
-// 🔍 Busca pelo nome
+// 🔍 Mostra a cidade escolhida na busca
+function chooseCity(city) {
+    searchInput.value = "";
+    searchInput.blur();
+    return loadCity(city);
+}
+
+// Enter sem escolher uma sugestão: usa a primeira da lista
 async function handleSearch(event) {
     event.preventDefault();
+    closeSuggestions();
     const name = searchInput.value.trim();
     if (!name) return;
 
@@ -151,17 +160,15 @@ async function handleSearch(event) {
     setStatus("Buscando...");
 
     try {
-        const city = await searchCity(name);
+        const [place] = await findPlaces(name);
         if (id !== requestId) return;
 
-        if (!city) {
+        if (!place) {
             setStatus("Cidade não encontrada. Confira o nome.");
             return;
         }
 
-        searchInput.value = "";
-        searchInput.blur();
-        await loadCity(city);
+        await chooseCity(place.city);
     } catch (error) {
         console.error(error);
         if (id === requestId) setStatus("Não foi possível buscar. Verifique sua internet.");
@@ -195,6 +202,7 @@ themeButton.addEventListener("click", () => {
 });
 
 searchForm.addEventListener("submit", handleSearch);
+setupSuggestions({ onSelect: chooseCity });
 
 setupSettingsMenu({
     onChange: () => {

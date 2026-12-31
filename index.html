@@ -75,8 +75,14 @@
                             id="search-input"
                             class="header__search-input"
                             type="search"
-                            placeholder="Buscar cidade..."
-                            aria-label="Buscar cidade"
+                            placeholder="Buscar cidade, estado ou país..."
+                            aria-label="Buscar cidade, estado ou país"
+                            autocomplete="off"
+                            spellcheck="false"
+                            role="combobox"
+                            aria-autocomplete="list"
+                            aria-expanded="false"
+                            aria-controls="search-suggestions"
                         >
 
                         <button
@@ -88,6 +94,9 @@
                             <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
                         </button>
                     </div>
+
+                    <!-- Sugestões: o JavaScript cria uma linha para cada lugar -->
+                    <ul class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Sugestões" hidden></ul>
                 </form>
 
                 <!-- Avisos (carregando, cidade não encontrada...) -->

@@ -91,7 +91,7 @@ export function renderCurrentWeather(data, city, isMyLocation) {
     icon.src = style.icon;
 
     $("[data-weather-temperature]").innerHTML = `${convertTemp(current.temperature_2m)} <span>º</span>`;
-    $("[data-weather-condition]").textContent = style.text;
+    $("[data-weather-condition]").textContent = style.text.replace("mente", "\u00ADmente"); // onde a palavra pode quebrar com hífen
     $("[data-weather-feels]").textContent = `Sensação de ${formatTemp(current.apparent_temperature)}`;
     $("[data-weather-min]").textContent = formatTemp(daily.temperature_2m_min[today]);
     $("[data-weather-max]").textContent = formatTemp(daily.temperature_2m_max[today]);

@@ -379,8 +379,23 @@
         font-size: 9rem;
     }
 
+    /* Sempre lado a lado: um texto comprido quebra a linha em vez de aumentar o painel */
+    .current-weather__details{
+        flex-wrap: nowrap;
+        gap: 24px;
+    }
+
+    .current-weather__reading{
+        flex-shrink: 0;
+    }
+
+    .current-weather__summary{
+        min-width: 0;
+    }
+
     .current-weather__condition{
-        font-size: 1.9rem;
+        font-size: 1.6rem;
+        hyphens: auto;
     }
 
     .sun-chart{

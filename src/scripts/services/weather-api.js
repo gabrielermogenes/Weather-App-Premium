@@ -8,20 +8,21 @@ async function fetchJson(url) {
     return response.json();
 }
 
-export async function searchCity(city) {
-    const url = `${GEOCODING_API_URL}?name=${encodeURIComponent(city)}&count=1&language=pt&format=json`;
-    const data = await fetchJson(url);
-    const result = data.results?.[0];
+// 🔍 Lista de cidades com um nome parecido com o que foi digitado
+export async function searchCities(name) {
+    const url = `${GEOCODING_API_URL}?name=${encodeURIComponent(name)}&count=10&language=pt&format=json`;
+    const { results = [] } = await fetchJson(url);
 
-    if (!result) return null;
-
-    return {
-        name: result.name,
-        region: result.admin1 ?? "",
-        country: result.country ?? "",
-        latitude: result.latitude,
-        longitude: result.longitude
-    };
+    return results
+        .filter((result) => /^(PPL|ISL|ADM)/.test(result.feature_code)) // cidades e ilhas (países vêm do places.js)
+        .map((result) => ({
+            name: result.name,
+            region: result.admin1 ?? "",
+            country: result.country ?? "",
+            latitude: result.latitude,
+            longitude: result.longitude,
+            population: result.population ?? 0
+        }));
 }
 
 // 📍 Descobre o nome da cidade onde o usuário está
