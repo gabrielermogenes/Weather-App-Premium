@@ -5,6 +5,8 @@ const context = canvas.getContext("2d");
 
 const random = (min, max) => min + Math.random() * (max - min);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const desktop = window.matchMedia("(min-width: 1080px)"); // o mesmo valor do desktop.css
+const MIN_FRAME_TIME = 12; // em ms: monitor de 144 Hz desenha 72 vezes por segundo, o de 60 Hz continua em 60
 
 // Para ver um cenário sem esperar o tempo mudar: index.html?cena=chuva
 const testScenes = {
@@ -27,6 +29,7 @@ let sceneKey = "";
 let wind = 0; // negativo sopra para a esquerda, positivo para a direita
 let frame = null;
 let lastTime = 0;
+let glassCards = [];
 let fadeTimer = null;
 
 let stars = [];
@@ -342,34 +345,67 @@ function drawSnow(time, delta) {
     context.globalAlpha = 1;
 }
 
-function draw(time, delta) {
+// 🪟 EFEITO DE VIDRO: nada nítido é desenhado atrás dos cards, para não atrapalhar a leitura.
+// Com o céu em movimento, isso substitui o backdrop-filter, que refaria o desfoque de cada card a cada quadro
+function findGlassCards() {
+    // No computador o tempo de agora fica sem caixa, direto sobre o céu
+    const current = desktop.matches ? ".current-weather--smart-summary" : ".current-weather__container";
+    glassCards = document.querySelectorAll(
+        `.weather__header, .forecast__card, .golden-hour__card, .detail-card, ${current}`
+    );
+}
+
+function skipGlassCards() {
+    const ratio = width / canvas.clientWidth; // a barra de rolagem deixa o canvas um pouco mais estreito que a janela
+
+    context.beginPath();
+    context.rect(0, 0, width, height);
+    glassCards.forEach((card) => {
+        const { left, top, width: cardWidth, height: cardHeight } = card.getBoundingClientRect();
+        if (top < height && top + cardHeight > 0) context.rect(left * ratio, top, cardWidth * ratio, cardHeight);
+    });
+    context.clip("evenodd"); // só pinta a tela menos os retângulos dos cards
+}
+
+function draw(time, delta, isMoving) {
     context.clearRect(0, 0, width, height);
 
-    if (scene.stars) drawStars(time, delta);
+    // O que é suave passa por trás dos cards
     if (scene.rays) drawRays(time);
     if (clouds.length) drawClouds(delta);
     if (scene.lightning) drawLightning(delta);
+
+    // O que é nítido desvia deles
+    context.save();
+    if (isMoving) skipGlassCards();
+    if (scene.stars) drawStars(time, delta);
     if (scene.rain) drawRain(delta);
     if (scene.snow) drawSnow(time, delta);
     if (scene.leaves) drawLeaves(time, delta);
+    context.restore();
 }
 
 // ▶️ LIGA A ANIMAÇÃO, OU DESENHA UMA VEZ SÓ QUANDO O MOVIMENTO ESTÁ DESLIGADO
 function play() {
     cancelAnimationFrame(frame);
 
-    if (reducedMotion.matches || weatherApp.classList.contains("weather--no-motion")) {
-        draw(1, 0);
+    const isMoving = !reducedMotion.matches && !weatherApp.classList.contains("weather--no-motion");
+    weatherApp.classList.toggle("weather--sky-moving", isMoving); // o CSS desliga o desfoque dos cards
+
+    if (!isMoving) {
+        draw(1, 0, false);
         return;
     }
 
     lastTime = performance.now();
     const step = (now) => {
+        frame = requestAnimationFrame(step);
+        if (now - lastTime < MIN_FRAME_TIME) return;
+
         // Limita o salto quando a aba volta do segundo plano
         const delta = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
         lastTime = now;
-        draw(now / 1000, delta);
-        frame = requestAnimationFrame(step);
+        draw(now / 1000, delta, true);
     };
     frame = requestAnimationFrame(step);
 }
@@ -383,6 +419,7 @@ function resize() {
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
+    findGlassCards();
 
     // No celular a altura muda ao rolar (barra do navegador): aí não recria nada
     if (width !== oldWidth) createElements();

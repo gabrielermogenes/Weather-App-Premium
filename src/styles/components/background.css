@@ -89,3 +89,10 @@
 .sky-scene--hidden {
     opacity: 0;
 }
+
+/* Com o céu em movimento, o sky-scene.js já não desenha nada nítido atrás dos cards.
+   Desligar o desfoque aqui evita refazê-lo a cada quadro, que era o que mais pesava no site */
+.weather.weather--sky-moving * {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
