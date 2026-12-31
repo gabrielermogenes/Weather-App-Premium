@@ -6,6 +6,7 @@ import { renderHourlyForecast } from "../components/forecast-card-24h.js";
 import { renderDailyForecast } from "../components/forecast-card-5dias.js";
 import { renderSunCard } from "../components/golden-hour-sol.js";
 import { updateWindCard } from "../components/wind-card.js";
+import { renderDetails } from "../components/details-cards.js";
 import { getCityKey, addRecentCity, setLocationCity, toggleFavorite, updateFavoriteButton, renderCities } from "../components/cities-card.js";
 
 const weatherApp = document.querySelector(".weather");
@@ -67,6 +68,7 @@ function renderAll() {
     renderDailyForecast(data);
     updateWindCard(data.current);
     renderSunCard(data);
+    renderDetails(data);
     renderFavorites();
     applyTheme();
 }
