@@ -1,64 +1,79 @@
+/* Cores do céu: registradas para o navegador conseguir animar a troca */
+@property --sky-top{ syntax: "<color>"; inherits: true; initial-value: #07172f; }
+@property --sky-middle{ syntax: "<color>"; inherits: true; initial-value: #06263e; }
+@property --sky-bottom{ syntax: "<color>"; inherits: true; initial-value: #03495b; }
+
 .weather{
     position: relative;
     isolation: isolate;
 
-    min-width: calc(100vw - 15px);
     min-height: 100dvh;
+
+    transition:
+        --sky-top 1s ease,
+        --sky-middle 1s ease,
+        --sky-bottom 1s ease;
 }
 
+/* O JS (sky-scene.js) coloca o data-sky de acordo com o tempo */
+.weather[data-sky="sun"]{
+    --sky-top: #1f6ca6;
+    --sky-middle: #17588c;
+    --sky-bottom: #0e4a70;
+}
 
-/* Configuração compartilhada das camadas */
-.weather::before,
-.weather::after {
+.weather[data-sky="night"]{
+    --sky-top: #030818;
+    --sky-middle: #0a1638;
+    --sky-bottom: #1d1a48;
+}
+
+.weather[data-sky="cloud"]{
+    --sky-top: #3d566e;
+    --sky-middle: #344c63;
+    --sky-bottom: #2b4257;
+}
+
+.weather[data-sky="cloud-night"]{
+    --sky-top: #0d1626;
+    --sky-middle: #152238;
+    --sky-bottom: #1e2d45;
+}
+
+.weather[data-sky="rain"]{
+    --sky-top: #22384d;
+    --sky-middle: #1c3246;
+    --sky-bottom: #17303f;
+}
+
+.weather[data-sky="rain-night"]{
+    --sky-top: #070d18;
+    --sky-middle: #0d1828;
+    --sky-bottom: #14263a;
+}
+
+/* Camada 1: cor do céu */
+.weather::before{
     content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: linear-gradient(170deg, var(--sky-top) 0%, var(--sky-middle) 52%, var(--sky-bottom) 100%);
+}
 
+/* Camada 2: chuva, estrelas, raios de sol, folhas... */
+.sky-scene{
     position: fixed;
     inset: 0;
     z-index: -1;
-
+    width: 100%;
+    height: 100%;
+    max-width: none;
     pointer-events: none;
+    transition: opacity 0.4s ease;
 }
 
-/* Fundo diurno — permanece como base */
-.weather::before {
-    background:
-        radial-gradient(
-            ellipse at 85% 15%,
-            rgba(0, 93, 112, 0.55),
-            transparent 55%
-        ),
-        linear-gradient(
-            135deg,
-            #07172f 0%,
-            #06263e 52%,
-            #03495b 100%
-        );
-}
-
-/* Fundo noturno — aparece sobre o diurno */
-.weather::after {
+.sky-scene--hidden{
     opacity: 0;
-
-    background:
-        radial-gradient(
-            circle at 85% 10%,
-            rgba(91, 72, 190, 0.2),
-            transparent 45%
-        ),
-        linear-gradient(
-            135deg,
-            #020713 0%,
-            #071329 50%,
-            #171238 100%
-        );
-
-    transition: opacity 0.9s ease-in-out;
-}
-
-.weather--day::after {
-    opacity: 0;
-}
-
-.weather--night::after {
-    opacity: 1;
 }

@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="./src/styles/layouts/weather.css">
     <link rel="stylesheet" href="./src/styles/components/cards.css">
     <link rel="stylesheet" href="./src/styles/components/effects.css">
+    <link rel="stylesheet" href="./src/styles/layouts/desktop.css">
 
     <!-- Bibliotecas externas -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -46,13 +47,16 @@
     <!-- Aplicação principal -->
     <div class="weather  weather--day">
 
+        <!-- Fundo animado: chuva, estrelas, raios de sol... (sky-scene.js) -->
+        <canvas class="sky-scene" id="sky-scene" aria-hidden="true"></canvas>
+
         <!-- Header -->
           <!-- weather__header--centered: header no meio, usado por quem ainda não escolheu uma cidade -->
         <header class="weather__header weather__header--centered">
             <div class="weather__header-content">
 
                 <h1 class="weather__header-title">
-                    <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
+                    <img class="weather__header-logo" src="./src/assets/img/svgs/weather/partly-day.svg" alt="">
                     Weather Premium
                 </h1>
 
@@ -131,7 +135,19 @@
                             aria-label="Alternar tema"
                             title="Alternar tema"
                         >
-                            <i class="weather__theme-icon fa-regular fa-sun" aria-hidden="true"></i>
+                            <!-- O sol vira lua: o CSS move o recorte (theme-icon__cut) para dentro do círculo -->
+                            <svg class="weather__theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <mask id="theme-moon">
+                                    <rect width="24" height="24" fill="#fff" />
+                                    <circle class="theme-icon__cut" cx="17" cy="8" r="7" fill="#000" />
+                                </mask>
+                                <g class="theme-icon__rays"><path d="M12 1.8V4.2" transform="rotate(0 12 12)" /><path d="M12 1.8V4.2" transform="rotate(45 12 12)" /><path d="M12 1.8V4.2" transform="rotate(90 12 12)" /><path d="M12 1.8V4.2" transform="rotate(135 12 12)" /><path d="M12 1.8V4.2" transform="rotate(180 12 12)" /><path d="M12 1.8V4.2" transform="rotate(225 12 12)" /><path d="M12 1.8V4.2" transform="rotate(270 12 12)" /><path d="M12 1.8V4.2" transform="rotate(315 12 12)" /></g>
+                                <g mask="url(#theme-moon)"><circle class="theme-icon__body" cx="12" cy="12" r="9" /></g>
+                                <g class="theme-icon__stars">
+                                    <path d="M18 3.4 18.7 5.3 20.6 6 18.7 6.7 18 8.6 17.3 6.7 15.4 6 17.3 5.3Z" />
+                                    <circle cx="20.6" cy="11.4" r="0.9" />
+                                </g>
+                            </svg>
                         </button>
                     </div>
 
@@ -170,7 +186,7 @@
                    <section class="current-weather__details">
                         <div class="current-weather__reading">
                             <!-- Icon/svg que troca de acordo com tempo -->
-                            <i class="current-weather__icon fa-solid fa-sun" data-weather-icon aria-hidden="true"></i>
+                            <img class="current-weather__icon" src="./src/assets/img/svgs/weather/sun.svg" alt="" data-weather-icon>
                             <p class="current-weather__temperature" data-weather-temperature>25 <span>º</span></p>
                         </div>
 

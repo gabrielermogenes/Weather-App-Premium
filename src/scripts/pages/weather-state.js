@@ -8,6 +8,7 @@ import { renderSunCard } from "../components/golden-hour-sol.js";
 import { updateWindCard } from "../components/wind-card.js";
 import { renderDetails } from "../components/details-cards.js";
 import { setupSettingsMenu } from "../components/settings-menu.js";
+import { updateSky } from "../components/sky-scene.js";
 import { startEntrances } from "../components/entrance-effects.js";
 import { getCityKey, addRecentCity, setLocationCity, toggleFavorite, updateFavoriteButton, renderCities } from "../components/cities-card.js";
 
@@ -34,13 +35,26 @@ function showWeatherContent() {
 }
 
 function applyTheme() {
-    const isDay = preferences.autoTheme
-        ? Boolean(shown?.data.current.is_day ?? true)
-        : preferences.theme === "day";
+    const hour = new Date().getHours();
+    const isDayNow = shown ? Boolean(shown.data.current.is_day) : hour >= 6 && hour < 18; // sem cidade, usa o relógio
+    const isDay = preferences.autoTheme ? isDayNow : preferences.theme === "day";
 
     weatherApp.classList.toggle("weather--day", isDay);
     weatherApp.classList.toggle("weather--night", !isDay);
     updateThemeButton(); // vem do theme-toggle.js
+    renderSky();
+}
+
+// O céu mostra o tempo da cidade, no tema (dia ou noite) que está na tela
+function renderSky() {
+    const current = shown?.data.current;
+
+    updateSky({
+        code: current?.weather_code ?? 0,
+        isDay: weatherApp.classList.contains("weather--day"),
+        windSpeed: current?.wind_speed_10m,
+        windDirection: current?.wind_direction_10m
+    });
 }
 
 function renderFavorites() {
@@ -177,6 +191,7 @@ themeButton.addEventListener("click", () => {
     preferences.autoTheme = false;
     preferences.theme = weatherApp.classList.contains("weather--night") ? "night" : "day";
     savePreferences();
+    renderSky();
 });
 
 searchForm.addEventListener("submit", handleSearch);

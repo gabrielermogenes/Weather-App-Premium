@@ -20,6 +20,7 @@
 
    transition:
     min-height 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 0.8s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -109,6 +110,8 @@
 }
 
 .weather__header-title{
+    align-items: center;
+
     /* Tipografia */
     color: #ffffff;
     font-family: var(--font-display);
@@ -247,34 +250,127 @@
     justify-content: center;
 }
 
-/* Animação para troca de icon */
+/* Ícone de tema: o sol encolhe os raios e vira lua */
 .weather__theme-icon {
-    display: inline-block;
-    transform-origin: center;
+    display: block;
+    width: 22px;
+    height: 22px;
+    overflow: visible;
 }
 
+.theme-icon__body,
+.theme-icon__rays,
+.theme-icon__stars,
+.theme-icon__cut {
+    transform-origin: 12px 12px;
+    transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), fill 0.4s ease, opacity 0.3s ease;
+}
+
+.theme-icon__body {
+    fill: #ffd166;
+    transform: scale(0.52);
+}
+
+.theme-icon__rays {
+    fill: none;
+    stroke: #ffd166;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.theme-icon__cut {
+    transform: translate(12px, -12px); /* fora do círculo enquanto é sol */
+}
+
+.theme-icon__stars {
+    fill: #fff3cf;
+    opacity: 0;
+    transform: scale(0) rotate(-60deg);
+}
+
+.weather--night .theme-icon__body {
+    fill: #f7e3a1;
+    transform: scale(1);
+}
+
+.weather--night .theme-icon__rays {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.4);
+}
+
+.weather--night .theme-icon__cut {
+    transform: none;
+}
+
+.weather--night .theme-icon__stars {
+    opacity: 1;
+    transform: none;
+}
+
+/* Ao clicar, um anel de luz sai do botão */
+.weather__theme-button {
+    position: relative;
+}
+
+.weather__theme-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #ffd166;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.weather--night .weather__theme-button::after {
+    border-color: #b9c8ff;
+}
+
+.weather__theme-button:has(.weather__theme-icon--changing)::after {
+    animation: theme-ring 0.6s ease-out;
+}
+
+/* O theme-toggle.js tira a classe quando esta animação termina */
 .weather__theme-icon--changing {
-    animation: theme-icon-change 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: theme-icon-press 0.6s ease;
 }
 
-@keyframes theme-icon-change {
-    0% {
+@keyframes theme-icon-press {
+    30% {
+        transform: scale(0.8);
+    }
+}
+
+@keyframes theme-ring {
+    from {
+        opacity: 0.9;
+        scale: 1;
+    }
+
+    to {
         opacity: 0;
-        transform: rotate(-35deg) scale(0.75);
-    }
-
-    65% {
-        opacity: 1;
-        transform: rotate(8deg) scale(1.08);
-    }
-
-    100% {
-        opacity: 1;
-        transform: rotate(0deg) scale(1);
+        scale: 1.9;
     }
 }
 
-/* Teste */
+/* Estrela dos favoritos: um pulinho ao favoritar */
+.weather__favorite-button--active i {
+    animation: favorite-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes favorite-pop {
+    from {
+        scale: 0.5;
+        rotate: -72deg;
+    }
+}
+
+.weather__header-logo {
+    width: 34px;
+    height: 34px;
+}
+
+/* Header no meio da tela, para quem ainda não escolheu uma cidade */
 
 .weather__header--centered {
     transform: translateY(calc(50dvh - 50%));
@@ -290,6 +386,21 @@
 /* Sem animação no primeiro desenho da página (para não piscar) */
 .weather:not(.weather--ready) .weather__header{
     transition: none;
+}
+
+/* Mostra que a busca está selecionada (teclado e toque) */
+.header__search-content:focus-within{
+    border-color: #ffffff;
+}
+
+.header__search-input::placeholder{
+    color: rgba(255, 255, 255, 0.75);
+    opacity: 1;
+}
+
+/* Com o céu claro, o vidro do header escurece para o texto continuar legível */
+.weather:is([data-sky="sun"], [data-sky="cloud"], [data-sky="rain"]) .weather__header{
+    background: rgba(8, 30, 50, 0.38);
 }
 
 .header__status{

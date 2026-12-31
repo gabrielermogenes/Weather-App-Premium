@@ -1,6 +1,6 @@
 // 📈 CARD DA PREVISÃO PARA 24 HORAS
 import { formatTemp, formatWind, formatClock } from "../services/preferences.js";
-import { getWeatherStyle } from "../services/weather-codes.js";
+import { getWeatherStyle, weatherIcon } from "../services/weather-codes.js";
 import { getHourIndex } from "./current-weather-render.js";
 
 // 📈 FUNÇÃO QUE DESENHA O GRÁFICO
@@ -71,7 +71,7 @@ function drawChart(combinedData) {
                 
                 <!-- ÍCONE E VENTO (USANDO FLEXBOX PARA CENTRALIZAR PERFEITAMENTE) -->
                 <div style="position: absolute; bottom: 25px; left: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 45px;">
-                     <i class="${point.item.icon}" style="color: ${point.item.color}; font-size: 1.2rem; margin-bottom: 6px;"></i>
+                     ${weatherIcon(point.item.style, "forecast__hour-icon")}
                     <span style="font-size: 0.7rem; color: #aaa; line-height: 1;">${point.item.wind}</span>
                 </div>
 
@@ -108,8 +108,7 @@ export function renderHourlyForecast(weatherData) {
                 fullTime: fullTime,
                 time: i === 0 ? 'Agora' : formatClock(hourOnly, { compact: true }),
                 temp: weatherData.hourly.temperature_2m[dataIndex],
-                icon: style.icon, 
-                color: style.color,
+                style: style,
                 wind: formatWind(weatherData.hourly.wind_speed_10m[dataIndex], 1)
             });
         }
@@ -126,7 +125,7 @@ export function renderHourlyForecast(weatherData) {
                 fullTime: isoString, 
                 time: formatClock(isoString),
                 label: label,
-                icon: '', color: '', wind: '' // Será preenchido abaixo
+                wind: '' // Será preenchido abaixo
             });
         }
     };
@@ -141,13 +140,13 @@ export function renderHourlyForecast(weatherData) {
     // MÁGICA AQUI: O evento do sol "copia" a temperatura, vento e ícone da hora mais próxima!
     for (let i = 0; i < combinedData.length; i++) {
         if (combinedData[i].isSunEvent) {
-            let refTemp = 0; let refWind = ''; let refIcon = ''; let refColor = '';
+            let refTemp = 0; let refWind = ''; let refStyle = null;
             let found = false;
             
             // Procura a hora anterior
             for(let j = i-1; j >= 0; j--) {
                 if(!combinedData[j].isSunEvent) {
-                    refTemp = combinedData[j].temp; refWind = combinedData[j].wind; refIcon = combinedData[j].icon; refColor = combinedData[j].color;
+                    refTemp = combinedData[j].temp; refWind = combinedData[j].wind; refStyle = combinedData[j].style;
                     found = true; break;
                 }
             }
@@ -155,7 +154,7 @@ export function renderHourlyForecast(weatherData) {
             if(!found) {
                 for(let j = i+1; j < combinedData.length; j++) {
                     if(!combinedData[j].isSunEvent) {
-                        refTemp = combinedData[j].temp; refWind = combinedData[j].wind; refIcon = combinedData[j].icon; refColor = combinedData[j].color;
+                        refTemp = combinedData[j].temp; refWind = combinedData[j].wind; refStyle = combinedData[j].style;
                         break;
                     }
                 }
@@ -163,8 +162,7 @@ export function renderHourlyForecast(weatherData) {
             
             combinedData[i].temp = refTemp;
             combinedData[i].wind = refWind;
-            combinedData[i].icon = refIcon;
-            combinedData[i].color = refColor;
+            combinedData[i].style = refStyle;
         }
     }
 

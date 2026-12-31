@@ -1,6 +1,6 @@
 // 🌤️ CARD PRINCIPAL (TEMPO AGORA) E RESUMO INTELIGENTE
 import { convertTemp, formatTemp, formatClock, formatWind, getCityNow } from "../services/preferences.js";
-import { getWeatherStyle } from "../services/weather-codes.js";
+import { getWeatherStyle, weatherIcon } from "../services/weather-codes.js";
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -54,27 +54,28 @@ function getSmartSummary(data) {
     const storm = next.find((item) => item.code >= 95);
     const rain = next.find((item) => item.rain >= 60);
 
-    if (storm) tips.push(`Risco de tempestade perto das ${formatClock(storm.time)} — evite áreas abertas.`);
-    else if (rain) tips.push(`${rain.rain}% de chance de chuva perto das ${formatClock(rain.time)} — leve um guarda-chuva.`);
+    if (storm) tips.push({ icon: "fa-bolt", text: `Risco de tempestade perto das ${formatClock(storm.time)} — evite áreas abertas.` });
+    else if (rain) tips.push({ icon: "fa-umbrella", text: `${rain.rain}% de chance de chuva perto das ${formatClock(rain.time)} — leve um guarda-chuva.` });
 
     const beforeSunset = current.time < daily.sunset[today];
-    if (beforeSunset && daily.uv_index_max[today] >= 6) tips.push("Índice UV elevado — use protetor solar.");
+    if (beforeSunset && daily.uv_index_max[today] >= 6) tips.push({ icon: "fa-sun", text: "Índice UV elevado — use protetor solar." });
 
-    if (current.apparent_temperature >= 32) tips.push("Calor forte — beba bastante água.");
-    else if (current.apparent_temperature <= 10) tips.push("Está frio — saia agasalhado.");
+    if (current.apparent_temperature >= 32) tips.push({ icon: "fa-temperature-high", text: "Calor forte — beba bastante água." });
+    else if (current.apparent_temperature <= 10) tips.push({ icon: "fa-temperature-low", text: "Está frio — saia agasalhado." });
 
-    if (current.wind_gusts_10m >= 40) tips.push(`Rajadas de até ${formatWind(current.wind_gusts_10m)}.`);
-    if (current.relative_humidity_2m <= 30) tips.push("Ar seco — hidrate-se.");
+    if (current.wind_gusts_10m >= 40) tips.push({ icon: "fa-wind", text: `Rajadas de até ${formatWind(current.wind_gusts_10m)}.` });
+    if (current.relative_humidity_2m <= 30) tips.push({ icon: "fa-droplet", text: "Ar seco — hidrate-se." });
 
     const difference = daily.temperature_2m_max[today + 1] - daily.temperature_2m_max[today];
     if (Math.abs(difference) >= 4) {
         const degrees = Math.abs(convertTemp(daily.temperature_2m_max[today + 1]) - convertTemp(daily.temperature_2m_max[today]));
-        tips.push(`Amanhã a máxima ${difference > 0 ? "sobe" : "cai"} ${degrees}º.`);
+        tips.push({ icon: difference > 0 ? "fa-arrow-trend-up" : "fa-arrow-trend-down", text: `Amanhã a máxima ${difference > 0 ? "sobe" : "cai"} ${degrees}º.` });
     }
 
-    if (!tips.length) return "Tempo estável — bom momento para atividades ao ar livre.";
+    if (!tips.length) return { icon: "fa-person-walking", text: "Tempo estável — bom momento para atividades ao ar livre." };
 
-    return tips.slice(0, 2).join(" ");
+    // O ícone combina com o aviso mais importante
+    return { icon: tips[0].icon, text: tips.slice(0, 2).map((tip) => tip.text).join(" ") };
 }
 
 export function renderCurrentWeather(data, city, isMyLocation) {
@@ -87,8 +88,7 @@ export function renderCurrentWeather(data, city, isMyLocation) {
     $("[data-weather-location-icon]").hidden = !isMyLocation;
 
     const icon = $("[data-weather-icon]");
-    icon.className = `current-weather__icon ${style.icon}`;
-    icon.style.color = style.color;
+    icon.src = style.icon;
 
     $("[data-weather-temperature]").innerHTML = `${convertTemp(current.temperature_2m)} <span>º</span>`;
     $("[data-weather-condition]").textContent = style.text;
@@ -96,9 +96,11 @@ export function renderCurrentWeather(data, city, isMyLocation) {
     $("[data-weather-min]").textContent = formatTemp(daily.temperature_2m_min[today]);
     $("[data-weather-max]").textContent = formatTemp(daily.temperature_2m_max[today]);
 
-    $("[data-weather-insight-icon]").innerHTML = `<i class="${style.icon}" aria-hidden="true"></i>`;
+    $("[data-weather-insight-icon]").innerHTML = weatherIcon({ ...style, text: "" }, "current-weather__insight-image");
     $("[data-weather-insight-text]").textContent = getInsight(current);
-    $("[data-weather-summary-text]").textContent = getSmartSummary(data);
+    const summary = getSmartSummary(data);
+    $("[data-weather-summary-text]").textContent = summary.text;
+    $("[data-weather-summary-icon]").innerHTML = `<i class="fa-solid ${summary.icon}" aria-hidden="true"></i>`;
 
     // O relógio anda sozinho, no fuso da cidade
     clearInterval(clockTimer);

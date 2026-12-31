@@ -1,6 +1,6 @@
 // 📅 CARD E POP-UP DA PREVISÃO PARA 5 DIAS
 import { formatTemp, formatWind } from "../services/preferences.js";
-import { getWeatherStyle } from "../services/weather-codes.js";
+import { getWeatherStyle, weatherIcon } from "../services/weather-codes.js";
 
 const dailyList = document.getElementById("daily-list");
 const dailyModal = document.getElementById("daily-modal");
@@ -79,7 +79,7 @@ function renderDailyCard(days, current) {
         return `
             <div class="forecast__card-lines">
                 <p class="forecast__card-day">${day.name}</p>
-                <i class="forecast__card-icon ${style.icon}" style="color: ${style.color};" aria-hidden="true"></i>
+                ${weatherIcon(style, "forecast__card-icon")}
                 <div class="forecast__card-temps">
                     <span class="forecast__card-min">${formatTemp(day.min)}</span>
                     <div class="forecast__card-bartemp">
@@ -145,7 +145,7 @@ function renderDailyModal(days) {
                 <div class="${columnClass(day)}" style="--i: ${i};">
                     <p class="daily-chart__day">${day.name}</p>
                     <p class="daily-chart__date">${day.date}</p>
-                    <i class="daily-chart__icon ${day.dayStyle.icon}" style="color: ${day.dayStyle.color};" aria-hidden="true"></i>
+                    ${weatherIcon(day.dayStyle, "daily-chart__icon")}
                 </div>
             `).join("")}
         </div>
@@ -158,7 +158,7 @@ function renderDailyModal(days) {
         <div class="daily-chart__row">
             ${days.map((day, i) => `
                 <div class="${columnClass(day)}" style="--i: ${i};">
-                    <i class="daily-chart__icon ${day.nightStyle.icon}" style="color: ${day.nightStyle.color};" aria-hidden="true"></i>
+                    ${weatherIcon(day.nightStyle, "daily-chart__icon")}
                     <p class="daily-chart__wind">
                         <!-- A seta aponta de onde o vento vem, igual à bússola -->
                         <svg viewBox="0 0 12 12" class="daily-chart__arrow" style="transform: rotate(${day.windDirection}deg);" aria-hidden="true">

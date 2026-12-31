@@ -53,9 +53,7 @@
 }
 
 .current-weather__icon{
-    width: 70px;
-    font-size: 4rem;
-    text-align: center;
+    width: 84px;
 }
 
 .current-weather__temperature{
@@ -125,6 +123,11 @@
     color: rgb(16, 109, 210);
 }
 
+.current-weather__insight-image{
+    width: 30px;
+    height: 30px;
+}
+
 .current-weather__insight-text{
     font-size: 0.9rem;
     font-weight: 400;
@@ -182,7 +185,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: rgb(141, 141, 141);
+    color: rgba(255, 255, 255, 0.75);
 }
 
 .forecast__card-title{
@@ -232,9 +235,8 @@
 }
 
 .forecast__card-icon{
-    width: 30px;
-    font-size: 1.3rem;
-    text-align: center;
+    width: 34px;
+    height: 34px;
 }
 
 .forecast__card-temps{
@@ -329,6 +331,11 @@
     stroke-width: 2.5;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+.forecast__hour-icon{
+    width: 30px;
+    height: 30px;
 }
 
 /* Configuração dos itens na lista */
@@ -691,8 +698,9 @@ html:has(.daily-modal[open]){
 }
 
 .daily-chart__icon{
-    margin-block: 12px 0;
-    font-size: 1.4rem;
+    width: 38px;
+    height: 38px;
+    margin-top: 8px;
 }
 
 .daily-chart__svg{
