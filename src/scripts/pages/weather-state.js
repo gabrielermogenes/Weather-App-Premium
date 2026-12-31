@@ -1,6 +1,6 @@
 // 🧩 PÁGINA PRINCIPAL: busca os dados e manda cada card se desenhar
 import { getWeather, getCityByCoords } from "../services/weather-api.js";
-import { preferences, savePreferences } from "../services/preferences.js";
+import { preferences, savePreferences, roundCoordinate } from "../services/preferences.js";
 import { renderCurrentWeather } from "../components/current-weather-render.js";
 import { renderHourlyForecast } from "../components/forecast-card-24h.js";
 import { renderDailyForecast } from "../components/forecast-card-5dias.js";
@@ -129,7 +129,7 @@ async function loadMyLocation(fallbackCity) {
         const { coords } = await getPosition();
         if (id !== requestId) return; // o usuário já buscou outra cidade
 
-        const city = await getCityByCoords(coords.latitude, coords.longitude);
+        const city = await getCityByCoords(roundCoordinate(coords.latitude), roundCoordinate(coords.longitude));
         if (id !== requestId) return;
 
         setLocationCity(city);

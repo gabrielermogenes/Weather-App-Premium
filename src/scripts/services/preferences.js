@@ -15,16 +15,66 @@ const defaults = {
     recents: []
 };
 
+// 📍 2 casas decimais são cerca de 1 km: o tempo é o mesmo e o endereço exato não aparece
+export const roundCoordinate = (value) => Math.round(value * 100) / 100;
+
+const OPTIONS = {
+    unit: ["celsius", "fahrenheit"],
+    windUnit: ["kmh", "ms", "mph"],
+    hourFormat: ["24", "12"],
+    theme: ["day", "night"]
+};
+const SWITCHES = ["autoTheme", "animations", "locationOnStart"];
+
+const isCoordinate = (value, limit) => Number.isFinite(value) && Math.abs(value) <= limit;
+const toText = (value) => (typeof value === "string" ? value : "");
+
+// Devolve a cidade só com os campos esperados, ou null se ela não servir
+function cleanCity(city) {
+    const name = toText(city?.name);
+    if (!name || !isCoordinate(city.latitude, 90) || !isCoordinate(city.longitude, 180)) return null;
+
+    return {
+        name,
+        region: toText(city.region),
+        country: toText(city.country),
+        latitude: roundCoordinate(city.latitude),
+        longitude: roundCoordinate(city.longitude)
+    };
+}
+
+const cleanCities = (cities) => (Array.isArray(cities) ? cities.map(cleanCity).filter(Boolean) : []);
+
+// 🛡️ O que está salvo pode ter sido alterado ou corrompido: cada campo é conferido,
+// e o que estiver errado volta para o padrão sem perder o resto
+function cleanPreferences(saved) {
+    const clean = { ...defaults };
+
+    for (const [name, values] of Object.entries(OPTIONS)) {
+        if (values.includes(saved?.[name])) clean[name] = saved[name];
+    }
+    for (const name of SWITCHES) {
+        if (typeof saved?.[name] === "boolean") clean[name] = saved[name];
+    }
+
+    clean.lastCity = cleanCity(saved?.lastCity);
+    clean.locationKey = toText(saved?.locationKey) || null;
+    clean.favorites = cleanCities(saved?.favorites);
+    clean.recents = cleanCities(saved?.recents);
+
+    return clean;
+}
+
 function loadPreferences() {
     try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return { ...defaults, ...saved };
+        return cleanPreferences(JSON.parse(localStorage.getItem(STORAGE_KEY)));
     } catch {
         return { ...defaults };
     }
 }
 
 export const preferences = loadPreferences();
+savePreferences(); // guarda já a versão conferida
 
 export function savePreferences() {
     try {
