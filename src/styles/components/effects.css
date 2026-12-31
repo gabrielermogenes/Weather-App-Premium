@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Efeitos de hover (ideias de https://prismic.io/blog/css-hover-effects)
+   Usam "translate" e "scale" para não brigar com o "transform" da AOS
+   ========================================================================== */
+
+/* Junta a entrada da AOS (opacity e transform) com os efeitos de hover */
+.weather .weather__main :is(.current-weather__container, .forecast__card, .golden-hour__card, .detail-card)[data-aos]{
+    transition:
+        opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1),
+        transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1),
+        translate 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Cards pares entram um pouco depois */
+.weather .weather__main .detail-card[data-aos][data-aos-delay="100"]{
+    transition-delay: 0.1s, 0.1s, 0s, 0s, 0s;
+}
+
+.detail-card{
+    position: relative;
+    overflow: hidden;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference){
+
+    /* 1. O card sobe e a borda acende */
+    .weather .weather__main :is(.current-weather__container, .forecast__card, .golden-hour__card, .detail-card):hover{
+        translate: 0 -4px;
+        border-color: rgba(109, 211, 255, 0.55);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 18px rgba(109, 213, 255, 0.18);
+    }
+
+    /* 2. Um brilho atravessa os cards pequenos */
+    .detail-card::after{
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.12) 50%, transparent 65%);
+        translate: -100% 0;
+        pointer-events: none;
+    }
+
+    .detail-card:hover::after{
+        translate: 100% 0;
+        transition: translate 0.8s ease;
+    }
+
+    /* 3. O medidor cresce um pouco */
+    .detail-card__gauge{
+        transition: scale 0.3s ease;
+    }
+
+    .detail-card:hover .detail-card__gauge{
+        scale: 1.08;
+    }
+
+    /* 4. Sublinhado que cresce no "Mais detalhes" */
+    .forecast__card-more{
+        background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+        transition: background-size 0.3s ease, color 0.3s ease;
+    }
+
+    .forecast__card-more:hover{
+        background-size: 100% 1px;
+        color: #ffffff;
+    }
+
+    /* 5. Botões redondos do header */
+    .weather__favorite-button,
+    .weather__theme-button,
+    .weather__settings-button,
+    .header__search-button{
+        transition: scale 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .weather__favorite-button:hover,
+    .weather__theme-button:hover,
+    .weather__settings-button:hover{
+        scale: 1.1;
+        box-shadow: 0 0 14px rgba(109, 213, 255, 0.5);
+    }
+
+    .header__search-button:hover{
+        scale: 1.15;
+    }
+
+    /* 6. A cidade desliza para o lado */
+    .cities__item{
+        transition: translate 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cities__item:hover{
+        translate: 4px 0;
+        background: rgba(255, 255, 255, 0.08);
+    }
+}
+
+/* Aperto do botão, também no toque */
+.weather__favorite-button:active,
+.weather__theme-button:active,
+.weather__settings-button:active,
+.cities__item:active{
+    scale: 0.96;
+}
+
+/* Animações desligadas nas configurações */
+.weather--no-motion [data-aos]{
+    opacity: 1 !important;
+    transform: none !important;
+}

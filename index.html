@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="./src/styles/components/header.css">
     <link rel="stylesheet" href="./src/styles/layouts/weather.css">
     <link rel="stylesheet" href="./src/styles/components/cards.css">
+    <link rel="stylesheet" href="./src/styles/components/effects.css">
 
     <!-- Bibliotecas externas -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -24,6 +25,15 @@
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
         integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
+
+    <!-- AOS: animação de entrada dos cards -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+        integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w=="
         crossorigin="anonymous"
         referrerpolicy="no-referrer"
     >
@@ -144,7 +154,7 @@
             <!-- Bloco 1 -->
             <section class="weather__main-content">
                     <!-- Card 1 -->
-                <div class="current-weather__container">
+                <div class="current-weather__container" data-aos="fade-up">
                     <header class="current-weather__header-content">
                         <div class="current-weather__info">
                             <h2 class="current-weather__city-name"><span data-weather-city>--</span> <span class="current-weather__city-icon" data-weather-location-icon title="Sua localização" hidden><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span></h2>
@@ -183,7 +193,7 @@
                    </div>
                 </div>
                     <!-- Card 2 -->
-                <div class="current-weather__container current-weather--smart-summary">
+                <div class="current-weather__container current-weather--smart-summary" data-aos="fade-up">
                     <span class="current-weather__smart-summary-icon" data-weather-summary-icon><i class="fa-solid fa-book"></i></span>
                     <p class="current-weather__smart-summary-text">
                         <strong>Resumo Inteligente:</strong>
@@ -195,7 +205,7 @@
             <!-- Bloco 2 -->
             <section class="weather__forecast">
                 <!-- Card 3 -->
-                 <div class="forecast__card">
+                 <div class="forecast__card" data-aos="fade-up">
                     <div class="forecast__card-header">
                         <h3 class="forecast__card-title"><i class="fa-regular fa-calendar-days"></i> Previsão para 5 dias</h3>
                         <button class="forecast__card-more" type="button" data-open-daily>Mais detalhes <i class="fa-solid fa-caret-right" aria-hidden="true"></i></button>
@@ -236,7 +246,7 @@
                  </div>
 
                 <!-- Card 4 -->
-                <div class="forecast__card forecast--card">
+                <div class="forecast__card forecast--card" data-aos="fade-up">
                     <div class="forecast__card-header">
                         <h3 class="forecast__card-title">
                             <i class="fa-regular fa-clock" aria-hidden="true"></i> Previsão para 24 horas
@@ -265,7 +275,7 @@
             <section class="weather__golden-hour">
 
                 <!-- Card 1 -->
-                 <div class="golden-hour__card">
+                 <div class="golden-hour__card" data-aos="fade-up">
                         <div class="compass">
                             <svg viewBox="0 0 120 120" class="compass-svg">
                                 <!-- Círculo externo fino -->
@@ -306,7 +316,7 @@
                  </div>
 
                  <!-- Card 2 -->
-                 <div class="golden-hour__card golden-hour__card--sun">
+                 <div class="golden-hour__card golden-hour__card--sun" data-aos="fade-up">
                     <div class="golden-hour__header">
                         <h3 class="golden-hour__title">Nascer e pôr do sol</h3>
                         <p class="golden-hour__subtitle" id="weather__daylight">11h50min de sol</p>
@@ -369,7 +379,7 @@
             <!-- Bloco 4: cidades salvas e detalhes do tempo -->
             <section class="weather__extras">
                 <!-- Favoritos e recentes -->
-                <div class="forecast__card cities">
+                <div class="forecast__card cities" data-aos="fade-up">
                     <div class="cities__header">
                         <h3 class="cities__title">Cidades</h3>
                         <p class="cities__subtitle">favoritos &amp; recentes</p>
@@ -380,7 +390,7 @@
 
                 <!-- Detalhes do tempo -->
                 <div class="details">
-                    <article class="detail-card">
+                    <article class="detail-card" data-aos="zoom-in-up">
                         <h3 class="detail-card__title">UV</h3>
                         <p class="detail-card__value" id="detail-uv">--</p>
                         <svg viewBox="0 0 100 100" class="detail-card__gauge" aria-hidden="true">
@@ -398,7 +408,7 @@
                             <text x="50" y="59" text-anchor="middle" class="gauge__number" id="detail-uv-number">0</text>
                         </svg>
                     </article>
-                    <article class="detail-card">
+                    <article class="detail-card" data-aos="zoom-in-up" data-aos-delay="100">
                         <h3 class="detail-card__title">Umidade</h3>
                         <p class="detail-card__value" id="detail-humidity">--</p>
                         <svg viewBox="0 0 100 100" class="detail-card__gauge" aria-hidden="true">
@@ -407,7 +417,7 @@
                             <path d="M 50 34 C 56 43 61 49 61 55 A 11 11 0 0 1 39 55 C 39 49 44 43 50 34 Z" fill="#18a8ff" />
                         </svg>
                     </article>
-                    <article class="detail-card">
+                    <article class="detail-card" data-aos="zoom-in-up">
                         <h3 class="detail-card__title">Sensação</h3>
                         <p class="detail-card__value" id="detail-feels">--</p>
                         <svg viewBox="0 0 100 100" class="detail-card__gauge" aria-hidden="true">
@@ -418,7 +428,7 @@
                             <circle cx="50" cy="50" r="5" class="gauge__pin" />
                         </svg>
                     </article>
-                    <article class="detail-card">
+                    <article class="detail-card" data-aos="zoom-in-up" data-aos-delay="100">
                         <h3 class="detail-card__title" id="detail-wind-title">Vento</h3>
                         <p class="detail-card__value" id="detail-wind">--</p>
                         <svg viewBox="0 0 100 100" class="detail-card__gauge" aria-hidden="true">
@@ -436,7 +446,7 @@
                             <text x="50" y="54" text-anchor="middle" class="gauge__unit" id="detail-wind-unit">km/h</text>
                         </svg>
                     </article>
-                    <article class="detail-card">
+                    <article class="detail-card" data-aos="zoom-in-up">
                         <h3 class="detail-card__title" id="detail-sun-title">Nascer do sol</h3>
                         <p class="detail-card__value" id="detail-sun">--</p>
                         <svg viewBox="0 0 120 80" class="detail-card__gauge detail-card__gauge--wide" aria-hidden="true">
@@ -452,7 +462,7 @@
                             <text x="88" y="76" text-anchor="middle" class="gauge__time" id="detail-sunset">--:--</text>
                         </svg>
                     </article>
-                    <article class="detail-card">
+                    <article class="detail-card" data-aos="zoom-in-up" data-aos-delay="100">
                         <h3 class="detail-card__title">Pressão</h3>
                         <p class="detail-card__value" id="detail-pressure">--</p>
                         <svg viewBox="0 0 100 100" class="detail-card__gauge" id="detail-pressure-gauge" role="img" aria-label="Pressão">
@@ -550,6 +560,15 @@
     <!-- Script para Virar A Busula -->
 
     <script src="src/scripts/components/golden-hour-busuola.js" defer></script>
+
+    <!-- AOS: precisa vir antes do script do clima -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"
+        integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+        defer
+    ></script>
 
     <!-- Script para a API do clima -->
     <script

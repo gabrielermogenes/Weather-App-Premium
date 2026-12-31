@@ -8,6 +8,7 @@ import { renderSunCard } from "../components/golden-hour-sol.js";
 import { updateWindCard } from "../components/wind-card.js";
 import { renderDetails } from "../components/details-cards.js";
 import { setupSettingsMenu } from "../components/settings-menu.js";
+import { startEntrances } from "../components/entrance-effects.js";
 import { getCityKey, addRecentCity, setLocationCity, toggleFavorite, updateFavoriteButton, renderCities } from "../components/cities-card.js";
 
 const weatherApp = document.querySelector(".weather");
@@ -91,6 +92,7 @@ async function loadCity(city) {
         showWeatherContent(); // antes de desenhar, para os gráficos terem tamanho
         renderAll();
         setStatus("");
+        setTimeout(startEntrances, 300); // depois que o header sobe e os cards têm conteúdo
     } catch (error) {
         console.error(error);
         if (id === requestId) setStatus("Não foi possível carregar o tempo. Verifique sua internet.");
@@ -251,7 +253,10 @@ async function start() {
     requestAnimationFrame(() => requestAnimationFrame(() => weatherApp.classList.add("weather--ready")));
 
     if (!lastCity) {
-        if (preferences.locationOnStart) await loadMyLocation();
+        if (preferences.locationOnStart) {
+            setStatus("Permita a localização ou digite uma cidade.");
+            await loadMyLocation();
+        }
         return;
     }
 
