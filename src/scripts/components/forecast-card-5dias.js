@@ -8,7 +8,9 @@ const dailyChart = document.getElementById("daily-chart");
 const dailyCloseButton = document.getElementById("daily-modal-close");
 const dailyOpenButtons = document.querySelectorAll("[data-open-daily]");
 
-const DAYS_IN_CARD = 3;
+// No celular o card mostra 3 dias; no computador cabem os 5
+const wideScreen = window.matchMedia("(min-width: 1080px)");
+let lastWeather = null;
 
 // Medidas do gráfico do pop-up (em pixels)
 const COLUMN_WIDTH = 104;
@@ -61,9 +63,9 @@ function getDays({ daily, hourly, current }) {
     }));
 }
 
-// 📋 AS 3 LINHAS DO CARD
+// 📋 AS LINHAS DO CARD, UMA POR DIA
 function renderDailyCard(days, current) {
-    const visibleDays = days.filter((day) => day.offset >= 0).slice(0, DAYS_IN_CARD);
+    const visibleDays = days.filter((day) => day.offset >= 0).slice(0, wideScreen.matches ? 5 : 3);
 
     // As barras usam a mesma escala, para dar para comparar um dia com o outro
     const lowest = Math.min(...visibleDays.map((day) => day.min));
@@ -177,6 +179,7 @@ export function renderDailyForecast(weatherData) {
 
     const days = getDays(weatherData);
 
+    lastWeather = weatherData;
     renderDailyCard(days, weatherData.current);
     renderDailyModal(days);
 }
@@ -194,3 +197,8 @@ if (dailyModal && dailyCloseButton) {
         if (event.target === dailyModal) dailyModal.close();
     });
 }
+
+// Troca a quantidade de dias quando a janela muda de tamanho
+wideScreen.addEventListener("change", () => {
+    if (lastWeather) renderDailyCard(getDays(lastWeather), lastWeather.current);
+});

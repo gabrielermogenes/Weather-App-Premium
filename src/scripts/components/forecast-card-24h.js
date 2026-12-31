@@ -3,22 +3,34 @@ import { formatTemp, formatWind, formatClock } from "../services/preferences.js"
 import { getWeatherStyle, weatherIcon } from "../services/weather-codes.js";
 import { getHourIndex } from "./current-weather-render.js";
 
+const chartWrapper = document.getElementById("hourly-chart-area").parentElement;
+const chartNote = document.getElementById("hourly-note");
+let lastChartData = null;
+
 // 📈 FUNÇÃO QUE DESENHA O GRÁFICO
 function drawChart(combinedData) {
     const listContainer = document.querySelector('.hourly-forecast-list') || document.getElementById('hourly-list');
     const svgElement = document.querySelector('.hourly-forecast-svg') || document.getElementById('hourly-svg');
     
     if (!listContainer || !svgElement) return;
+    const scrollPosition = chartWrapper.scrollLeft;
     listContainer.innerHTML = '';
     
     let svgPath = '';
-    const itemWidth = 60; 
+    // Em tela larga as 24 horas dividem o card inteiro; nas outras, 60px cada e rolagem
+    const spaceForEach = chartWrapper.clientWidth / combinedData.length;
+    const fitsAll = spaceForEach >= 42;
+    const itemWidth = fitsAll ? spaceForEach : 60;
+
+    // Com as horas mais juntas, a unidade do vento vai para o topo do card
+    const windUnit = combinedData[0]?.wind.split(" ")[1];
+    chartNote.textContent = fitsAll ? `Vento em ${windUnit}` : "";
     let validTempPoints = [];
 
     // Ajuste das alturas do layout
-    const containerHeight = 160; 
+    const containerHeight = Math.max(160, chartWrapper.offsetHeight - (fitsAll ? 0 : 16)); // 16px para a barra de rolagem
     const graphStartY = 30; 
-    const graphHeight = 40; 
+    const graphHeight = containerHeight - (fitsAll ? 140 : 120); // o resto fica para os números, ícones e horas
 
     // Cria as divs para todos os pontos
     combinedData.forEach((item, index) => {
@@ -52,7 +64,7 @@ function drawChart(combinedData) {
             if (point.item.isSunEvent) {
                 topContent = `
                     <!-- TEXTO DO SOL (white-space: nowrap impede quebrar a linha, translateX centraliza perfeito) -->
-                    <div style="position: absolute; top: ${y - 25}px; left: 50%; transform: translateX(-50%); white-space: nowrap; text-align: center; z-index: 10;">
+                    <div style="position: absolute; top: ${fitsAll ? y + 4 : y - 25}px; left: 50%; transform: translateX(-50%); white-space: nowrap; text-align: center; z-index: 10;">
                         <span style="font-size: 0.75rem; font-weight: bold; color: #FF9500; line-height: 1;">${point.item.label}</span>
                     </div>
                 `;
@@ -72,7 +84,7 @@ function drawChart(combinedData) {
                 <!-- ÍCONE E VENTO (USANDO FLEXBOX PARA CENTRALIZAR PERFEITAMENTE) -->
                 <div style="position: absolute; bottom: 25px; left: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 45px;">
                      ${weatherIcon(point.item.style, "forecast__hour-icon")}
-                    <span style="font-size: 0.7rem; color: #aaa; line-height: 1;">${point.item.wind}</span>
+                    <span style="font-size: 0.7rem; color: #aaa; line-height: 1;">${fitsAll ? point.item.wind.split(" ")[0] : point.item.wind}</span>
                 </div>
 
                 <!-- HORA FIXA NO FUNDO -->
@@ -82,9 +94,22 @@ function drawChart(combinedData) {
             `;
         });
 
-        svgElement.innerHTML = `<path d="${svgPath}" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const firstX = itemWidth / 2;
+        const lastX = (validTempPoints.length - 0.5) * itemWidth;
+        const areaBottom = containerHeight - 78; // logo acima dos ícones
+
+        svgElement.innerHTML = `
+            <defs>
+                <linearGradient id="hourly-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffd166" stop-opacity="0.28" />
+                    <stop offset="1" stop-color="#ffd166" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+            <path class="forecast__svg-area" d="${svgPath} L ${lastX} ${areaBottom} L ${firstX} ${areaBottom} Z" />
+            <path d="${svgPath}" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
         svgElement.style.width = `${combinedData.length * itemWidth}px`;
         svgElement.style.height = `${containerHeight}px`;
+        chartWrapper.scrollLeft = scrollPosition;
     }
 }
 
@@ -166,5 +191,13 @@ export function renderHourlyForecast(weatherData) {
         }
     }
 
+    lastChartData = combinedData;
     drawChart(combinedData);
 }
+
+// Redesenha quando o card muda de tamanho
+new ResizeObserver(() => {
+    requestAnimationFrame(() => {
+        if (lastChartData) drawChart(lastChartData);
+    });
+}).observe(chartWrapper);

@@ -212,6 +212,11 @@
     white-space: nowrap;
 }
 
+.forecast__card-note{
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
 .forecast__card-more i{
     margin-left: 5px;
 }
@@ -331,6 +336,13 @@
     stroke-width: 2.5;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+/* Sombra colorida embaixo da linha (só aparece no computador) */
+.forecast__svg-line .forecast__svg-area{
+    display: none;
+    fill: url(#hourly-fill);
+    stroke: none;
 }
 
 .forecast__hour-icon{

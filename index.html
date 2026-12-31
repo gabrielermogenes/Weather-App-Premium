@@ -267,6 +267,7 @@
                         <h3 class="forecast__card-title">
                             <i class="fa-regular fa-clock" aria-hidden="true"></i> Previsão para 24 horas
                         </h3>
+                        <p class="forecast__card-note" id="hourly-note"></p>
                     </div>
 
                     <!-- O Container que fará a rolagem lateral (Scroll) -->
@@ -444,7 +445,7 @@
                             <circle cx="50" cy="50" r="5" class="gauge__pin" />
                         </svg>
                     </article>
-                    <article class="detail-card" data-aos="zoom-in-up" data-aos-delay="100">
+                    <article class="detail-card detail-card--repeated" data-aos="zoom-in-up" data-aos-delay="100">
                         <h3 class="detail-card__title" id="detail-wind-title">Vento</h3>
                         <p class="detail-card__value" id="detail-wind">--</p>
                         <svg viewBox="0 0 100 100" class="detail-card__gauge" aria-hidden="true">
@@ -462,7 +463,7 @@
                             <text x="50" y="54" text-anchor="middle" class="gauge__unit" id="detail-wind-unit">km/h</text>
                         </svg>
                     </article>
-                    <article class="detail-card" data-aos="zoom-in-up">
+                    <article class="detail-card detail-card--repeated" data-aos="zoom-in-up">
                         <h3 class="detail-card__title" id="detail-sun-title">Nascer do sol</h3>
                         <p class="detail-card__value" id="detail-sun">--</p>
                         <svg viewBox="0 0 120 80" class="detail-card__gauge detail-card__gauge--wide" aria-hidden="true">
