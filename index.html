@@ -466,6 +466,54 @@
             </section>
         </main>
 
+        <!-- Pop-up de configurações -->
+        <dialog class="daily-modal settings-modal" id="settings-modal" aria-labelledby="settings-title">
+            <div class="daily-modal__content">
+                <header class="daily-modal__header">
+                    <button class="daily-modal__close" id="settings-close" type="button" aria-label="Voltar" title="Voltar">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </button>
+                    <h2 class="daily-modal__title" id="settings-title">Configurações</h2>
+                </header>
+
+                <form class="settings" id="settings-form">
+                    <fieldset class="settings__row">
+                        <legend class="settings__legend">Vento</legend>
+                        <div class="settings__segmented">
+                            <label><input type="radio" name="windUnit" value="kmh"><span>km/h</span></label>
+                            <label><input type="radio" name="windUnit" value="ms"><span>m/s</span></label>
+                            <label><input type="radio" name="windUnit" value="mph"><span>mph</span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="settings__row">
+                        <legend class="settings__legend">Formato de hora</legend>
+                        <div class="settings__segmented">
+                            <label><input type="radio" name="hourFormat" value="24"><span>24h</span></label>
+                            <label><input type="radio" name="hourFormat" value="12"><span>12h</span></label>
+                        </div>
+                    </fieldset>
+                    <label class="settings__row settings__switch">
+                        <span>Tema automático<small>Segue o dia e a noite da cidade</small></span>
+                        <input type="checkbox" name="autoTheme" role="switch">
+                    </label>
+                    <label class="settings__row settings__switch">
+                        <span>Animações<small>Entradas, efeitos e transições</small></span>
+                        <input type="checkbox" name="animations" role="switch">
+                    </label>
+                    <label class="settings__row settings__switch">
+                        <span>Abrir na minha localização<small>Mostra o tempo de onde você está</small></span>
+                        <input type="checkbox" name="locationOnStart" role="switch">
+                    </label>
+                    <button class="settings__clear" id="settings-clear" type="button">Limpar cidades salvas</button>
+                </form>
+
+                <p class="settings__credits">
+                    Previsão: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ·
+                    Localização: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+                </p>
+            </div>
+        </dialog>
+
         <!-- Pop-up da previsão para 5 dias -->
         <dialog class="daily-modal" id="daily-modal" aria-labelledby="daily-modal-title">
             <div class="daily-modal__content">

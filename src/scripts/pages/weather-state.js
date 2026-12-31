@@ -7,6 +7,7 @@ import { renderDailyForecast } from "../components/forecast-card-5dias.js";
 import { renderSunCard } from "../components/golden-hour-sol.js";
 import { updateWindCard } from "../components/wind-card.js";
 import { renderDetails } from "../components/details-cards.js";
+import { setupSettingsMenu } from "../components/settings-menu.js";
 import { getCityKey, addRecentCity, setLocationCity, toggleFavorite, updateFavoriteButton, renderCities } from "../components/cities-card.js";
 
 const weatherApp = document.querySelector(".weather");
@@ -177,6 +178,19 @@ themeButton.addEventListener("click", () => {
 });
 
 searchForm.addEventListener("submit", handleSearch);
+
+setupSettingsMenu({
+    onChange: () => {
+        applyTheme();
+        renderAll();
+    },
+    onClearCities: () => {
+        preferences.favorites = [];
+        preferences.recents = shown ? [shown.city] : [];
+        savePreferences();
+        if (shown) renderFavorites();
+    }
+});
 
 favoriteButton.addEventListener("click", () => {
     if (!shown) {

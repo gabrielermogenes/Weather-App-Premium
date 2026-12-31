@@ -96,7 +96,7 @@ function drawProgress(isDay, progress) {
 function animateProgress(isDay, progress) {
     cancelAnimationFrame(animationFrame);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || sunChart.closest(".weather--no-motion")) {
         drawProgress(isDay, progress);
         return;
     }

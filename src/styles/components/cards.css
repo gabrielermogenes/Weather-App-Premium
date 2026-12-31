@@ -1047,3 +1047,134 @@ html:has(.daily-modal[open]){
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+/* Pop-up de configurações (aproveita o visual do pop-up de 5 dias) */
+.settings-modal{
+    width: min(100% - 20px, 420px);
+}
+
+.settings{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.settings__row{
+    border: 0;
+}
+
+.settings__legend{
+    margin-bottom: 6px;
+}
+
+/* Opções lado a lado: o radio fica escondido e o texto vira o botão */
+.settings__segmented{
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+}
+
+.settings__segmented label{
+    position: relative;
+    flex: 1;
+    text-align: center;
+    cursor: pointer;
+}
+
+.settings__segmented input{
+    position: absolute;
+    opacity: 0;
+}
+
+.settings__segmented span{
+    display: block;
+    padding: 5px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.settings__segmented input:checked + span{
+    background: #6dd3ffc3;
+    color: #172554;
+}
+
+.settings__segmented input:focus-visible + span{
+    outline: 2px solid #ffffff;
+}
+
+/* Chaves liga/desliga */
+.settings__switch{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+
+.settings__switch small{
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.settings__switch input{
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 46px;
+    height: 26px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.settings__switch input::before{
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: translate 0.3s ease;
+}
+
+.settings__switch input:checked{
+    background: #18a8ff;
+}
+
+.settings__switch input:checked::before{
+    translate: 20px 0;
+}
+
+.settings__clear{
+    padding: 10px;
+    border: 1px solid rgba(255, 126, 95, 0.6);
+    border-radius: 15px;
+    color: #ffb4a2;
+}
+
+.settings__credits{
+    margin-top: 16px;
+    font-size: 0.7rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.settings__credits a{
+    text-decoration: underline;
+}
+
+/* Animações desligadas nas configurações */
+.weather--no-motion *,
+.weather--no-motion *::before,
+.weather--no-motion *::after,
+.weather--no-motion dialog::backdrop{
+    animation: none !important;
+    transition: none !important;
+}
