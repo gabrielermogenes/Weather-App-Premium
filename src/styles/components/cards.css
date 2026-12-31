@@ -54,6 +54,8 @@
 
 .current-weather__icon{
     width: 70px;
+    font-size: 4rem;
+    text-align: center;
 }
 
 .current-weather__temperature{

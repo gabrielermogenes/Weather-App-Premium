@@ -1,4 +1,6 @@
 // 🌅 CARD DO NASCER E PÔR DO SOL
+import { formatClock } from "../services/preferences.js";
+
 const sunChart = document.getElementById("sun-chart");
 const sunMarker = document.getElementById("sun-marker");
 const sunClip = document.getElementById("sun-clip-rect");
@@ -122,8 +124,8 @@ export function renderSunCard(weatherData) {
         const now = Date.now() + utcOffset * 1000; // hora atual na cidade buscada
         const state = getSunState(daily, now);
 
-        sunriseText.textContent = state.sunrise;
-        sunsetText.textContent = state.sunset;
+        sunriseText.textContent = formatClock(state.sunrise);
+        sunsetText.textContent = formatClock(state.sunset);
         daylightText.textContent = `${formatDuration(state.daylight)} de sol`;
         sunStatus.textContent = state.status;
         sunCountdown.textContent = state.countdown;

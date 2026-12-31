@@ -1,22 +1,67 @@
 const GEOCODING_API_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const WEATHER_API_URL = "https://api.open-meteo.com/v1/forecast";
+const REVERSE_API_URL = "https://nominatim.openstreetmap.org/reverse"; // coordenadas → nome da cidade
+
+async function fetchJson(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Erro ${response.status} ao buscar ${url}`);
+    return response.json();
+}
 
 export async function searchCity(city) {
     const url = `${GEOCODING_API_URL}?name=${encodeURIComponent(city)}&count=1&language=pt&format=json`;
+    const data = await fetchJson(url);
+    const result = data.results?.[0];
 
-    const response = await fetch(url);
-    const data = await response.json();
+    if (!result) return null;
 
-    return data.results?.[0] ?? null;
+    return {
+        name: result.name,
+        region: result.admin1 ?? "",
+        country: result.country ?? "",
+        latitude: result.latitude,
+        longitude: result.longitude
+    };
+}
+
+// 📍 Descobre o nome da cidade onde o usuário está
+export async function getCityByCoords(latitude, longitude) {
+    const fallback = { name: "Minha localização", region: "", country: "", latitude, longitude };
+
+    try {
+        const url = `${REVERSE_API_URL}?format=jsonv2&zoom=10&accept-language=pt-BR&lat=${latitude}&lon=${longitude}`;
+        const { address = {} } = await fetchJson(url);
+        const name = address.city ?? address.town ?? address.village ?? address.municipality ?? address.county;
+
+        if (!name) return fallback;
+
+        return { ...fallback, name, region: address.state ?? "", country: address.country ?? "" };
+    } catch {
+        return fallback; // sem o nome, o tempo ainda funciona pelas coordenadas
+    }
 }
 
 export async function getWeather(latitude, longitude) {
-    // past_days=1 traz também o dia de ontem (usado no pop-up de 5 dias)
-    // Adicionado: is_day nas horas (para saber se é sol ou lua) e daily=sunrise,sunset
-    const url = `${WEATHER_API_URL}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,cloud_cover,visibility,wind_speed_10m,wind_gusts_10m,wind_direction_10m&hourly=temperature_2m,weather_code,wind_speed_10m,is_day&daily=sunrise,sunset,daylight_duration,weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_direction_10m_dominant&timezone=auto&past_days=1&forecast_days=5`;
+    const params = {
+        latitude,
+        longitude,
+        current: "temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,cloud_cover,visibility,wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl,uv_index",
+        hourly: "temperature_2m,weather_code,wind_speed_10m,is_day,precipitation_probability,pressure_msl",
+        daily: "sunrise,sunset,daylight_duration,weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_direction_10m_dominant,uv_index_max",
+        timezone: "auto",
+        past_days: 1, // traz também o dia de ontem (usado no pop-up de 5 dias)
+        forecast_days: 5
+    };
 
-    const response = await fetch(url);
-    const data = await response.json();
+    return fetchJson(`${WEATHER_API_URL}?${new URLSearchParams(params)}`);
+}
 
-    return data;
+// Temperatura atual de várias cidades em um pedido só (lista de cidades salvas)
+export async function getCurrentTemps(cities) {
+    const latitudes = cities.map((city) => city.latitude).join(",");
+    const longitudes = cities.map((city) => city.longitude).join(",");
+    const data = await fetchJson(`${WEATHER_API_URL}?latitude=${latitudes}&longitude=${longitudes}&current=temperature_2m`);
+
+    // Com uma cidade a API responde um objeto; com várias, uma lista
+    return [data].flat().map((item) => item.current.temperature_2m);
 }

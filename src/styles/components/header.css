@@ -279,3 +279,25 @@
 .weather__header--centered {
     transform: translateY(calc(50dvh - 50%));
 }
+
+/* Header centralizado na largura, alinhado com os cards */
+.weather__header{
+    width: calc(100% - 20px);
+    max-width: 540px;
+    margin: 10px auto 20px;
+}
+
+/* Sem animação no primeiro desenho da página (para não piscar) */
+.weather:not(.weather--ready) .weather__header{
+    transition: none;
+}
+
+.header__status{
+    padding-top: 8px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.header__status:empty{
+    display: none;
+}

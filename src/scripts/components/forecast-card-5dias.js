@@ -1,4 +1,7 @@
 // 📅 CARD E POP-UP DA PREVISÃO PARA 5 DIAS
+import { formatTemp, formatWind } from "../services/preferences.js";
+import { getWeatherStyle } from "../services/weather-codes.js";
+
 const dailyList = document.getElementById("daily-list");
 const dailyModal = document.getElementById("daily-modal");
 const dailyChart = document.getElementById("daily-chart");
@@ -42,24 +45,24 @@ function getNightCode(hourly, date) {
 }
 
 // 🔢 JUNTA OS DADOS DA API EM UMA LISTA, UM OBJETO POR DIA
-function getDays({ daily, hourly, current }, getWeatherStyle) {
+function getDays({ daily, hourly, current }) {
     const todayIndex = daily.time.indexOf(current.time.substring(0, 10));
 
     return daily.time.map((date, i) => ({
         offset: i - todayIndex,
         name: getDayName(date, i - todayIndex),
         date: getShortDate(date),
-        max: Math.round(daily.temperature_2m_max[i]),
-        min: Math.round(daily.temperature_2m_min[i]),
+        max: daily.temperature_2m_max[i],
+        min: daily.temperature_2m_min[i],
         dayStyle: getWeatherStyle(daily.weather_code[i], 1),
         nightStyle: getWeatherStyle(getNightCode(hourly, date), 0),
-        wind: daily.wind_speed_10m_max[i].toFixed(1).replace(".", ","),
+        wind: daily.wind_speed_10m_max[i],
         windDirection: daily.wind_direction_10m_dominant[i]
     }));
 }
 
 // 📋 AS 3 LINHAS DO CARD
-function renderDailyCard(days, current, getWeatherStyle) {
+function renderDailyCard(days, current) {
     const visibleDays = days.filter((day) => day.offset >= 0).slice(0, DAYS_IN_CARD);
 
     // As barras usam a mesma escala, para dar para comparar um dia com o outro
@@ -78,12 +81,12 @@ function renderDailyCard(days, current, getWeatherStyle) {
                 <p class="forecast__card-day">${day.name}</p>
                 <i class="forecast__card-icon ${style.icon}" style="color: ${style.color};" aria-hidden="true"></i>
                 <div class="forecast__card-temps">
-                    <span class="forecast__card-min">${day.min}º</span>
+                    <span class="forecast__card-min">${formatTemp(day.min)}</span>
                     <div class="forecast__card-bartemp">
                         <span class="forecast__card-barfill" style="left: ${toPercent(day.min)}%; right: ${100 - toPercent(day.max)}%;"></span>
                         ${isToday ? `<span class="forecast__card-bardot" style="left: ${toPercent(now)}%;"></span>` : ""}
                     </div>
-                    <span class="forecast__card-max">${day.max}º</span>
+                    <span class="forecast__card-max">${formatTemp(day.max)}</span>
                 </div>
             </div>
         `;
@@ -115,7 +118,7 @@ function getChartLine(days, type, toY) {
     const labels = points.map((point, i) => `
         <g class="daily-chart__point ${days[i].offset < 0 ? "daily-chart__past" : ""}" style="--i: ${i};">
             <circle cx="${point.x}" cy="${point.y}" r="4" class="daily-chart__dot daily-chart__dot--${type}" />
-            <text x="${point.x}" y="${point.y + (type === "max" ? -13 : 26)}" text-anchor="middle" class="daily-chart__temp">${days[i][type]}º</text>
+            <text x="${point.x}" y="${point.y + (type === "max" ? -13 : 26)}" text-anchor="middle" class="daily-chart__temp">${formatTemp(days[i][type])}</text>
         </g>
     `).join("");
 
@@ -161,7 +164,7 @@ function renderDailyModal(days) {
                         <svg viewBox="0 0 12 12" class="daily-chart__arrow" style="transform: rotate(${day.windDirection}deg);" aria-hidden="true">
                             <path d="M 6 0 L 11 12 L 6 9 L 1 12 Z" />
                         </svg>
-                        ${day.wind} km/h
+                        ${formatWind(day.wind, 1)}
                     </p>
                 </div>
             `).join("")}
@@ -169,12 +172,12 @@ function renderDailyModal(days) {
     `;
 }
 
-export function renderDailyForecast(weatherData, getWeatherStyle) {
+export function renderDailyForecast(weatherData) {
     if (!dailyList || !dailyChart) return;
 
-    const days = getDays(weatherData, getWeatherStyle);
+    const days = getDays(weatherData);
 
-    renderDailyCard(days, weatherData.current, getWeatherStyle);
+    renderDailyCard(days, weatherData.current);
     renderDailyModal(days);
 }
 

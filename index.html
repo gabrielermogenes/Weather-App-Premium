@@ -37,8 +37,8 @@
     <div class="weather  weather--day">
 
         <!-- Header -->
-          <!-- weather__header--centered CLASS PARA CENTRALIZAR -->
-        <header class="weather__header">
+          <!-- weather__header--centered: header no meio, usado por quem ainda não escolheu uma cidade -->
+        <header class="weather__header weather__header--centered">
             <div class="weather__header-content">
 
                 <h1 class="weather__header-title">
@@ -75,6 +75,9 @@
                         </button>
                     </div>
                 </form>
+
+                <!-- Avisos (carregando, cidade não encontrada...) -->
+                <p class="header__status" role="status"></p>
 
                 <!-- Controles do header -->
                 <div class="weather__controls">
@@ -144,26 +147,26 @@
                 <div class="current-weather__container">
                     <header class="current-weather__header-content">
                         <div class="current-weather__info">
-                            <h2 class="current-weather__city-name">São Paulo <span class="current-weather__city-icon"><i class="fa-solid fa-location-dot"></i></span></h2>
-                            <p class="current-weather__country">Brasil</p>
+                            <h2 class="current-weather__city-name"><span data-weather-city>--</span> <span class="current-weather__city-icon" data-weather-location-icon title="Sua localização" hidden><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span></h2>
+                            <p class="current-weather__country" data-weather-country></p>
                         </div>
 
                         <div class="current-weather__date-time">
-                            <p class="current-weather__time">15:27</p>
-                            <p class="current-weather__date">dom, 16 ago</p>
+                            <p class="current-weather__time" data-weather-time>--:--</p>
+                            <p class="current-weather__date" data-weather-date></p>
                         </div>
                     </header>
 
                    <section class="current-weather__details">
                         <div class="current-weather__reading">
                             <!-- Icon/svg que troca de acordo com tempo -->
-                            <img class="current-weather__icon" src="./src/assets/img/svgs/sun.svg" alt="" data-weather-icon>
+                            <i class="current-weather__icon fa-solid fa-sun" data-weather-icon aria-hidden="true"></i>
                             <p class="current-weather__temperature" data-weather-temperature>25 <span>º</span></p>
                         </div>
 
                         <div class="current-weather__summary">
-                            <p class="current-weather__condition">Ensolarado</p>
-                            <p class="current-weather__feels-like">Sensação de 29º</p>
+                            <p class="current-weather__condition" data-weather-condition></p>
+                            <p class="current-weather__feels-like" data-weather-feels></p>
                            
                             <div class="current-weather__min-max">
                                 <p class="current-weather__min">Mín <span class="current-weather__min-max-span" data-weather-min>19º</span></p>
@@ -400,9 +403,6 @@
     <!-- Script para Virar A Busula -->
 
     <script src="src/scripts/components/golden-hour-busuola.js" defer></script>
-
-    <!-- Temporário: teste da troca de cor do botão -->
-    <script src="src/scripts/components/temperature-toggle.js" defer></script>
 
     <!-- Script para a API do clima -->
     <script
